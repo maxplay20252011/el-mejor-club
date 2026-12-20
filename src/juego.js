@@ -125,7 +125,7 @@ function iniciarPartida(clubData, seed){
     eventos: m.eventos, reservas: m.reservas, idx: 0,
     flags: { clasico: true }, historial: [], ctx: null, resultado: null, fin: null,
     vendidos: [], ventas: 0, fichajes: 0, encadenados: 0, guardado: false,
-    liga: crearLiga(seed, clubData.nombre), partidos: [], goles: {},
+    liga: crearLiga(seed, clubData.nombre, 1), partidos: [], goles: {}, division: 1, tactica: 'equilibrada', curva: [], notasLesion: [],
     copa: nuevaCopa(), hooks: {}, dt: null, cantera: 0, estadio: iniciarEstadio(clubData.dif), sponsor: null,
     temporada: 1, carrera: { temporadas: [], titulos: 0, copas: 0 },
     personajes: crearPersonajes(rng, clubData.paisCode), cerrada: false, notasCierre: [],
@@ -294,6 +294,7 @@ function aplicarOpcion(op, ev, ctx){
 }
 
 function elegirOpcion(i){
+  if(typeof preOpcion === 'function') preOpcion();
   const ev = eventoActual();
   const ctx = state.ctx;
   const op = ev.opciones[i];
@@ -301,7 +302,10 @@ function elegirOpcion(i){
   const impacto = Math.abs(res.d.gestion) + Math.abs(res.d.prensa) + Math.abs(res.d.resultado) + Math.abs(res.d.caja) / 20;
   state.historial.push({ cat: ev.cat, cons: !!ev.requiere, titulo: sustituirTexto(ev.titulo, ctx), opcion: sustituirTexto(op.texto, ctx), d: res.d, impacto, msg: res.msg });
   state.resultado = res;
+  const antesLes = (state.notasLesion || []).length;
   jugarFechasHasta(Math.round((state.idx + 1) / state.eventos.length * FECHAS));
+  (state.notasLesion || []).slice(antesLes).forEach(n => res.notas.push(n.entra ? t('les.nota.entra', { jugador: n.jugador, n: n.n, suplente: n.entra }) : t('les.nota', { jugador: n.jugador, n: n.n })));
+  (state.curva = state.curva || []).push({ g: Math.round(state.stats.gestion), p: Math.round(state.stats.prensa), r: Math.round(state.stats.resultado), c: Math.round(state.stats.caja), v: Math.round(state.stats.vestuario), pos: miPuesto() });
   if(ev.requiere) state.encadenados++;
   if(res.setea) insertarEncadenado(res.setea);
   else {
@@ -346,6 +350,7 @@ function terminarHook(){
   ui.screen = 'evento';
 }
 function siguienteEvento(){
+  ui.undo = null;
   state.idx++;
   state.ctx = null;
   state.resultado = null;
@@ -496,7 +501,8 @@ function guardarHist(){
   state.guardado = true;
   const v = veredicto();
   const h = leerHist();
-  h.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, f: Date.now() });
+  h.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, pos: state.fin ? 0 : miPuesto(), copa: state.copa.estado, div: state.division || 1, dia: state.diario || null, f: Date.now() });
+  if(state.diario && typeof registrarDiario === 'function') registrarDiario(state.diario, { score: v.score, titulo: v.titulo });
   try{ localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); }catch(e){}
 }
 const SFX = { on: (() => { try{ return localStorage.getItem('vd_mute') !== '1'; }catch(e){ return true; } })(), ctx: null };
@@ -516,6 +522,16 @@ function feedback(bueno){
   }catch(e){}
 }
 
+/* ---------- migraciones de guardado ---------- */
+function migrarEstado(s){
+  if(!s.division) s.division = 1;
+  if(!s.tactica) s.tactica = 'equilibrada';
+  if(!s.curva) s.curva = [];
+  if(!s.notasLesion) s.notasLesion = [];
+  if(!s.usosDeshacer) s.usosDeshacer = 0;
+  return s;
+}
+
 /* ---------- partida guardada (entre evento y evento) ---------- */
 const SAVE_KEY = 'vd_save_v2';
 function guardarPartida(){
@@ -533,6 +549,7 @@ function cargarPartida(){
   const g = hayGuardado();
   if(!g) return false;
   const s = g.state;
+  migrarEstado(s);
   s.rng = mulberry32(s.rng); s.rngEv = mulberry32(s.rngEv);
   state = s; ui.mercado = []; ui.slotAbierto = null; ui.screen = 'evento'; ui.volverA = 'evento';
   reidiomarPartida();

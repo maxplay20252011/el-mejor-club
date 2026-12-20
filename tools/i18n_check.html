@@ -3,7 +3,7 @@
 <script>
 const LANG_Q = new URLSearchParams(location.search).get('lang') || 'en';
 const MODS = ['paises','nombres','eventos','eventos2','i18n','i18n_es','crest','clubes','jugadores','liga','temporada','camiseta','juego'];
-const OPC = ['i18n_' + LANG_Q, 'sim_' + LANG_Q, 'ev_' + LANG_Q + '_1', 'ev_' + LANG_Q + '_2', 'ev_' + LANG_Q + '_3'];
+const OPC = ['i18n_' + LANG_Q, 'sim_' + LANG_Q, 'ev_' + LANG_Q + '_1', 'ev_' + LANG_Q + '_2', 'ev_' + LANG_Q + '_3', 'ev_' + LANG_Q + '_4'];
 MODS.concat(OPC).forEach(f => document.write('<script src="../src/' + f + '.js?v=' + Date.now() + '"><\/script>'));
 </script>
 <script>

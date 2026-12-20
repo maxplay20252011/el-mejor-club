@@ -8,6 +8,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: python3 src/build.py
-      - name: El HTML versionado debe coincidir con src/
-        run: git diff --exit-code volvete-dirigente.html
+      - name: Lo versionado debe coincidir con src/
+        run: git diff --exit-code volvete-dirigente.html sw.js
+      - name: Pruebas del motor
+        run: node tools/test.js
+      - name: Traducciones completas
+        run: node tools/i18n_check.js
       - run: node tools/simular.js 100
+      - name: Tamaño del HTML (máx. 1,6 MB)
+        run: test $(stat -c%s volvete-dirigente.html) -lt 1600000

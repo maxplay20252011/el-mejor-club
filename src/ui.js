@@ -5,7 +5,7 @@ function crestSvg(c, cls){ return `<div class="crest ${cls || ''}" role="img" ar
 function camisetaSvg(c, cls, nombre){ return `<div class="camiseta ${cls || ''}" role="img" aria-label="${esc(t('a11y.camiseta', { desc: descripcionCamiseta(c) }))}">${buildCamisetaSVG(c, { nombre })}</div>`; }
 
 /* ---------- ajustes de accesibilidad ---------- */
-const A11Y = { fs: 0, hc: false, rm: false };
+const A11Y = { fs: 0, hc: false, rm: false, tema: 'oscuro', dalto: false, disl: false, simple: false };
 (function cargarA11y(){
   try{ Object.assign(A11Y, JSON.parse(localStorage.getItem('vd_a11y') || '{}')); }catch(e){}
   try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('vd_a11y') === null) A11Y.rm = true; }catch(e){}
@@ -24,9 +24,11 @@ function anunciar(msg){
 
 function hud(){
   const s = state.stats;
-  const cell = (k, ic, v, extra) => `<div class="hud-cell" id="hud-${k}"><span class="hud-ic" aria-hidden="true">${ic}</span><span class="hud-v ${extra || ''}">${v}</span><span class="hud-l">${t('hud.' + k)}</span></div>`;
+  const nivel = n => n >= 70 ? 'alto' : n < 35 ? 'bajo' : '';
+  const barra = n => `<span class="hud-bar" aria-hidden="true"><i style="width:${clamp(n, 0, 100)}%"></i></span>`;
+  const cell = (k, ic, v, extra, pct) => `<div class="hud-cell ${pct === undefined ? '' : nivel(pct)}" id="hud-${k}"><span class="hud-ic" aria-hidden="true">${ic}</span><span class="hud-v ${extra || ''}">${v}</span><span class="hud-l">${t('hud.' + k)}</span>${pct === undefined ? '' : barra(pct)}</div>`;
   const aria = t('a11y.hud', { g: Math.round(s.gestion), p: Math.round(s.prensa), r: signo(s.resultado), c: fmtCaja(s.caja), v: Math.round(s.vestuario) });
-  return `<div class="hud" role="group" aria-label="${esc(aria)}">${cell('gestion','🏟', Math.round(s.gestion))}${cell('prensa','📰', Math.round(s.prensa))}${cell('resultado','⚽', signo(s.resultado))}${cell('caja','💰', fmtCaja(s.caja), s.caja < 0 ? 'neg' : '')}${cell('vestuario','🧑‍🤝‍🧑', Math.round(s.vestuario))}</div>`;
+  return `<div class="hud" role="group" aria-label="${esc(aria)}">${cell('gestion','🏟', Math.round(s.gestion), '', s.gestion)}${cell('prensa','📰', Math.round(s.prensa), '', s.prensa)}${cell('resultado','⚽', signo(s.resultado), '', clamp(50 + s.resultado * 4, 0, 100))}${cell('caja','💰', fmtCaja(s.caja), s.caja < 0 ? 'neg' : '')}${cell('vestuario','🧑‍🤝‍🧑', Math.round(s.vestuario), '', s.vestuario)}</div>`;
 }
 function flashHud(antes){
   ['gestion','prensa','resultado','caja','vestuario'].forEach(k => {
@@ -76,15 +78,19 @@ function historialHtml(){
 }
 function pantallaInicio(){
   return `<div class="screen center">
-    <div class="logo" aria-hidden="true">🏟</div>
+    <div class="hero">${heroSvg()}</div>
     <h1 tabindex="-1">${esc(t('app.titulo'))}</h1>
-    <p class="mut">${esc(t('app.lema'))}</p>
+    <p class="lema">${esc(t('app.lema'))}</p>
+    <div class="menu">
     ${continuarHtml()}
-    <button class="btn primary" data-act="irCrear">${esc(t('inicio.crear'))}</button>
-    <button class="btn" data-act="irElegir">${esc(t('inicio.elegir'))}</button>
+    ${typeof desafioDiarioHtml === 'function' ? desafioDiarioHtml() : ''}
+    <button class="btn primary" data-act="irCrear"><span class="ic" aria-hidden="true">🛡</span>${esc(t('inicio.crear'))}</button>
+    <button class="btn" data-act="irElegir"><span class="ic" aria-hidden="true">🏟</span>${esc(t('inicio.elegir'))}</button>
+    ${typeof menuExtraHtml === 'function' ? menuExtraHtml() : ''}
+    </div>
     ${idiomasHtml()}
     ${historialHtml()}
-    <button class="btn ghost sm" data-act="toggleSonido">${SFX.on ? t('sonido.on') : t('sonido.off')}</button>
+    ${typeof piePortadaHtml === 'function' ? piePortadaHtml() : ''}
     ${disclaimer()}
   </div>`;
 }
@@ -149,6 +155,7 @@ function pantallaCrear(){
   return `<div class="screen">
     <div class="top"><button class="btn ghost sm" data-act="irInicio">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('crear.titulo'))}</h2></div>
     <div class="preview">${crestSvg(cr, 'lg')}${tamanosHtml(cr)}<div id="avisoBloqueo" class="aviso ${cfg.aviso ? 'show' : ''}" role="alert">${esc(t('crear.aviso'))}</div></div>
+    ${typeof crestToolsHtml === 'function' ? crestToolsHtml() : ''}
     <button class="btn" data-act="sorprender">${esc(t('crear.sorprender'))}</button>
     <button class="btn ghost" data-act="sugerir">${esc(t('crear.sugerencias'))}</button>
     ${sugerenciasHtml()}
@@ -253,27 +260,45 @@ function pantallaPresupuesto(){
 function filaJugador(j){
   const tit = Object.values(state.titulares).includes(j.nombreCompleto);
   const g = state.goles[j.nombreCompleto];
-  return `<div class="club-card static">${playerChip(j, `<div class="tags">${state.capitan === j.nombreCompleto ? '<span class="badge">C</span>' : ''}${tit ? '<span class="badge on">XI</span>' : ''}</div>`)}
-    <div class="mut">${esc(t('plantel.contrato', { n: Math.max(0, j.contrato) }))}${g ? ' · ' + esc(t('plantel.goles', { n: g })) : ''}</div></div>`;
+  const les = j.lesion > 0 ? `<span class="badge les">${esc(t('les.badge', { n: j.lesion }))}</span>` : '';
+  const sel = (ui.cmp || []).includes(j.nombreCompleto);
+  return `<div class="club-card static ${j.lesion > 0 ? 'lesionado' : ''}">${playerChip(j, `<div class="tags">${state.capitan === j.nombreCompleto ? '<span class="badge">C</span>' : ''}${tit ? '<span class="badge on">XI</span>' : ''}${les}</div>`)}
+    <div class="mut">${esc(t('plantel.contrato', { n: Math.max(0, j.contrato) }))}${g ? ' · ' + esc(t('plantel.goles', { n: g })) : ''} <button class="btn sm ${sel ? 'primary' : 'ghost'}" data-act="cmp" data-v="${esc(j.nombreCompleto)}" aria-pressed="${sel}">${esc(t('cmp.btn'))}</button></div></div>`;
+}
+function listaPlantelHtml(){
+  const f = ui.fil || { q: '', pos: '', ord: 'rating' };
+  const ord = ['ARQ','DEF','MED','DEL'];
+  let lista = typeof filtrarJugadores === 'function' ? filtrarJugadores(state.plantel) : state.plantel.slice();
+  if(!f.q && !f.pos && f.ord === 'rating') lista = lista.sort((a,b) => ord.indexOf(a.pos) - ord.indexOf(b.pos) || b.rating - a.rating);
+  return lista.map(j => filaJugador(j)).join('');
 }
 function pantallaPlantel(){
   const ord = ['ARQ','DEF','MED','DEL'];
-  const lista = state.plantel.slice().sort((a,b) => ord.indexOf(a.pos) - ord.indexOf(b.pos) || b.rating - a.rating);
+  const lista = state.plantel;
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="volver">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('plantel.titulo', { n: lista.length }))}</h2></div>
-    <div class="list">${lista.map(j => filaJugador(j)).join('')}</div></div>`;
+    ${typeof filtrosHtml === 'function' ? filtrosHtml() : ''}${typeof comparadorHtml === 'function' ? comparadorHtml() : ''}
+    <div class="list" id="listaJug">${listaPlantelHtml()}</div></div>`;
+}
+function listaMercadoHtml(){
+  const lleno = state.plantel.length >= 26;
+  const vis = typeof filtrarJugadores === 'function' ? filtrarJugadores(ui.mercado) : ui.mercado.slice();
+  return vis.map(j => {
+    const i = ui.mercado.indexOf(j);
+    const precio = precioJugador(j);
+    const puede = state.stats.caja >= precio && !lleno;
+    const sel = (ui.cmp || []).includes(j.nombreCompleto);
+    return `<div class="club-card static ${puede ? '' : 'dim'}">${playerChip(j)}<div class="buy"><b>${fmtCaja(precio)}</b><button class="btn sm ${sel ? 'primary' : 'ghost'}" data-act="cmp" data-v="${esc(j.nombreCompleto)}" aria-pressed="${sel}">${esc(t('cmp.btn'))}</button><button class="btn sm primary" data-act="comprar" data-v="${i}" ${puede ? '' : 'disabled'}>${esc(t('mercado.comprar'))}</button></div>
+      ${j.cualidad ? `<div class="mut">${esc(t('qd.' + j.cualidad))}</div>` : ''}</div>`;
+  }).join('');
 }
 function pantallaMercado(){
   if(!ui.mercado.length) ui.mercado = generarCandidatosMercado(state.rng, state.club, 6);
   const lleno = state.plantel.length >= 26;
-  const items = ui.mercado.map((j, i) => {
-    const precio = precioJugador(j);
-    const puede = state.stats.caja >= precio && !lleno;
-    return `<div class="club-card static ${puede ? '' : 'dim'}">${playerChip(j)}<div class="buy"><b>${fmtCaja(precio)}</b><button class="btn sm primary" data-act="comprar" data-v="${i}" ${puede ? '' : 'disabled'}>${esc(t('mercado.comprar'))}</button></div>
-      ${j.cualidad ? `<div class="mut">${esc(t('qd.' + j.cualidad))}</div>` : ''}</div>`;
-  }).join('');
+  const items = listaMercadoHtml();
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="volver">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('mercado.titulo'))}</h2></div>
     <p class="mut">${esc(lleno ? t('mercado.lleno') : t('mercado.ayuda'))}</p>
-    <div class="list">${items || `<p class="mut">${esc(t('mercado.sin'))}</p>`}</div>
+    ${typeof filtrosHtml === 'function' ? filtrosHtml() : ''}${typeof comparadorHtml === 'function' ? comparadorHtml() : ''}
+    <div class="list" id="listaJug">${items || `<p class="mut">${esc(t('mercado.sin'))}</p>`}</div>
     <button class="btn" data-act="actualizarMercado">${esc(t('mercado.actualizar'))}</button></div>`;
 }
 
@@ -293,12 +318,12 @@ function pantallaEvento(){
   const ctx = state.ctx;
   return `<div class="screen">${hud()}
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${state.eventos.length}" aria-valuenow="${state.idx}"><div style="width:${(state.idx / state.eventos.length) * 100}%"></div></div>
-    <div class="mut center">${esc(t('evento.n', { n: state.idx + 1, total: state.eventos.length }))} · ${esc(t('cat.' + ev.cat))} · 🎯 ${esc(objetivo().cumplido ? t('evento.objok') : t('evento.objmal'))} · 📊 ${ordinal(miPuesto())}</div>
-    <h2 tabindex="-1">${esc(sustituirTexto(ev.titulo, ctx))}</h2>
+    <div class="evmeta"><span class="cat" data-cat="${esc(ev.cat)}">${esc(t('cat.' + ev.cat))}</span><span>${esc(t('evento.n', { n: state.idx + 1, total: state.eventos.length }))}</span><span>🎯 ${esc(objetivo().cumplido ? t('evento.objok') : t('evento.objmal'))}</span><span>📊 ${ordinal(miPuesto())}</span></div>
+    <div class="evcard" data-cat="${esc(ev.cat)}"><h2 tabindex="-1">${esc(sustituirTexto(ev.titulo, ctx))}</h2>
     ${playerChip(ctx.jugador)}
-    <p class="ctx">${esc(sustituirTexto(ev.contexto, ctx))}</p>
-    <div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><b>${esc(sustituirTexto(o.texto, ctx))}</b><span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span></button>`).join('')}</div>
-    <div class="rowbtn"><button class="btn ghost sm" data-act="irPlantel">${esc(t('btn.plantel'))}</button><button class="btn ghost sm" data-act="irMercado">${esc(t('btn.mercado'))}</button><button class="btn ghost sm" data-act="irFormacion">${esc(t('btn.formacion'))}</button><button class="btn ghost sm" data-act="irTabla">${esc(t('btn.tabla'))}</button><button class="btn ghost sm" data-act="irClub">${esc(t('btn.club'))}</button></div>
+    <p class="ctx">${esc(sustituirTexto(ev.contexto, ctx))}</p></div>
+    <div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><i class="key" aria-hidden="true">${i + 1}</i><b>${esc(sustituirTexto(o.texto, ctx))}</b><span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span></button>`).join('')}</div>
+    <div class="rowbtn"><button class="btn ghost sm" data-act="irPlantel">${esc(t('btn.plantel'))}</button><button class="btn ghost sm" data-act="irMercado">${esc(t('btn.mercado'))}</button><button class="btn ghost sm" data-act="irFormacion">${esc(t('btn.formacion'))}</button><button class="btn ghost sm" data-act="irTabla">${esc(t('btn.tabla'))}</button><button class="btn ghost sm" data-act="irClub">${esc(t('btn.club'))}</button>${typeof botonesEventoExtra === 'function' ? botonesEventoExtra() : ''}</div>
   </div>`;
 }
 function pantallaResultado(){
@@ -313,6 +338,7 @@ function pantallaResultado(){
     <div class="chips">${chipDelta('gestion', d.gestion)}${chipDelta('prensa', d.prensa)}${chipDelta('resultado', d.resultado)}${chipDelta('caja', d.caja)}${chipDelta('vestuario', d.vestuario)}</div>
     ${r.notas.map(n => `<div class="nota">${esc(n)}</div>`).join('')}${warn}${fin}
     <button class="btn primary" data-act="siguiente">${esc(state.fin || state.idx + 1 >= state.eventos.length ? t('res.cierre') : t('res.siguiente'))}</button>
+    ${typeof botonesResultadoExtra === 'function' ? botonesResultadoExtra() : ''}
   </div>`;
 }
 
@@ -326,6 +352,7 @@ function pantallaTabla(){
   const pos = miPuesto();
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="volver">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('tabla.titulo'))}</h2></div>
     <p class="mut">${esc(t('tabla.texto', { f: state.partidos.length, total: FECHAS, pos: ordinal(pos), zona: t('zona.' + zonaLiga(pos)) }))}</p>
+    <p class="mut">${esc(t('liga.div.texto', { div: t('liga.div.' + (state.division || 1)) }))}</p>
     ${tablaHtml()}
     <button class="btn" data-act="irPartidos">${esc(t('tabla.partidos'))}</button></div>`;
 }
@@ -356,6 +383,7 @@ function pantallaFinal(){
   const copa = state.copa.estado;
   return `<div class="screen center">
     <div class="mut">${esc(t('car.temporada', { n: state.temporada }))}</div>
+    ${(!state.fin && (miPuesto() === 1 || state.copa.estado === 'campeon')) ? medallaSvg(miPuesto() === 1 ? '🏆' : '🥇') : ''}
     ${crestSvg(state.club.crest, 'lg anim')}
     <h2 tabindex="-1">${esc(state.club.nombre)}</h2><div class="mut">${bandera(state.club.paisCode)} ${esc(difLabel(state.club.dif))}</div>
     <h1 class="verd">${esc(v.titulo)}</h1>
@@ -363,6 +391,7 @@ function pantallaFinal(){
     <div class="final-stats"><div><b>${signo(s.resultado)}</b><small>${esc(t('hud.resultado'))}</small></div><div><b>${Math.round(s.gestion)}</b><small>${esc(t('hud.gestion'))}</small></div><div><b>${Math.round(s.prensa)}</b><small>${esc(t('hud.prensa'))}</small></div><div><b>${fmtCaja(s.caja)}</b><small>${esc(t('hud.caja'))}</small></div><div><b>${Math.round(s.vestuario)}</b><small>${esc(t('hud.vestuario'))}</small></div></div>
     <div class="nota">${esc(t('final.objetivo', { texto: objetivo().texto }))} <b>${esc(state.fin ? t('final.nocumplido') : objetivo().cumplido ? t('final.cumplido') : t('final.nocumplido'))}</b></div>
     ${g ? `<div class="nota">${esc(t('final.goleador', { jugador: g.nombre, n: g.goles }))}</div>` : ''}
+    ${typeof extraFinalHtml === 'function' ? extraFinalHtml() : ''}
     <div class="nota">${esc(t('final.copa', { estado: t('copa.estado.' + copa) }))}</div>
     <h3 class="sub">${esc(t('final.camiseta'))}</h3>${camisetaSvg(state.club.crest, 'sm2', state.club.nombre)}
     <h3 class="sub">${esc(t('tabla.final'))}</h3>${tablaHtml()}
@@ -370,6 +399,7 @@ function pantallaFinal(){
     ${carreraHtml()}
     <button class="btn primary" data-act="compartir">${esc(t('final.compartir'))}</button>
     <button class="btn" data-act="descargarTarjeta">${esc(t('final.descargar'))}</button>
+    ${typeof botonesFinalExtra === 'function' ? botonesFinalExtra() : ''}
     ${state.fin ? '' : `<button class="btn primary" data-act="proxTemporada">${esc(t('final.siguiente', { n: state.temporada + 1 }))}</button>`}
     <button class="btn" data-act="irInicio">${esc(t('final.jugar'))}</button>
     ${disclaimer()}</div>`;
@@ -387,6 +417,7 @@ function panelHtml(){
     ${sw('toggleContraste', A11Y.hc, t('a11y.contraste'))}
     ${sw('toggleMovimiento', A11Y.rm, t('a11y.movimiento'))}
     ${sw('toggleSonido', SFX.on, t('a11y.sonido'))}
+    ${typeof panelExtraHtml === 'function' ? panelExtraHtml() : ''}
     <button class="btn primary" data-act="cerrarAjustes" id="btnCerrarAjustes">${esc(t('a11y.cerrar'))}</button>
   </div></div>`;
 }
@@ -402,17 +433,19 @@ let _pantallaPrevia = null;
 function render(){
   const cambio = _pantallaPrevia !== ui.screen;
   app.dataset.screen = ui.screen;
-  app.innerHTML = `<button class="ajustes" data-act="abrirAjustes" aria-label="${esc(t('a11y.abrir'))}" title="${esc(t('a11y.abrir'))}">⚙</button>` + PANTALLAS[ui.screen]() + (ui.panel ? panelHtml() : '');
+  app.innerHTML = `<button class="ajustes" data-act="abrirAjustes" aria-label="${esc(t('a11y.abrir'))}" title="${esc(t('a11y.abrir'))}">⚙</button>` + PANTALLAS[ui.screen]() + (ui.panel ? panelHtml() : '') + (typeof dialogoHtml === 'function' ? dialogoHtml() : '');
   const skip = document.getElementById('skipLink'); if(skip) skip.textContent = t('a11y.saltar');
   if(cambio){
     window.scrollTo(0, 0);
     _pantallaPrevia = ui.screen;
     if(ui.screen === 'resultado' && state && state.resultado) anunciar(state.resultado.msg);
     else anunciar(t('a11y.pantalla', { nombre: t('pantalla.' + ui.screen) }));
-    const h = app.querySelector('h1,h2'); if(h && !ui.panel) h.focus({ preventScroll: true });
+    const h = app.querySelector('h1,h2'); if(h && !ui.panel && !ui.dialogo) h.focus({ preventScroll: true });
   }
   if(ui.panel){ const b = document.getElementById('dlgTit'); if(b) b.focus({ preventScroll: true }); }
+  if(ui.dialogo){ const b = document.getElementById('dlgTit2'); if(b) b.focus({ preventScroll: true }); }
   if(ui.screen === 'resultado' && state && state.resultado) flashHud(state.resultado.antes);
+  if(typeof postRender === 'function') postRender(ui.screen);
 }
 function refrescarPreviewCrear(){
   const p = document.querySelector('.preview');
@@ -605,7 +638,7 @@ function leerSeed(){
 }
 /* atajos de teclado: 1-4 eligen opción; Enter avanza */
 document.addEventListener('keydown', e => {
-  if(e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+  if(e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || ui.dialogo || ui.panel) return;
   if(ui.screen === 'evento' && /^[1-4]$/.test(e.key)){
     const b = app.querySelectorAll('[data-act="opcion"]')[Number(e.key) - 1];
     if(b){ e.preventDefault(); b.click(); }
@@ -618,7 +651,8 @@ app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if(!el || el.disabled) return;
   if(el.id === 'overlay' && e.target !== el) return;
-  onAct(el.dataset.act, el.dataset.v, el);
+  const ir = () => onAct(el.dataset.act, el.dataset.v, el);
+  if(typeof conSeguimientoCrest === 'function') conSeguimientoCrest(el.dataset.act, ir); else ir();
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && ui.panel){ ui.panel = false; render(); const b = document.querySelector('.ajustes'); if(b) b.focus(); }
@@ -635,6 +669,7 @@ app.addEventListener('input', e => {
     let val = el.value;
     if(['stars','ribbonStyle'].includes(key)) val = Number(val);
     if(key === 'ornamento') val = val || null;
+    if(typeof snapshotCrest === 'function') snapshotCrest();
     c[key] = val;
     normalizarTinturas(c);
     ui.cfg.aviso = false;
@@ -648,5 +683,6 @@ app.addEventListener('input', e => {
   construirDiccionarioEs();
   aplicarA11y();
   inicializarPool();
+  if(typeof alArrancar === 'function') alArrancar();
   render();
 })();

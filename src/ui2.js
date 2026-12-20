@@ -18,6 +18,8 @@ function pantallaClub(){
     <p class="mut">${esc(t('club.cuota.' + e.cuota + '.d'))}</p>
     <button class="btn" data-act="obras" ${state.stats.caja >= obras ? '' : 'disabled'}>${esc(t('club.obras', { precio: fmtCaja(obras) }))}</button>
 
+    ${typeof tacticaHtml === 'function' ? tacticaHtml() : ''}
+
     <h3 class="sub">${esc(t('club.cantera'))}</h3>
     <div class="nota">${esc(t('club.cantera.n', { n: state.cantera }))}</div>
     <p class="mut">${esc(t('club.cantera.d'))}</p>
@@ -56,7 +58,7 @@ function pantallaPartidos(){
     return `<div class="club-card static partido ${r}"><span class="res" aria-label="${esc(t('part.' + r))}">${esc(t('part.' + r))}</span>
       <div class="grow"><b>${esc(t('part.fecha', { n: p.f }))}: ${esc(state.club.nombre)} ${p.gf} - ${p.ga} ${esc(p.rival)}</b>${p.clasico ? ` <em class="tag">${esc(t('part.clasico'))}</em>` : ''}
       <div class="mut">${p.goles.length ? esc(t('part.goles', { lista: p.goles.map(n => n.split(' ').slice(-1)[0]).join(', ') })) : ''}</div></div>
-      <b>${esc(t('part.pts', { n: p.pts }))}</b></div>`;
+      <b>${esc(t('part.pts', { n: p.pts }))}</b>${typeof botonPartido === 'function' ? botonPartido('liga', ps.indexOf(p)) : ''}</div>`;
   }).join('');
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="irTabla">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('part.titulo'))}</h2></div>
     ${g ? `<div class="nota">${esc(t('part.goleador', { jugador: g.nombre, n: g.goles }))}</div>` : ''}
@@ -71,6 +73,7 @@ function pantallaCopa(){
     <h2 tabindex="-1">${esc(t('copa.ronda.' + m.ronda))}</h2>
     <div class="big small">${esc(marcador)}</div>
     ${m.pen ? `<div class="mut">${esc(t('copa.penales', { a: m.pen[0], b: m.pen[1] }))}</div>` : ''}
+    ${typeof botonPartido === 'function' ? botonPartido('copa', c.partidos.indexOf(m)) : ''}
     <div class="${m.gano ? 'nota' : 'aviso show'}" role="status">${esc(m.gano ? (c.estado === 'campeon' ? t('copa.campeon') : t('copa.gana')) : t('copa.pierde'))}</div>
     ${m.premio ? `<div class="chips">${chipDelta('caja', m.premio)}</div><div class="mut">${esc(t('copa.premio', { n: fmtCaja(m.premio) }))}</div>` : ''}
     <button class="btn primary" data-act="copaSeguir">${esc(t('btn.continuar'))}</button></div>`;
@@ -112,7 +115,7 @@ function pantallaRenov(){
     <button class="btn primary" data-act="renovListo">${esc(t('ren.listo'))}</button></div>`;
 }
 
-const PANTALLAS_EXTRA = { club: pantallaClub, sponsor: pantallaSponsor, partidos: pantallaPartidos, copa: pantallaCopa, invierno: pantallaInvierno, renov: pantallaRenov };
+const PANTALLAS_EXTRA = { club: pantallaClub, sponsor: pantallaSponsor, partidos: pantallaPartidos, copa: pantallaCopa, invierno: pantallaInvierno, renov: pantallaRenov, historia: pantallaHistoria, partidoVivo: pantallaPartidoVivo };
 
 function onActExtra(act, v, el){
   switch(act){
@@ -155,7 +158,7 @@ function onActExtra(act, v, el){
     case 'invDT': state.invierno.dts = generarDTs(state.rng, state.club); break;
     case 'invHacerDT': { const p = precioCambioDT(); if(state.stats.caja < p) break; state.stats.caja -= p; state.dt = state.invierno.dts[Number(v)]; state.invierno.dts = null; break; }
     case 'invListo': terminarHook(); break;
-    default: return false;
+    default: return typeof onActMas === 'function' ? onActMas(act, v, el) : false;
   }
   render();
   return true;

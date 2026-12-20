@@ -36,3 +36,15 @@ Español, English, Português, Français e Italiano (se elige en el inicio o en 
 - Código en `src/`; `python3 src/build.py` genera `volvete-dirigente.html` (falla si falta un archivo).
 - `node tools/simular.js 300` simula temporadas completas (con copa, invierno y renovaciones) por dificultad y política, y audita el pool de eventos.
 - CI verifica que el HTML versionado coincida con `src/`.
+
+## Novedades v3
+Rediseño visual (temas oscuro, claro y colores del club; modo daltónico, tipografía para dislexia), partidos en vivo, táctica y lesiones, segunda división con ascenso y descenso, desafío diario y retos con código, 3 espacios de guardado + exportar/importar, estadísticas y niveles de dirigente, historia de la temporada (gráfico y línea de tiempo), deshacer en dificultad fácil, tutorial, filtros y comparador de jugadores, tarjeta vertical 9:16, enlace para compartir escudos y app instalable (PWA, funciona sin conexión).
+
+## Pruebas
+- `node tools/test.js` — pruebas del motor (determinismo, guardado, lesiones, descenso…).
+- `node tools/i18n_check.js` — las 5 lenguas tienen todas las claves y el código no usa claves inexistentes.
+- `node tools/simular.js 100` — simulación de temporadas.
+- `python tools/iconos.py` — regenera los íconos de la app.
+
+## Legal
+Ver [LEGAL.md](LEGAL.md): todos los nombres de clubes son inventados, no hay servicios externos de tipografías y el juego incluye términos de uso y política de privacidad.

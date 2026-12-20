@@ -53,7 +53,7 @@ function iniciarEstadio(dif){
   const aforo = dif === 'facil' ? 55 : dif === 'medio' ? 28 : 9;
   return { aforo, socios: +(aforo * 0.7).toFixed(1), cuota: 'normal' };
 }
-function ingresoPorEvento(){ return Math.round(state.estadio.socios * CUOTA_FACTOR[state.estadio.cuota]); }
+function ingresoPorEvento(){ return Math.round(state.estadio.socios * CUOTA_FACTOR[state.estadio.cuota] * (state.division === 2 ? 0.65 : 1)); }
 function precioObras(){ return Math.round(30 + state.estadio.aforo * 1.6); }
 
 /* ---------- sponsors ---------- */
@@ -83,20 +83,54 @@ function liquidarSponsor(notas){
 function puntosAcumulados(){ return state.partidos.reduce((a, p) => a + p.pts, 0); }
 function objetivoPuntos(prog){ return Math.max(0, Math.round(PTS_BASE * prog + PTS_POR_RESULTADO * state.stats.resultado)); }
 function pesoGoleador(j){
-  const base = { DEL: 5, MED: 2.5, DEF: 0.7, ARQ: 0.02 }[j.pos] || 1;
+  const base = ({ DEL: 5, MED: 2.5, DEF: 0.7, ARQ: 0.02 }[j.pos] || 1) * (state.tactica === 'pelota' && j.pos === 'DEF' ? 3.5 : 1) * (state.tactica === 'contra' && j.pos === 'DEL' ? 1.3 : 1);
   return base * (0.6 + j.rating / 100) * (j.cualidad === 'cazagoles' ? 2 : 1);
 }
 function elegirGoleador(rng){
   const tit = titularesComoJugadores(state.plantel, state.titulares);
-  const lista = tit.length ? tit : state.plantel;
+  const base = tit.length ? tit : state.plantel;
+  const sanos = base.filter(j => !(j.lesion > 0));
+  const lista = sanos.length ? sanos : base;
   const w = lista.map(pesoGoleador), tot = w.reduce((a, b) => a + b, 0);
   let r = rng() * tot;
   for(let i = 0; i < lista.length; i++){ r -= w[i]; if(r <= 0) return lista[i]; }
   return lista[lista.length - 1];
 }
+/* ---------- tacticas y lesiones ---------- */
+const TACTICAS = ['equilibrada', 'presion', 'contra', 'pelota'];
+function ajustarGolesTactica(gf, ga, pts, rng){
+  const tc = state.tactica || 'equilibrada';
+  if(tc === 'presion'){
+    if(pts === 3 && rng() < 0.5) gf++; else if(pts === 1 && rng() < 0.4){ gf++; ga++; } else if(pts === 0 && rng() < 0.4) ga++;
+  } else if(tc === 'contra'){
+    if(pts === 3){ gf = Math.min(gf, 2); if(rng() < 0.6) ga = 0; if(gf <= ga) gf = ga + 1; }
+    else if(pts === 1){ gf = ga = Math.min(gf, 1); }
+    else { gf = Math.min(gf, 1); if(gf >= ga) ga = gf + 1; }
+  }
+  return [gf, ga];
+}
+function lesionados(){ return state.plantel.filter(j => j.lesion > 0); }
+function actualizarLesiones(i, rng){
+  const notas = [];
+  state.plantel.forEach(j => { if(j.lesion > 0) j.lesion--; });
+  const tit = new Set(Object.values(state.titulares).filter(Boolean));
+  const prob = 0.018 * (state.tactica === 'presion' ? 1.7 : state.tactica === 'contra' ? 0.9 : 1);
+  state.plantel.forEach(j => {
+    if(!tit.has(j.nombreCompleto) || j.lesion > 0) return;
+    if(rng() >= prob) return;
+    j.lesion = 2 + Math.floor(rng() * 5);
+    const slot = SLOTS.find(s => state.titulares[s.id] === j.nombreCompleto);
+    const usados = new Set(Object.values(state.titulares).filter(Boolean));
+    const suplente = slot && state.plantel.filter(x => x.pos === slot.pos && !usados.has(x.nombreCompleto) && !(x.lesion > 0)).sort((a, b) => b.rating - a.rating)[0];
+    if(suplente) state.titulares[slot.id] = suplente.nombreCompleto;
+    notas.push({ jugador: j.nombreCompleto, n: j.lesion, entra: suplente ? suplente.nombreCompleto : null, fecha: i + 1 });
+  });
+  return notas;
+}
 function jugarFechasHasta(hasta){
   hasta = Math.min(FECHAS, hasta);
-  if(!state.liga.calendario) state.liga = crearLiga(state.seed, state.club.nombre);
+  state.notasLesion = state.notasLesion || [];
+  if(!state.liga.calendario) state.liga = crearLiga(state.seed, state.club.nombre, state.division);
   while(state.partidos.length < hasta){
     const i = state.partidos.length;
     const need = objetivoPuntos((i + 1) / FECHAS) - puntosAcumulados();
@@ -106,6 +140,8 @@ function jugarFechasHasta(hasta){
     if(pts === 3){ gf = 1 + Math.floor(rng() * 3); ga = Math.floor(rng() * gf); }
     else if(pts === 1){ gf = ga = Math.floor(rng() * 3); }
     else { ga = 1 + Math.floor(rng() * 3); gf = Math.floor(rng() * ga); }
+    [gf, ga] = ajustarGolesTactica(gf, ga, pts, rng);
+    actualizarLesiones(i, rng).forEach(n => state.notasLesion.push(n));
     const goles = [];
     for(let g = 0; g < gf; g++){
       const j = elegirGoleador(rng);
@@ -113,7 +149,7 @@ function jugarFechasHasta(hasta){
       state.goles[j.nombreCompleto] = (state.goles[j.nombreCompleto] || 0) + 1;
     }
     const ri = state.liga.calendario[i];
-    state.partidos.push({ f: i + 1, rival: state.liga.rivales[ri].nombre, clasico: ri === 0, gf, ga, pts, goles });
+    state.partidos.push({ f: i + 1, rival: state.liga.rivales[ri].nombre, clasico: ri === 0, gf, ga, pts, goles, tac: state.tactica || 'equilibrada' });
   }
 }
 function goleadorDelEquipo(){
@@ -224,7 +260,10 @@ function premioTemporada(pos){
 }
 function proximaTemporada(){
   const s = state, v = veredicto(), pos = v.puesto;
-  s.carrera.temporadas.push({ n: s.temporada, puesto: pos, titulo: v.titulo, score: v.score, copa: s.copa.estado });
+  s.carrera.temporadas.push({ n: s.temporada, puesto: pos, titulo: v.titulo, score: v.score, copa: s.copa.estado, div: s.division || 1 });
+  s.avisoDiv = null;
+  if((s.division || 1) === 1 && pos >= LIGA_N - 1){ s.division = 2; s.avisoDiv = 'baja'; }
+  else if(s.division === 2 && pos <= 2){ s.division = 1; s.avisoDiv = 'sube'; }
   if(pos === 1) s.carrera.titulos++;
   if(s.copa.estado === 'campeon') s.carrera.copas++;
   const premio = premioTemporada(pos);
@@ -250,7 +289,8 @@ function proximaTemporada(){
   s.eventos = m.eventos; s.reservas = m.reservas; s.idx = 0;
   s.flags = { clasico: true }; s.historial = []; s.ctx = null; s.resultado = null; s.fin = null;
   s.vendidos = []; s.ventas = 0; s.fichajes = 0; s.encadenados = 0; s.guardado = false; s.cerrada = false; s.notasCierre = [];
-  s.liga = crearLiga(s.seed, s.club.nombre); s.partidos = []; s.goles = {};
+  s.liga = crearLiga(s.seed, s.club.nombre, s.division); s.partidos = []; s.goles = {}; s.curva = []; s.notasLesion = [];
+  s.plantel.forEach(j => { j.lesion = 0; });
   s.copa = nuevaCopa(); s.hooks = {}; s.sponsor = null; s.invierno = null; s.sponsorsOfrecidos = null;
   s.personajes = crearPersonajes(s.rng, s.club.paisCode);
   insertarClasicos();
