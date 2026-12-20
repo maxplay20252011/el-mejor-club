@@ -7249,6 +7249,474 @@ EVENTOS_I18N.en = Object.assign(EVENTOS_I18N.en || {}, {
 
 });
 
+/* ===== ev_en_4.js ===== */
+/* Event templates (eventos2.js and later additions) translated to English. Part 4: the remaining templates. */
+EVENTOS_I18N.en = Object.assign(EVENTOS_I18N.en || {}, {
+
+  "dep_arbitraje_polemico": { titulo:"A refereeing decision that burns",
+    contexto:"After {FALLO}, the manager wants the club to lodge a formal complaint. {REACCION}.",
+    variables:{ FALLO:["a penalty that never was","a goal disallowed without explanation","a dubious sending-off"],
+                REACCION:["The dressing room is furious","The press is replaying it on a loop","The fans have already started the mockery"] },
+    opciones:[
+      { texto:"Lodge the complaint", sub:"Institutional anger", msg:"The complaint made every outlet. It doesn't change the result, but the squad felt backed." },
+      { texto:"Tone it down", sub:"You protect your relationship with the league", msg:"You chose caution. The squad felt you had not defended them." },
+      { texto:"Ask for a meeting with the referees' committee", sub:"Could improve things or make them worse", ok:{ msg:"The meeting worked: the next match was refereed even-handedly." }, mal:{ msg:"They took it as undue pressure and the atmosphere with the referees got worse." } },
+    ] },
+
+  "dep_juvenil_debut": { titulo:"A youngster's debut",
+    contexto:"The manager wants to give {JUGADOR}, {JPOS} aged {JEDAD}, a chance {CONTEXTO_D}. The kid is on edge.",
+    variables:{ CONTEXTO_D:["in a key match","against a direct rival","as a starter in the cup"] },
+    opciones:[
+      { texto:"Let him debut", sub:"You back the academy", msg:"{JUGADOR} made his debut and showed character. The stands took to him straight away." },
+      { texto:"Wait for a better moment", sub:"No risk", msg:"You saved him for another occasion. The youngster felt a door had been closed." },
+      { texto:"Keep him on the bench, available", sub:"Halfway house", ok:{ msg:"He came on in the closing minutes and changed the match." }, mal:{ msg:"He didn't play and the manager was slightly annoyed." } },
+    ] },
+
+  "dep_lesion_figura": { titulo:"The star is only just fit",
+    contexto:"{JUGADOR} ({JPOS}, rated {JRATING}) picked up an injury {GRAVEDAD}. The medical staff say he can play on Sunday, but at a risk.",
+    variables:{ GRAVEDAD:["during the week","in the last training session","without anyone noticing"] },
+    opciones:[
+      { texto:"Play him anyway", sub:"All or nothing", ok:{ msg:"{JUGADOR} played with painkillers and won the match on his own." }, mal:{ msg:"{JUGADOR} made the injury worse: he lost the match and several weeks." } },
+      { texto:"Look after him", sub:"Lose the match, win the season", msg:"{JUGADOR} rested. Points were lost, but he will return fully fit." },
+      { texto:"Bring in a replacement in a hurry", sub:"It costs money, but you get cover", msg:"You solved it with an emergency signing who delivered." },
+    ] },
+
+  "dep_tecnico_ultimatum": { titulo:"The manager issues an ultimatum",
+    contexto:"The manager threatens to leave unless he gets {PEDIDO_T}. He has the backing of the dressing room and the stands.",
+    variables:{ PEDIDO_T:["two signings before the end of the month","more decision-making power","a club official kept away from the dressing room"] },
+    opciones:[
+      { texto:"Give him what he wants", sub:"You keep him, at a price", msg:"You gave in. The manager stayed and the squad breathed again." },
+      { texto:"Negotiate a middle ground", sub:"Something for each side", msg:"You reached a half-way deal. Nobody was fully happy." },
+      { texto:"Let him go", sub:"You assert your authority", msg:"You let the manager leave. The board applauded; the dressing room did not." },
+    ] },
+
+  "dep_amistoso": { titulo:"Offer for an international friendly",
+    contexto:"A club from {PAIS_A} offers to come and play a friendly at {CLUB}: {OFERTA_A}.",
+    variables:{ PAIS_A:["Europe","Brazil","Asia","Mexico"],
+                OFERTA_A:["they pay well but it wrecks the pre-season","it is an honour but they pay nothing","it is a great shop window for the youngsters"] },
+    opciones:[
+      { texto:"Accept", sub:"Money and visibility", msg:"The friendly drew a good crowd. The squad ended up tired." },
+      { texto:"Decline", sub:"Focus on the league", msg:"You turned down the offer. The manager was grateful for the rest." },
+      { texto:"Negotiate date and format", sub:"A middle option", msg:"Date and terms were adjusted: it worked out for everyone." },
+    ] },
+
+  "eco_sede_alquiler": { titulo:"Renting out the clubhouse for events",
+    contexto:"A company wants to rent {ESPACIO} at {CLUB} for {EVENTO_E}. It is fresh money, but neighbours and members have opinions.",
+    variables:{ ESPACIO:["the main hall","the training pitches","the car park"],
+                EVENTO_E:["a technology fair","a huge wedding","a corporate conference"] },
+    opciones:[
+      { texto:"Accept the rental", sub:"Extra income, some noise", msg:"The rental was a commercial success, with a few minor complaints." },
+      { texto:"Refuse", sub:"The clubhouse belongs to the club", msg:"You protected the club's identity. The accounts noticed." },
+      { texto:"Accept with conditions", sub:"You ask for a share of the takings", ok:{ msg:"You secured a good deal with a percentage of the takings." }, mal:{ msg:"The company pulled out and you were left with neither the event nor the income." } },
+    ] },
+
+  "eco_sueldos_atrasados": { titulo:"Unpaid wages",
+    contexto:"The club owes staff {ATRASO}. The union is threatening {MEDIDA}.",
+    variables:{ ATRASO:["two months of wages","the bonuses from the last quarter","social security contributions"],
+                MEDIDA:["a strike","a public complaint","a rally outside the clubhouse"] },
+    opciones:[
+      { texto:"Pay immediately", sub:"The conflict is defused", msg:"You paid everything and the union called off the dispute." },
+      { texto:"Payment plan", sub:"Relief today, commitment tomorrow", msg:"You agreed a payment plan with interest." },
+      { texto:"Weather the dispute", sub:"You protect the cash", msg:"You held out. The strike hurt the club's image and the squad." },
+    ] },
+
+  "eco_clausula_rescision": { titulo:"Release clause",
+    contexto:"A club from {DESTINO_C} triggers the release clause of {JUGADOR}, {JPOS} aged {JEDAD}, for a sum that {MONTO_C}.",
+    variables:{ DESTINO_C:["Mexico","Europe","the Middle East","Brazil"],
+                MONTO_C:["is reasonable","is very good for the accounts","is low for his level"] },
+    opciones:[
+      { texto:"Let him go", sub:"The accounts breathe", msg:"{JUGADOR} left. A fortune came in, but you lost your star." },
+      { texto:"Renegotiate his contract", sub:"You pay to keep him", msg:"You improved {JUGADOR}'s contract and he stayed." },
+      { texto:"Ask the buyer for more money", sub:"Ambitious", ok:{ msg:"The buyer agreed to pay more. A great piece of business." }, mal:{ msg:"The deal collapsed and {JUGADOR} resented the way it was handled." } },
+    ] },
+
+  "eco_inundacion": { titulo:"Damage to the stadium",
+    contexto:"A storm caused {DANO}. Repairs are urgent before the next home match.",
+    variables:{ DANO:["leaks in the dressing room","part of the covered stand to collapse","flooding on the pitch"] },
+    opciones:[
+      { texto:"Repair it now", sub:"Expensive but immediate", msg:"Everything was fixed in time. The club was back in order." },
+      { texto:"Partial repair", sub:"The bare minimum to play", msg:"Only the minimum was done. Some details are still pending." },
+      { texto:"Call on the members to help", sub:"A community gesture", msg:"Members pitched in as volunteers and came out of it stronger." },
+    ] },
+
+  "eco_tienda_online": { titulo:"Launching the club's online shop",
+    contexto:"A company offers to build the online shop for {CLUB}: {PROPUESTA_T}.",
+    variables:{ PROPUESTA_T:["with delivery nationwide","with personalised shirts","with a retro collection"] },
+    opciones:[
+      { texto:"Do it with the company", sub:"Small investment, new income", msg:"The online shop got off to a good start and brought in income." },
+      { texto:"Do it in-house", sub:"More control, more cost", msg:"They built the shop in-house. It took longer, but it stays with the club." },
+      { texto:"Postpone the project", sub:"Not the right time", msg:"You postponed the shop. Other clubs have already done it." },
+    ] },
+
+  "ins_denuncia_anonima": { titulo:"Anonymous complaint",
+    contexto:"An anonymous complaint arrived about {TEMA_D}. Nobody knows whether it is true, but it is going round the members.",
+    variables:{ TEMA_D:["irregularities in a contract","unjustified spending","favouritism towards a supplier"] },
+    opciones:[
+      { texto:"Investigate thoroughly", sub:"Transparency, even if it hurts", msg:"The investigation cleared up the doubts and showed you were serious." },
+      { texto:"Deny it publicly", sub:"You defend your record", msg:"You denied everything. Some members still have their doubts." },
+      { texto:"Ignore it", sub:"Let it die down by itself", msg:"You ignored the complaint and it snowballed." },
+    ] },
+
+  "ins_reforma_estatuto": { titulo:"Reform of the statutes",
+    contexto:"A group of members proposes reforming the statutes to {REFORMA}. The opposition is fiercely against.",
+    variables:{ REFORMA:["limit re-election","allow digital voting","create an ethics committee"] },
+    opciones:[
+      { texto:"Support the reform", sub:"You modernise the club", msg:"The reform passed and the club gained legitimacy." },
+      { texto:"Block it", sub:"You preserve the status quo", msg:"You blocked it and the opposition hardened." },
+      { texto:"Propose a moderate version", sub:"The middle road", ok:{ msg:"The moderate version won consensus." }, mal:{ msg:"The proposal convinced nobody." } },
+    ] },
+
+  "ins_viaje_dirigentes": { titulo:"Officials' trip",
+    contexto:"It leaked that a group of officials travelled to {DESTINO_V} using club funds. Members demand explanations.",
+    variables:{ DESTINO_V:["Europe","the United States","Qatar"] },
+    opciones:[
+      { texto:"Return the money and apologise", sub:"A strong gesture", msg:"You returned the money. The gesture calmed things down." },
+      { texto:"Justify the trip", sub:"It was to look for sponsors", msg:"The justification didn't convince anyone, but nobody dug deeper." },
+      { texto:"Point at the opposition", sub:"Counter-attack", msg:"You accused the opposition of stirring up the scandal. The rift deepened." },
+    ] },
+
+  "ins_sede_inauguracion": { titulo:"Opening of a new facility",
+    contexto:"{OBRA_I} is finished and the mayor wants to cut the ribbon. {OBSERVACION}.",
+    variables:{ OBRA_I:["The new canteen","A renovated stand","The youth teams' gym"],
+                OBSERVACION:["It cost more than planned","Some neighbours are unhappy","The opposition says it opened half-finished"] },
+    opciones:[
+      { texto:"Hold a big ceremony", sub:"Visibility", msg:"The ceremony was a media success." },
+      { texto:"Open without ceremony", sub:"Austere", msg:"You opened quietly. The sobriety was noticed." },
+      { texto:"Invite the longest-standing members", sub:"Recognition", msg:"The veteran members cut the ribbon. There were tears." },
+    ] },
+
+  "ins_tribunal_disciplina": { titulo:"Summoned by the disciplinary committee",
+    contexto:"{JUGADOR} has been summoned for {INFRACCION}. The committee could impose a heavy sanction.",
+    variables:{ INFRACCION:["verbal abuse of the referee","a controversial statement","an obscene gesture at the rival fans"] },
+    opciones:[
+      { texto:"Defend him with lawyers", sub:"It costs, but you protect him", msg:"They managed to reduce the sanction. {JUGADOR} felt backed." },
+      { texto:"Leave him on his own", sub:"Full sanction", msg:"The full sanction came down. The squad took note." },
+      { texto:"Fine him internally", sub:"The club's authority", msg:"You imposed an internal fine. It brought the group into line." },
+    ] },
+
+  "med_entrevista_exclusiva": { titulo:"Exclusive interview",
+    contexto:"{MEDIO} offers you an exclusive interview of {DURACION}. It is your chance to tell your side.",
+    variables:{ MEDIO:["The most-watched sports channel","A historic radio show","A widely read news site"],
+                DURACION:["half an hour","an hour live","a long feature"] },
+    opciones:[
+      { texto:"Accept", sub:"Full exposure", msg:"You were clear and firm. The interview had a positive impact." },
+      { texto:"Accept and be blunt", sub:"You could shine or sink", ok:{ msg:"You were blunt and convincing. It was remembered as the interview of the year." }, mal:{ msg:"Some remarks slipped out and went viral." } },
+      { texto:"Decline", sub:"You protect your timing", msg:"You turned the interview down. The outlet took it coldly." },
+    ] },
+
+  "med_filtracion": { titulo:"An internal chat leaked",
+    contexto:"A chat between officials leaked in which they talk about {FILTRACION}. Social media is on fire.",
+    variables:{ FILTRACION:["the manager and whether he stays","a possible signing","the season's budget"] },
+    opciones:[
+      { texto:"Apologise", sub:"Humility", msg:"You apologised. The story cooled quickly." },
+      { texto:"Investigate the leaker", sub:"Hard line", msg:"You opened an investigation. The press saw it as a witch-hunt." },
+      { texto:"Play it down", sub:"It was a private chat", msg:"You played it down. The media kept at it for days." },
+    ] },
+
+  "med_premio_dirigente": { titulo:"Club of the year award",
+    contexto:"{ORGANIZADOR} wants to honour {CLUB} as {CATEGORIA}. You have to attend the gala.",
+    variables:{ ORGANIZADOR:["A sports magazine","A cable channel","A journalists' federation"],
+                CATEGORIA:["the most innovative club","the best-run club","the breakthrough of the year"] },
+    opciones:[
+      { texto:"Go with the squad", sub:"Shine alongside the players", msg:"The gala was a party. The club took the prize." },
+      { texto:"Go alone", sub:"More sober", msg:"You went to collect it on your own." },
+      { texto:"Don't go", sub:"Focus on the football", msg:"You didn't go. Someone read it as arrogance." },
+    ] },
+
+  "med_documental_club": { titulo:"A documentary about the club",
+    contexto:"A streaming platform wants to film a documentary about {CLUB}: {CONDICION_D}.",
+    variables:{ CONDICION_D:["they want full access to the dressing room","they ask to interview the officials","they want to follow the youngsters all year"] },
+    opciones:[
+      { texto:"Give full access", sub:"Risk and reward", msg:"The documentary was a success, though it showed private moments." },
+      { texto:"Limited access", sub:"Careful", msg:"You let them film what you chose. It turned out fine." },
+      { texto:"Decline", sub:"Privacy first", msg:"You protected the squad's privacy." },
+    ] },
+
+  "med_polemica_redes_jugador": { titulo:"Social media row",
+    contexto:"{JUGADOR} posted {POSTEO} and a scandal erupted.",
+    variables:{ POSTEO:["a story at 3 a.m.","a comment about the board","a photo from a party"] },
+    opciones:[
+      { texto:"Sanction him", sub:"You assert authority", msg:"You sanctioned {JUGADOR}. The group fell into line." },
+      { texto:"Talk to him in private", sub:"Discretion", msg:"You talked in private. The matter cooled." },
+      { texto:"Defend him in public", sub:"Total backing", msg:"You defended him. The dressing room was grateful; the press was not." },
+    ] },
+
+  "hin_caravana": { titulo:"Convoy to the airport",
+    contexto:"The fans are organising {EVENTO_H} and ask the players to join in.",
+    variables:{ EVENTO_H:["a farewell convoy","a flag-waving rally before the derby","a serenade at the club gates"] },
+    opciones:[
+      { texto:"Let the players take part", sub:"Closeness", msg:"The squad came out to greet them. The stands were moved." },
+      { texto:"Send a message of thanks", sub:"A prudent distance", msg:"You sent a message. It was appreciated." },
+      { texto:"Ignore it", sub:"Focus on the work", msg:"You didn't show up. Some took it badly." },
+    ] },
+
+  "hin_peña_ayuda": { titulo:"A supporters' group asks for help",
+    contexto:"The supporters' group from {BARRIO} asks the club for help to {AYUDA}. It is a neighbourhood full of passion.",
+    variables:{ BARRIO:["the south side","a country town","the factory district"],
+                AYUDA:["fix up their clubhouse","travel to a match","set up a soup kitchen"] },
+    opciones:[
+      { texto:"Help them", sub:"A gesture of solidarity", msg:"The group received the help with enormous gratitude." },
+      { texto:"Symbolic help", sub:"Something is something", msg:"You gave them a symbolic contribution." },
+      { texto:"Say there is no budget", sub:"Austerity", msg:"You told them no. They looked resigned." },
+    ] },
+
+  "hin_clasico": { titulo:"Derby week",
+    contexto:"The derby is coming. {SITUACION_C}. The whole city is talking about the match.",
+    variables:{ SITUACION_C:["Tension is at its peak","The fans want an all-or-nothing performance","The rival arrives in better form"] },
+    opciones:[
+      { texto:"Motivate the squad", sub:"Talk to them about the shirt", msg:"The speech fired up the squad." },
+      { texto:"Taunt the rival in the media", sub:"Passion or risk", ok:{ msg:"Your words lit up the derby. The team responded." }, mal:{ msg:"Your words wound up the rival and the match went badly." } },
+      { texto:"Lower the tension", sub:"Prudence", msg:"You asked for calm. The derby was an even contest." },
+    ] },
+
+  "hin_asamblea_hinchas": { titulo:"The fans ask for a meeting",
+    contexto:"A group of fans demands {RECLAMO_H}. If you don't receive them, they threaten a protest.",
+    variables:{ RECLAMO_H:["better tickets for away fans","more say for members in decisions","more matches played at the club's own stadium"] },
+    opciones:[
+      { texto:"Receive them", sub:"Open dialogue", msg:"The meeting was constructive. The protest was called off." },
+      { texto:"Send a delegate", sub:"Little presence", msg:"You sent a delegate. They were left wanting more." },
+      { texto:"Ignore the demand", sub:"You protect your authority", msg:"You didn't receive them. The protest was noisy." },
+    ] },
+
+  "hin_homenaje_idolo": { titulo:"A club legend passes away",
+    contexto:"The death of {JUGADOR}, a former {JPOS} for the club who left his mark on the fans, has been confirmed. Members ask for a tribute.",
+    opciones:[
+      { texto:"Tribute at the stadium", sub:"A minute's silence and banners", msg:"The tribute was moving and united the whole city." },
+      { texto:"An official statement", sub:"Simple and heartfelt", msg:"An official statement was published." },
+      { texto:"Let the members do it", sub:"No spotlight", msg:"The members organised their own. Some expected more from the club." },
+    ] },
+
+  "cad_promesa_arco": { titulo:"You promise the manager a signing",
+    contexto:"The manager asks you for {PEDIDO_R} and wants your word: is there a signing or not?",
+    variables:{ PEDIDO_R:["a striker for the second half of the season","an experienced centre-back","a creative midfielder"] },
+    opciones:[
+      { texto:"Promise it", sub:"Word given", msg:"You gave the manager your word. Now you have to deliver." },
+      { texto:"Promise nothing", sub:"You protect the cash", msg:"You promised nothing. The manager resigned himself to it, without enthusiasm." },
+      { texto:"Tell him you will look into it", sub:"A diplomatic dodge", msg:"You left him with a \"we'll see\"." },
+    ] },
+
+  "cad_promesa_cobra": { titulo:"The manager reminds you of the promise",
+    contexto:"{MOMENTO_P}, the manager stops you in the corridor: \"You told me there would be a signing\".",
+    variables:{ MOMENTO_P:["After a defeat","Before a key match","Right in the middle of a press conference"] },
+    opciones:[
+      { texto:"Deliver and sign", sub:"You pay what you promised", msg:"You kept your word. The squad valued it greatly." },
+      { texto:"Ask for patience", sub:"Once again", msg:"You asked for more time. The manager stopped believing you." },
+      { texto:"Admit it can't be done", sub:"Frankness", msg:"You admitted there is no money. Your word lost weight, but your honesty was valued." },
+    ] },
+
+  "cad_obra_promesa": { titulo:"You promise the members a project",
+    contexto:"In the middle of the assembly, someone asks for {OBRA_P}. The room awaits your answer.",
+    variables:{ OBRA_P:["floodlights for the training pitch","a refit of the dressing rooms","building a swimming pool"] },
+    opciones:[
+      { texto:"Commit publicly", sub:"Applause today, debt tomorrow", msg:"The room gave a standing ovation. It went into the minutes." },
+      { texto:"Say it is being studied", sub:"Prudence", msg:"You said it is being studied. Nobody left happy." },
+      { texto:"Refuse, with figures", sub:"Realism", msg:"You showed the accounts. There was no applause, but there was respect." },
+    ] },
+
+  "cad_obra_cobra": { titulo:"Time to deliver the project",
+    contexto:"Members ask about {OBRA_Q}. The budget comes in {COSTO_O}.",
+    variables:{ OBRA_Q:["the project you promised","the commitment in the minutes","the promise made at the assembly"],
+                COSTO_O:["far higher than expected","exactly as estimated","lower than expected"] },
+    opciones:[
+      { texto:"Build it in full", sub:"You deliver", msg:"The project was opened. You kept your word." },
+      { texto:"Build it in stages", sub:"Half measures", msg:"The first stage was built. The second is on hold." },
+      { texto:"Postpone it again", sub:"You lose credibility", msg:"You postponed it. Members began talking about \"empty promises\"." },
+    ] },
+
+  "cad_tv_negociacion": { titulo:"Negotiating a television deal",
+    contexto:"A channel offers {OFERTA_TV} for the rights to {CLUB}. There are clauses even you don't fully understand.",
+    variables:{ OFERTA_TV:["a three-year contract","regional exclusivity","a pick-and-choose package of matches"] },
+    opciones:[
+      { texto:"Sign the deal", sub:"Guaranteed income, small print", msg:"You signed the deal. The money arrived quickly." },
+      { texto:"Negotiate better terms", sub:"Slower", msg:"You negotiated a few points and closed a slightly better deal." },
+      { texto:"Reject it", sub:"Independence", msg:"You rejected the deal. Other clubs accepted it." },
+    ] },
+
+  "cad_tv_letra_chica": { titulo:"The channel's small print",
+    contexto:"The channel invokes {CLAUSULA_TV}: it demands schedule changes and {EXIGENCIA}.",
+    variables:{ CLAUSULA_TV:["an exclusivity clause","point 14 of the contract","the small print of the annex"],
+                EXIGENCIA:["compulsory press conferences","matches at awkward times","sponsor mentions"] },
+    opciones:[
+      { texto:"Accept the changes", sub:"You honour the contract", msg:"You accepted the conditions. The squad suffered the schedules." },
+      { texto:"Renegotiate with lawyers", sub:"It costs, you defend the club", msg:"The lawyers found a reasonable way out." },
+      { texto:"Dig in your heels", sub:"Could go well or badly", ok:{ msg:"The channel backed down. You came out as a tough negotiator." }, mal:{ msg:"The channel sued you and you paid a fine." } },
+    ] },
+
+  "cad_denuncia_abierta": { titulo:"You open an internal investigation",
+    contexto:"After rumours about {ASUNTO_I}, a group of members demands an investigation.",
+    variables:{ ASUNTO_I:["the clubhouse purchases","the committee's expenses","the shop contracts"] },
+    opciones:[
+      { texto:"Open the investigation", sub:"Transparency", msg:"The investigation was opened. The clubhouse is on edge." },
+      { texto:"Call for an external audit", sub:"More serious, more expensive", msg:"You hired external auditors. The press valued it." },
+      { texto:"Close the matter", sub:"You avoid the scandal", msg:"You closed the matter. The rumours continue." },
+    ] },
+
+  "cad_denuncia_resultado": { titulo:"Investigation results",
+    contexto:"The investigation concludes: {HALLAZGO}. You have to decide what to do.",
+    variables:{ HALLAZGO:["there were minor irregularities","nothing serious was found","administrative errors were detected"] },
+    opciones:[
+      { texto:"Publish the full report", sub:"Total transparency", msg:"You published everything. Honesty strengthened your image." },
+      { texto:"An executive summary", sub:"Prudence", msg:"You published a summary. There was criticism, but it calmed down." },
+      { texto:"Put it in a drawer", sub:"Risk of a leak", msg:"You shelved the report. Someone leaked it." },
+    ] },
+
+  "cad_peña_ayuda": { titulo:"You promise to stand with the fans",
+    contexto:"A traditional supporters' group invites you to {EVENTO_PE} and expects you to come.",
+    variables:{ EVENTO_PE:["their anniversary","a charity dinner","a flag-waving rally in the neighbourhood"] },
+    opciones:[
+      { texto:"Confirm you will be there", sub:"Commitment", msg:"You confirmed. The group got its hopes up." },
+      { texto:"Send a representative", sub:"Distance", msg:"You sent a representative." },
+      { texto:"Decline respectfully", sub:"Full diary", msg:"You declined. They understood, without much grace." },
+    ] },
+
+  "cad_peña_cobra": { titulo:"The supporters' group is waiting",
+    contexto:"It is the day of the event and {SITUACION_PE}. The group is ready, flags and all.",
+    variables:{ SITUACION_PE:["you have a meeting you can't move","the manager needs you at the club","last-minute commitments have piled up"] },
+    opciones:[
+      { texto:"Go anyway", sub:"You keep your word", msg:"You went. The group will remember it forever." },
+      { texto:"Go for a while", sub:"Halfway house", msg:"You went for a while and greeted everyone." },
+      { texto:"Don't show up", sub:"Priorities", msg:"You didn't come. It felt like a betrayal." },
+    ] },
+
+  "m_dep_pretemp_viaje": { titulo:"Pre-season trip",
+    contexto:"The manager proposes {DEST_P} for the pre-season. {COSTO_P}.",
+    variables:{ DEST_P:["a tour of the provinces","a mountain training camp","a trip abroad"],
+                COSTO_P:["It is expensive but bonds the group","The budget won't stretch far","The players are already excited"] },
+    opciones:[
+      { texto:"Approve the trip", sub:"Investing in the group", msg:"The trip brought the group together and improved preparation." },
+      { texto:"Do it at home", sub:"Cheaper, less excitement", msg:"The pre-season was held at the club. It did the job, without sparkle." },
+      { texto:"Cut it in half", sub:"Balance", msg:"They ran a shortened version of the plan." },
+    ] },
+
+  "m_dep_nutricion": { titulo:"Nutrition and health team",
+    contexto:"The medical staff ask for {RECURSO} to protect performance and reduce injuries.",
+    variables:{ RECURSO:["a full-time nutritionist","recovery equipment","a sports psychologist"] },
+    opciones:[
+      { texto:"Hire them", sub:"Caring for the squad", msg:"The investment showed in performance." },
+      { texto:"Ask for a smaller budget", sub:"Something is something", msg:"You closed a reduced version." },
+      { texto:"Postpone it", sub:"Savings today", msg:"You postponed it. The medical staff reminded you every time someone got injured." },
+    ] },
+
+  "m_dep_recambio": { titulo:"Offer for a youngster",
+    contexto:"A bigger club offers {OFERTA_J} for {JUGADOR}, {JPOS} aged {JEDAD}. The manager has him in his plans.",
+    variables:{ OFERTA_J:["a modest sum now","a percentage of a future sale","a loan with an option to buy"] },
+    opciones:[
+      { texto:"Sell him", sub:"Money and less risk", msg:"{JUGADOR} left. Money came in, but the manager lost a piece." },
+      { texto:"Keep him", sub:"You bet on the future", msg:"You turned the offer down. {JUGADOR} stayed, motivated." },
+      { texto:"Ask for more", sub:"Could go up or fall through", ok:{ msg:"They agreed to pay more. A great piece of business." }, mal:{ msg:"The deal fell through and left a bad atmosphere." } },
+    ] },
+
+  "m_eco_seguro": { titulo:"Renewing the club's insurance",
+    contexto:"The insurer proposes {POLIZA}. It is a fixed cost, but it avoids bigger scares.",
+    variables:{ POLIZA:["a comprehensive policy","a policy for the stadium only","a policy for the players"] },
+    opciones:[
+      { texto:"Take the comprehensive one", sub:"You cover everything", msg:"You are covered against the unexpected." },
+      { texto:"The minimum", sub:"You cover the basics", msg:"You took out the basic policy." },
+      { texto:"Don't insure", sub:"You trust to luck", msg:"You took out no insurance. You are praying." },
+    ] },
+
+  "m_eco_comedor": { titulo:"The club canteen",
+    contexto:"The club canteen {PROBLEMA_C}. Staff demand a solution.",
+    variables:{ PROBLEMA_C:["is losing money","was shut down after an inspection","urgently needs refurbishing"] },
+    opciones:[
+      { texto:"Invest in refurbishing it", sub:"Costly, necessary", msg:"You refurbished the canteen. Members use it more." },
+      { texto:"Outsource it", sub:"Savings, less control", msg:"You outsourced it. It came out cheaper." },
+      { texto:"Close it", sub:"You simplify", msg:"You closed the canteen. Some members regretted it." },
+    ] },
+
+  "m_eco_derechos_imagen": { titulo:"Image rights",
+    contexto:"{JUGADOR} asks to renegotiate his image rights: he wants {PORCENTAJE}.",
+    variables:{ PORCENTAJE:["30 per cent more","a third of what his shirt earns","a resale-value clause"] },
+    opciones:[
+      { texto:"Accept", sub:"Happy, expensive", msg:"{JUGADOR} signed, satisfied." },
+      { texto:"Counter-offer", sub:"Hard bargaining", msg:"They settled on a middle point." },
+      { texto:"Refuse", sub:"A firm hand", msg:"{JUGADOR} left upset." },
+    ] },
+
+  "m_ins_voluntarios": { titulo:"The club's volunteers",
+    contexto:"A group of volunteers asks for {PEDIDO_V}. Without them, many activities can't keep going.",
+    variables:{ PEDIDO_V:["official recognition","a space of their own at the clubhouse","training for them"] },
+    opciones:[
+      { texto:"Grant it", sub:"You value their work", msg:"The volunteers felt valued." },
+      { texto:"A thank-you dinner", sub:"A simple gesture", msg:"You held a thank-you dinner." },
+      { texto:"Don't reply", sub:"No resources", msg:"Nobody answered. Some left." },
+    ] },
+
+  "m_ins_colegio": { titulo:"Agreement with a school",
+    contexto:"A school proposes {CONVENIO}. It is good social work and a shop window for the youth teams.",
+    variables:{ CONVENIO:["an agreement to coach its pupils","guided tours of the stadium","sports scholarships"] },
+    opciones:[
+      { texto:"Sign it", sub:"Social impact", msg:"The agreement was signed. The community valued it." },
+      { texto:"A pilot scheme", sub:"You test first", msg:"They ran a pilot scheme." },
+      { texto:"Decline", sub:"No capacity", msg:"You declined. The school looked for another club." },
+    ] },
+
+  "m_ins_mujeres": { titulo:"Women's football asks for support",
+    contexto:"The women's team at {CLUB} asks for {APOYO_F}. It has been growing on every front.",
+    variables:{ APOYO_F:["more pitch time","a full coaching staff","travel allowances"] },
+    opciones:[
+      { texto:"Give full support", sub:"Investment for the future", msg:"The women's team responded with results and crowds." },
+      { texto:"Partial support", sub:"Something is something", msg:"You gave them part of what they asked for." },
+      { texto:"Postpone the request", sub:"No resources", msg:"You postponed it. The public reaction was strong." },
+    ] },
+
+  "m_med_podcast": { titulo:"Club podcast",
+    contexto:"A production company offers to make {PODCAST} about {CLUB}, with access to the officials included.",
+    variables:{ PODCAST:["a weekly podcast","a historical audio series","a series of interviews"] },
+    opciones:[
+      { texto:"Accept", sub:"More presence", msg:"The podcast brought in listeners and goodwill." },
+      { texto:"Set conditions", sub:"With editorial control", msg:"You set conditions and a format was agreed." },
+      { texto:"Decline", sub:"You protect privacy", msg:"You declined. A shop window was lost." },
+    ] },
+
+  "m_med_rival": { titulo:"Remarks from the rival chairman",
+    contexto:"The chairman of another club said that {DECLARACION}. The press is waiting for your reply.",
+    variables:{ DECLARACION:["your club is a badly run business","his team is far above yours","you are going to be relegated"] },
+    opciones:[
+      { texto:"Respond firmly", sub:"Defend the club", msg:"Your reply was forceful and widely shared." },
+      { texto:"Ignore it", sub:"Better not to argue", msg:"You didn't respond. The rival felt like the winner." },
+      { texto:"Hit back with irony", sub:"You shine or you flop", ok:{ msg:"Your irony was the talk of the week." }, mal:{ msg:"The irony backfired and it was an embarrassment." } },
+    ] },
+
+  "m_med_fotografia": { titulo:"Official squad photo",
+    contexto:"The official photo is coming up and there is {PROBLEMA_F}. The photographer can't be rescheduled.",
+    variables:{ PROBLEMA_F:["an injured player who wants to be in it","a dispute over places in the photo","the new kit still not delivered"] },
+    opciones:[
+      { texto:"Take the photo anyway", sub:"You keep the date", msg:"The photo was taken despite the problem." },
+      { texto:"Reschedule", sub:"More cost", msg:"You rescheduled. It came out better." },
+      { texto:"Cancel the session", sub:"No photo", msg:"You cancelled. The press was left without an image." },
+    ] },
+
+  "m_hin_entradas": { titulo:"Sold-out tickets",
+    contexto:"Tickets for {PARTIDO_E} sold out in minutes and there is {PROBLEMA_E}.",
+    variables:{ PARTIDO_E:["the next derby","the cup match","a legend's farewell"],
+                PROBLEMA_E:["touting at sky-high prices","complaints from members without a ticket","huge queues"] },
+    opciones:[
+      { texto:"Open an extra stand", sub:"More people, more risk", msg:"More space was opened up. The occasion was a full celebration." },
+      { texto:"Crack down on touting", sub:"Order and transparency", msg:"You cracked down on touting and calmed the members." },
+      { texto:"Leave everything as it is", sub:"No change", msg:"You did nothing. There were scenes at the gates." },
+    ] },
+
+  "m_hin_ninos": { titulo:"Free entry for kids",
+    contexto:"A fan group proposes {PROPUESTA_N} to fill the ground with children and families.",
+    variables:{ PROPUESTA_N:["free tickets for under-age fans","a family section","a day of kids' football schools at the ground"] },
+    opciones:[
+      { texto:"Do it", sub:"Investment for the future", msg:"The ground filled with families. A new generation of fans is born." },
+      { texto:"Just a trial match", sub:"Prudence", msg:"They ran a trial and it went well." },
+      { texto:"Drop it", sub:"No resources", msg:"You dropped it. It came to nothing." },
+    ] },
+
+  "m_hin_cantico": { titulo:"A controversial chant",
+    contexto:"The stands sang {CANTICO} during the match. The league threatens to sanction the club.",
+    variables:{ CANTICO:["a discriminatory chant","abuse aimed at the referee","a chant against the board"] },
+    opciones:[
+      { texto:"Condemn it publicly", sub:"A clear stance", msg:"You condemned the chant. Some fans were upset; the league appreciated it." },
+      { texto:"Talk to the ultras' leaders", sub:"Dialogue", msg:"You spoke to the ultras. They promised to behave." },
+      { texto:"Play it down", sub:"It was passion", msg:"You played it down. The league sanctioned the club." },
+    ] },
+
+});
+
 /* ===== i18n_pt.js ===== */
 I18N.pt = {};
 Object.assign(I18N.pt, {
@@ -9622,6 +10090,474 @@ EVENTOS_I18N.pt = Object.assign(EVENTOS_I18N.pt || {}, {
 
 /* ===== ev_pt_3.js ===== */
 /* vacío */
+
+/* ===== ev_pt_4.js ===== */
+/* Eventos (eventos2.js e acréscimos) — português do Brasil, parte 4: as plantillas restantes */
+EVENTOS_I18N.pt = Object.assign(EVENTOS_I18N.pt || {}, {
+
+'dep_arbitraje_polemico': { titulo:'Uma arbitragem que queima',
+  contexto:'Depois de {FALLO}, o técnico pede que o clube apresente uma reclamação formal. {REACCION}.',
+  variables:{ FALLO:['um pênalti que não existiu','um gol anulado sem explicação','uma expulsão duvidosa'],
+              REACCION:['O vestiário está indignado','A imprensa repete o lance sem parar','A torcida já começou a zoação'] },
+  opciones:[
+    { texto:'Apresentar a reclamação', sub:'Raiva institucional', msg:'A reclamação saiu em todos os veículos. Não muda o resultado, mas o grupo se sentiu respaldado.' },
+    { texto:'Baixar o tom', sub:'Você cuida da relação com a liga', msg:'Você escolheu a cautela. O elenco achou que você não o defendeu.' },
+    { texto:'Pedir uma reunião com a comissão de arbitragem', sub:'Pode melhorar ou piorar', ok:{ msg:'A reunião funcionou: o jogo seguinte teve uma arbitragem equilibrada.' }, mal:{ msg:'Entenderam como pressão indevida e o clima com os árbitros piorou.' } },
+  ] },
+
+'dep_juvenil_debut': { titulo:'Estreia de um jovem',
+  contexto:'O técnico quer dar uma chance a {JUGADOR}, {JPOS} de {JEDAD} anos, {CONTEXTO_D}. O garoto está ansioso.',
+  variables:{ CONTEXTO_D:['num jogo decisivo','contra um rival direto','como titular na copa'] },
+  opciones:[
+    { texto:'Que estreie', sub:'Você aposta nas categorias de base', msg:'{JUGADOR} estreou e respondeu com personalidade. A arquibancada o adotou na hora.' },
+    { texto:'Esperar um momento melhor', sub:'Sem riscos', msg:'Você o guardou para outra ocasião. O jovem sentiu como uma porta fechada.' },
+    { texto:'Deixá-lo no banco, à disposição', sub:'Meio-termo', ok:{ msg:'Entrou nos minutos finais e mudou o jogo.' }, mal:{ msg:'Não jogou e o técnico ficou um pouco chateado.' } },
+  ] },
+
+'dep_lesion_figura': { titulo:'A estrela chega no limite',
+  contexto:'{JUGADOR} ({JPOS}, nível {JRATING}) se lesionou {GRAVEDAD}. O departamento médico diz que ele pode jogar no domingo, mas com risco.',
+  variables:{ GRAVEDAD:['durante a semana','no último treino','sem que ninguém percebesse'] },
+  opciones:[
+    { texto:'Escalá-lo mesmo assim', sub:'Tudo ou nada', ok:{ msg:'{JUGADOR} jogou infiltrado e ganhou a partida sozinho.' }, mal:{ msg:'{JUGADOR} se lesionou pior: perdeu o jogo e várias rodadas.' } },
+    { texto:'Poupá-lo', sub:'Perde o jogo, ganha a temporada', msg:'{JUGADOR} descansou. Perderam-se pontos, mas ele volta inteiro.' },
+    { texto:'Trazer um substituto às pressas', sub:'Custa dinheiro, aparece uma alternativa', msg:'Você resolveu com uma contratação de emergência que cumpriu.' },
+  ] },
+
+'dep_tecnico_ultimatum': { titulo:'O técnico dá um ultimato',
+  contexto:'O técnico ameaça ir embora se não conseguir {PEDIDO_T}. Ele tem o apoio do vestiário e das arquibancadas.',
+  variables:{ PEDIDO_T:['dois reforços antes do fim do mês','mais poder de decisão','que um dirigente seja afastado do vestiário'] },
+  opciones:[
+    { texto:'Ceder ao que ele pede', sub:'Você o mantém, custa caro', msg:'Você fez a vontade dele. O técnico ficou e o elenco respirou.' },
+    { texto:'Negociar um meio-termo', sub:'Algo para cada lado', msg:'Chegaram a um acordo pela metade. Ninguém ficou totalmente satisfeito.' },
+    { texto:'Aceitar que ele saia', sub:'Você impõe autoridade', msg:'Você deixou o técnico ir. A diretoria aplaudiu, o vestiário não.' },
+  ] },
+
+'dep_amistoso': { titulo:'Proposta de amistoso internacional',
+  contexto:'Um clube de {PAIS_A} se oferece para jogar um amistoso em {CLUB}: {OFERTA_A}.',
+  variables:{ PAIS_A:['Europa','Brasil','Ásia','México'],
+              OFERTA_A:['pagam bem, mas atrapalha a pré-temporada','é uma honra, mas não pagam nada','é uma grande vitrine para os jovens'] },
+  opciones:[
+    { texto:'Aceitar', sub:'Dinheiro e visibilidade', msg:'O amistoso teve boa presença de público. O elenco ficou cansado.' },
+    { texto:'Recusar', sub:'Foco na liga', msg:'Você recusou a proposta. O técnico agradeceu o descanso.' },
+    { texto:'Negociar data e formato', sub:'Uma opção intermediária', msg:'Ajustaram data e condições: ficou bom para todos.' },
+  ] },
+
+'eco_sede_alquiler': { titulo:'Alugar a sede para eventos',
+  contexto:'Uma empresa quer alugar {ESPACIO} de {CLUB} para {EVENTO_E}. É dinheiro novo, mas há vizinhos e sócios com opinião.',
+  variables:{ ESPACIO:['o salão principal','os campos auxiliares','o estacionamento'],
+              EVENTO_E:['uma feira de tecnologia','um casamento enorme','um encontro corporativo'] },
+  opciones:[
+    { texto:'Aceitar o aluguel', sub:'Receita extra, um pouco de barulho', msg:'O aluguel foi um sucesso comercial, com algumas queixas leves.' },
+    { texto:'Recusar', sub:'A sede é do clube', msg:'Você protegeu a identidade do clube. O caixa percebeu.' },
+    { texto:'Aceitar com condições', sub:'Você pede uma parte da renda', ok:{ msg:'Você fechou um bom acordo com porcentagem da renda.' }, mal:{ msg:'A empresa desistiu e você ficou sem o evento e sem a receita.' } },
+  ] },
+
+'eco_sueldos_atrasados': { titulo:'Salários atrasados',
+  contexto:'O clube deve {ATRASO} aos funcionários. O sindicato ameaça com {MEDIDA}.',
+  variables:{ ATRASO:['dois meses de salário','os prêmios do último trimestre','os encargos sociais'],
+              MEDIDA:['uma greve','uma denúncia pública','uma assembleia em frente à sede'] },
+  opciones:[
+    { texto:'Pagar imediatamente', sub:'O conflito se desarma', msg:'Você pagou tudo e o sindicato encerrou o conflito.' },
+    { texto:'Plano de pagamento', sub:'Alívio hoje, compromisso amanhã', msg:'Combinaram um plano de pagamento com juros.' },
+    { texto:'Aguentar o conflito', sub:'Você protege o caixa', msg:'Você aguentou. A greve afetou a imagem do clube e o elenco.' },
+  ] },
+
+'eco_clausula_rescision': { titulo:'Cláusula de rescisão',
+  contexto:'Um clube de {DESTINO_C} ativa a cláusula de {JUGADOR}, {JPOS} de {JEDAD} anos, por um valor que {MONTO_C}.',
+  variables:{ DESTINO_C:['México','Europa','Oriente Médio','Brasil'],
+              MONTO_C:['é razoável','é muito bom para o caixa','é baixo para o nível dele'] },
+  opciones:[
+    { texto:'Deixá-lo ir', sub:'O caixa respira', msg:'{JUGADOR} foi embora. Entrou uma fortuna, mas você perdeu a sua estrela.' },
+    { texto:'Renegociar o contrato', sub:'Você paga para retê-lo', msg:'Você melhorou o contrato de {JUGADOR} e ele ficou.' },
+    { texto:'Pedir mais dinheiro ao comprador', sub:'Ambicioso', ok:{ msg:'O comprador aceitou pagar mais. Foi uma grande operação.' }, mal:{ msg:'A negociação caiu e {JUGADOR} ficou ressentido com a gestão.' } },
+  ] },
+
+'eco_inundacion': { titulo:'Danos no estádio',
+  contexto:'Uma tempestade provocou {DANO}. Os reparos são urgentes antes do próximo jogo em casa.',
+  variables:{ DANO:['infiltrações no vestiário','a queda de parte da arquibancada coberta','um alagamento no gramado'] },
+  opciones:[
+    { texto:'Reparar já', sub:'Caro, mas imediato', msg:'Consertaram tudo a tempo. O clube ficou em dia.' },
+    { texto:'Reparo parcial', sub:'O mínimo para jogar', msg:'Fez-se o mínimo. Ficam detalhes pendentes.' },
+    { texto:'Chamar os sócios para ajudar', sub:'Gesto comunitário', msg:'Os sócios se juntaram como voluntários e saíram fortalecidos.' },
+  ] },
+
+'eco_tienda_online': { titulo:'Lançar a loja online do clube',
+  contexto:'Uma empresa propõe montar a loja online de {CLUB}: {PROPUESTA_T}.',
+  variables:{ PROPUESTA_T:['com entregas em todo o país','com camisas personalizadas','com uma coleção retrô'] },
+  opciones:[
+    { texto:'Fazer com a empresa', sub:'Investimento menor, receita nova', msg:'A loja online começou bem e trouxe receita.' },
+    { texto:'Fazer com equipe própria', sub:'Mais controle, mais custo', msg:'Montaram a loja com equipe própria. Leva mais tempo, mas fica em casa.' },
+    { texto:'Adiar o projeto', sub:'Não é o momento', msg:'Você adiou a loja. Outros clubes já fizeram isso.' },
+  ] },
+
+'ins_denuncia_anonima': { titulo:'Denúncia anônima',
+  contexto:'Chegou uma denúncia anônima sobre {TEMA_D}. Ninguém sabe se é verdadeira, mas circula entre os sócios.',
+  variables:{ TEMA_D:['irregularidades em um contrato','gastos injustificados','favoritismo com um fornecedor'] },
+  opciones:[
+    { texto:'Investigar a fundo', sub:'Transparência, mesmo que doa', msg:'A investigação dissipou dúvidas e mostrou seriedade.' },
+    { texto:'Desmentir publicamente', sub:'Você defende a gestão', msg:'Você desmentiu tudo. Alguns sócios continuam com dúvida.' },
+    { texto:'Ignorar', sub:'Que se apague sozinha', msg:'Você ignorou a denúncia e ela cresceu como bola de neve.' },
+  ] },
+
+'ins_reforma_estatuto': { titulo:'Reforma do estatuto',
+  contexto:'Um grupo de sócios propõe reformar o estatuto para {REFORMA}. A oposição resiste com dureza.',
+  variables:{ REFORMA:['limitar as reeleições','permitir o voto digital','criar um comitê de ética'] },
+  opciones:[
+    { texto:'Apoiar a reforma', sub:'Você moderniza o clube', msg:'A reforma passou e o clube ganhou legitimidade.' },
+    { texto:'Bloqueá-la', sub:'Você preserva o status quo', msg:'Você a bloqueou e a oposição se radicalizou.' },
+    { texto:'Propor uma versão moderada', sub:'Caminho do meio', ok:{ msg:'A versão moderada alcançou consenso.' }, mal:{ msg:'A proposta não convenceu ninguém.' } },
+  ] },
+
+'ins_viaje_dirigentes': { titulo:'Viagem de dirigentes',
+  contexto:'Vazou que um grupo de dirigentes viajou a {DESTINO_V} com dinheiro do clube. Os sócios exigem explicações.',
+  variables:{ DESTINO_V:['Europa','Estados Unidos','Catar'] },
+  opciones:[
+    { texto:'Devolver o dinheiro e pedir desculpas', sub:'Gesto forte', msg:'Você devolveu o dinheiro. O gesto acalmou os ânimos.' },
+    { texto:'Justificar a viagem', sub:'Era para buscar patrocinadores', msg:'A justificativa não convenceu, mas ninguém aprofundou.' },
+    { texto:'Apontar para a oposição', sub:'Contra-ataque', msg:'Você acusou a oposição de armar o escândalo. O racha se aprofundou.' },
+  ] },
+
+'ins_sede_inauguracion': { titulo:'Inauguração de uma obra',
+  contexto:'{OBRA_I} ficou pronta e o prefeito quer cortar a fita. {OBSERVACION}.',
+  variables:{ OBRA_I:['A nova lanchonete','Uma arquibancada reformada','A academia das categorias de base'],
+              OBSERVACION:['A obra saiu mais cara do que o previsto','Há vizinhos que não ficaram contentes','A oposição diz que foi inaugurada pela metade'] },
+  opciones:[
+    { texto:'Fazer um grande evento', sub:'Visibilidade', msg:'O evento foi um sucesso de mídia.' },
+    { texto:'Inaugurar sem cerimônia', sub:'Austero', msg:'Você inaugurou em silêncio. A sobriedade foi notada.' },
+    { texto:'Convidar os sócios veteranos', sub:'Reconhecimento', msg:'Os sócios veteranos cortaram a fita. Houve lágrimas.' },
+  ] },
+
+'ins_tribunal_disciplina': { titulo:'Convocação ao tribunal disciplinar',
+  contexto:'{JUGADOR} foi convocado por {INFRACCION}. O tribunal pode aplicar uma punição pesada.',
+  variables:{ INFRACCION:['uma agressão verbal ao árbitro','uma declaração polêmica','um gesto obsceno para a torcida rival'] },
+  opciones:[
+    { texto:'Defendê-lo com advogados', sub:'Custa, mas você o protege', msg:'Conseguiram reduzir a punição. {JUGADOR} se sentiu respaldado.' },
+    { texto:'Deixá-lo sozinho', sub:'Punição completa', msg:'A punição veio completa. O elenco tomou nota.' },
+    { texto:'Multá-lo internamente', sub:'Autoridade do clube', msg:'Você aplicou uma multa interna. Isso organizou o grupo.' },
+  ] },
+
+'med_entrevista_exclusiva': { titulo:'Entrevista exclusiva',
+  contexto:'{MEDIO} oferece uma entrevista exclusiva de {DURACION}. É a sua chance de contar a sua versão.',
+  variables:{ MEDIO:['O canal esportivo mais visto','Um programa de rádio histórico','Um portal muito lido'],
+              DURACION:['meia hora','uma hora ao vivo','uma matéria longa'] },
+  opciones:[
+    { texto:'Aceitar', sub:'Exposição total', msg:'Você foi claro e firme. A entrevista teve repercussão positiva.' },
+    { texto:'Aceitar e ser frontal', sub:'Você pode brilhar ou afundar', ok:{ msg:'Você foi frontal e convincente. Ficou como a melhor entrevista do ano.' }, mal:{ msg:'Escaparam declarações que viralizaram.' } },
+    { texto:'Recusar', sub:'Você cuida do timing', msg:'Você recusou a entrevista. O veículo recebeu com frieza.' },
+  ] },
+
+'med_filtracion': { titulo:'Vazou uma conversa interna',
+  contexto:'Vazou uma conversa de dirigentes em que se fala sobre {FILTRACION}. As redes pegam fogo.',
+  variables:{ FILTRACION:['o técnico e a sua continuidade','uma possível contratação','o orçamento da temporada'] },
+  opciones:[
+    { texto:'Pedir desculpas', sub:'Humildade', msg:'Você pediu desculpas. O assunto esfriou rápido.' },
+    { texto:'Investigar quem vazou', sub:'Mão dura', msg:'Você abriu uma investigação. A imprensa viu uma caça às bruxas.' },
+    { texto:'Minimizar o assunto', sub:'Era uma conversa privada', msg:'Você minimizou. A mídia seguiu no tema por dias.' },
+  ] },
+
+'med_premio_dirigente': { titulo:'Prêmio de melhor clube do ano',
+  contexto:'{ORGANIZADOR} quer premiar {CLUB} como {CATEGORIA}. É preciso ir à cerimônia.',
+  variables:{ ORGANIZADOR:['Uma revista esportiva','Um canal de TV a cabo','Uma federação de jornalistas'],
+              CATEGORIA:['o clube mais inovador','a melhor gestão','a revelação do ano'] },
+  opciones:[
+    { texto:'Ir com o elenco', sub:'Brilhar junto com os jogadores', msg:'A cerimônia foi uma festa. O clube levou o prêmio.' },
+    { texto:'Ir sozinho', sub:'Mais sóbrio', msg:'Você foi receber sozinho.' },
+    { texto:'Não ir', sub:'Foco no esportivo', msg:'Você não foi. Alguém interpretou como soberba.' },
+  ] },
+
+'med_documental_club': { titulo:'Documentário sobre o clube',
+  contexto:'Uma plataforma quer filmar um documentário sobre {CLUB}: {CONDICION_D}.',
+  variables:{ CONDICION_D:['querem acesso total ao vestiário','pedem para entrevistar os dirigentes','querem acompanhar os jovens o ano todo'] },
+  opciones:[
+    { texto:'Dar acesso total', sub:'Risco e prêmio', msg:'O documentário foi um sucesso, embora tenha mostrado intimidades.' },
+    { texto:'Acesso limitado', sub:'Cuidado', msg:'Você deixou filmar o que quis. Ficou correto.' },
+    { texto:'Recusar', sub:'Privacidade em primeiro lugar', msg:'Você protegeu a intimidade do elenco.' },
+  ] },
+
+'med_polemica_redes_jugador': { titulo:'Polêmica nas redes',
+  contexto:'{JUGADOR} publicou {POSTEO} e virou um escândalo.',
+  variables:{ POSTEO:['um story às 3 da manhã','um comentário sobre a diretoria','uma foto numa festa'] },
+  opciones:[
+    { texto:'Puni-lo', sub:'Você impõe autoridade', msg:'Você puniu {JUGADOR}. O grupo se organizou.' },
+    { texto:'Conversar em particular', sub:'Discrição', msg:'Você conversou em particular. O assunto esfriou.' },
+    { texto:'Defendê-lo em público', sub:'Apoio total', msg:'Você o defendeu. O vestiário agradeceu, a imprensa não.' },
+  ] },
+
+'hin_caravana': { titulo:'Caravana ao aeroporto',
+  contexto:'A torcida organiza {EVENTO_H} e pede que os jogadores participem.',
+  variables:{ EVENTO_H:['uma caravana de despedida','um bandeiraço antes do clássico','uma serenata na porta do clube'] },
+  opciones:[
+    { texto:'Que os jogadores participem', sub:'Proximidade', msg:'O elenco saiu para cumprimentar. A arquibancada ficou emocionada.' },
+    { texto:'Enviar uma mensagem de agradecimento', sub:'Distância prudente', msg:'Você mandou uma mensagem. Foi bem recebida.' },
+    { texto:'Ignorar', sub:'Foco no trabalho', msg:'Você não apareceu. Alguns levaram a mal.' },
+  ] },
+
+'hin_peña_ayuda': { titulo:'Uma torcida organizada pede ajuda',
+  contexto:'A torcida de {BARRIO} pede ajuda ao clube para {AYUDA}. É um bairro com muita paixão.',
+  variables:{ BARRIO:['a zona sul','uma cidade do interior','o bairro da fábrica'],
+              AYUDA:['reformar a sede','viajar para um jogo','montar uma cozinha comunitária'] },
+  opciones:[
+    { texto:'Ajudá-los', sub:'Gesto solidário', msg:'A torcida recebeu a ajuda com enorme gratidão.' },
+    { texto:'Uma ajuda simbólica', sub:'Melhor que nada', msg:'Você deu uma ajuda simbólica.' },
+    { texto:'Dizer que não há orçamento', sub:'Austeridade', msg:'Você disse que não. Eles se mostraram resignados.' },
+  ] },
+
+'hin_clasico': { titulo:'Semana de clássico',
+  contexto:'O clássico está chegando. {SITUACION_C}. A cidade inteira fala do jogo.',
+  variables:{ SITUACION_C:['A tensão é máxima','A torcida pede um jogo de tudo ou nada','O rival chega melhor'] },
+  opciones:[
+    { texto:'Motivar o elenco', sub:'Falar da camisa', msg:'O discurso acendeu o elenco.' },
+    { texto:'Provocar o rival na imprensa', sub:'Paixão ou risco', ok:{ msg:'Suas declarações acenderam o clássico. O time respondeu.' }, mal:{ msg:'Suas declarações esquentaram o rival e o jogo saiu mal.' } },
+    { texto:'Baixar a tensão', sub:'Prudência', msg:'Você pediu calma. O clássico foi equilibrado.' },
+  ] },
+
+'hin_asamblea_hinchas': { titulo:'Os torcedores pedem uma reunião',
+  contexto:'Um grupo de torcedores reivindica {RECLAMO_H}. Se você não os receber, ameaçam fazer um protesto.',
+  variables:{ RECLAMO_H:['ingressos melhores para o torcedor visitante','maior presença de sócios nas decisões','que mais jogos sejam disputados no estádio próprio'] },
+  opciones:[
+    { texto:'Recebê-los', sub:'Diálogo aberto', msg:'A reunião foi construtiva. O protesto foi cancelado.' },
+    { texto:'Mandar um delegado', sub:'Pouca presença', msg:'Você mandou um delegado. Ficaram com gosto de pouco.' },
+    { texto:'Ignorar a reivindicação', sub:'Você cuida da autoridade', msg:'Você não os recebeu. O protesto foi barulhento.' },
+  ] },
+
+'hin_homenaje_idolo': { titulo:'Morre um histórico do clube',
+  contexto:'Confirmou-se a morte de {JUGADOR}, ex-{JPOS} do clube que deixou marca na torcida. Os sócios pedem uma homenagem.',
+  opciones:[
+    { texto:'Homenagem no estádio', sub:'Minuto de silêncio e bandeiras', msg:'A homenagem foi emocionante e uniu a cidade inteira.' },
+    { texto:'Uma mensagem institucional', sub:'Simples e sentida', msg:'Foi publicada uma mensagem institucional.' },
+    { texto:'Deixar que os sócios façam', sub:'Sem protagonismo', msg:'Os sócios organizaram algo próprio. Alguns esperavam mais do clube.' },
+  ] },
+
+'cad_promesa_arco': { titulo:'Você promete um reforço ao técnico',
+  contexto:'O técnico pede {PEDIDO_R} e quer uma palavra: vai ter reforço ou não?',
+  variables:{ PEDIDO_R:['um atacante para o returno','um zagueiro experiente','um meio-campista criativo'] },
+  opciones:[
+    { texto:'Prometer', sub:'Palavra empenhada', msg:'Você deu a sua palavra ao técnico. Agora é preciso cumprir.' },
+    { texto:'Não prometer nada', sub:'Você cuida do caixa', msg:'Você não prometeu nada. O técnico se resignou, sem entusiasmo.' },
+    { texto:'Dizer que vai avaliar', sub:'Evasiva diplomática', msg:'Você o deixou com um "vamos ver".' },
+  ] },
+
+'cad_promesa_cobra': { titulo:'O técnico lembra a promessa',
+  contexto:'{MOMENTO_P}, o técnico te para no corredor: "Você me disse que ia ter reforço".',
+  variables:{ MOMENTO_P:['Depois de uma derrota','Antes de um jogo decisivo','No meio de uma coletiva'] },
+  opciones:[
+    { texto:'Cumprir e contratar', sub:'Você paga o que prometeu', msg:'Você cumpriu a palavra. O elenco valorizou muito.' },
+    { texto:'Pedir paciência', sub:'De novo', msg:'Você pediu mais tempo. O técnico parou de acreditar em você.' },
+    { texto:'Reconhecer que não dá', sub:'Franqueza', msg:'Você admitiu que não há dinheiro. Sua palavra perdeu força, mas a honestidade foi valorizada.' },
+  ] },
+
+'cad_obra_promesa': { titulo:'Você promete uma obra aos sócios',
+  contexto:'Em plena assembleia, alguém pede {OBRA_P}. O salão espera a sua resposta.',
+  variables:{ OBRA_P:['iluminar o campo de treino','reformar os vestiários','construir uma piscina'] },
+  opciones:[
+    { texto:'Comprometer-se publicamente', sub:'Aplausos hoje, dívida amanhã', msg:'O salão aplaudiu de pé. Ficou registrado na ata.' },
+    { texto:'Dizer que está sendo estudado', sub:'Prudência', msg:'Você disse que está sendo estudado. Ninguém saiu contente.' },
+    { texto:'Negar, com números', sub:'Realismo', msg:'Você mostrou as contas. Não houve aplausos, mas houve respeito.' },
+  ] },
+
+'cad_obra_cobra': { titulo:'Chegou a hora da obra',
+  contexto:'Os sócios perguntam sobre {OBRA_Q}. Há um orçamento {COSTO_O}.',
+  variables:{ OBRA_Q:['a obra que você prometeu','o compromisso da ata','a promessa da assembleia'],
+              COSTO_O:['muito mais caro do que o pensado','exatamente o estimado','menor do que o esperado'] },
+  opciones:[
+    { texto:'Fazê-la completa', sub:'Você cumpre', msg:'A obra foi inaugurada. Você cumpriu a sua palavra.' },
+    { texto:'Fazê-la por etapas', sub:'Pela metade', msg:'Fez-se a primeira etapa. A segunda fica em suspenso.' },
+    { texto:'Adiá-la de novo', sub:'Você perde credibilidade', msg:'Você a adiou. Os sócios começaram a falar de "promessas vazias".' },
+  ] },
+
+'cad_tv_negociacion': { titulo:'Você negocia um acordo de televisão',
+  contexto:'Um canal oferece {OFERTA_TV} pelos direitos de {CLUB}. Há cláusulas que nem você entende direito.',
+  variables:{ OFERTA_TV:['um contrato de três anos','uma exclusividade regional','um pacote com jogos à la carte'] },
+  opciones:[
+    { texto:'Assinar o acordo', sub:'Receita garantida, letra miúda', msg:'Você assinou o acordo. O dinheiro entrou logo.' },
+    { texto:'Negociar melhor', sub:'Mais lento', msg:'Você negociou alguns pontos e fechou algo melhor.' },
+    { texto:'Recusá-lo', sub:'Independência', msg:'Você recusou o acordo. Outros clubes o aceitaram.' },
+  ] },
+
+'cad_tv_letra_chica': { titulo:'A letra miúda do canal',
+  contexto:'O canal invoca {CLAUSULA_TV}: exige mudanças de horário e {EXIGENCIA}.',
+  variables:{ CLAUSULA_TV:['uma cláusula de exclusividade','o item 14 do contrato','a letra miúda do anexo'],
+              EXIGENCIA:['coletivas obrigatórias','jogos em horários incômodos','menções a patrocinadores'] },
+  opciones:[
+    { texto:'Aceitar as mudanças', sub:'Você cumpre o contrato', msg:'Você aceitou as condições. O elenco sofreu com os horários.' },
+    { texto:'Renegociar com advogados', sub:'Custa, mas você defende o clube', msg:'Os advogados conseguiram uma saída razoável.' },
+    { texto:'Bater o pé', sub:'Pode dar certo ou errado', ok:{ msg:'O canal cedeu. Você ficou como um negociador duro.' }, mal:{ msg:'O canal processou você e você pagou uma multa.' } },
+  ] },
+
+'cad_denuncia_abierta': { titulo:'Você abre uma investigação interna',
+  contexto:'Depois de rumores sobre {ASUNTO_I}, um grupo de sócios pede uma investigação.',
+  variables:{ ASUNTO_I:['as compras da sede','as diárias da comissão','os contratos da loja'] },
+  opciones:[
+    { texto:'Abrir a investigação', sub:'Transparência', msg:'A investigação foi aberta. A sede ficou em suspense.' },
+    { texto:'Pedir uma auditoria externa', sub:'Mais sério, mais caro', msg:'Você contratou auditores externos. A imprensa valorizou.' },
+    { texto:'Encerrar o assunto', sub:'Você evita o escândalo', msg:'Você encerrou o assunto. Os rumores continuam.' },
+  ] },
+
+'cad_denuncia_resultado': { titulo:'Resultados da investigação',
+  contexto:'A investigação conclui: {HALLAZGO}. É preciso decidir o que fazer.',
+  variables:{ HALLAZGO:['houve irregularidades menores','não houve nada grave','foram detectados erros administrativos'] },
+  opciones:[
+    { texto:'Publicar o relatório completo', sub:'Transparência total', msg:'Você publicou tudo. A honestidade fortaleceu a sua imagem.' },
+    { texto:'Um resumo executivo', sub:'Prudência', msg:'Você publicou um resumo. Houve críticas, mas acalmou.' },
+    { texto:'Guardar numa gaveta', sub:'Risco de vazamento', msg:'Você guardou o relatório. Alguém o vazou.' },
+  ] },
+
+'cad_peña_ayuda': { titulo:'Você promete estar com os torcedores',
+  contexto:'Uma torcida tradicional te convida para {EVENTO_PE} e espera que você vá.',
+  variables:{ EVENTO_PE:['o aniversário dela','um jantar solidário','um bandeiraço no bairro'] },
+  opciones:[
+    { texto:'Confirmar presença', sub:'Compromisso', msg:'Você confirmou. A torcida ficou animada.' },
+    { texto:'Mandar um representante', sub:'Distância', msg:'Você mandou um representante.' },
+    { texto:'Declinar com respeito', sub:'Agenda cheia', msg:'Você declinou. Entenderam, mas sem muita graça.' },
+  ] },
+
+'cad_peña_cobra': { titulo:'A torcida está te esperando',
+  contexto:'É o dia do evento e {SITUACION_PE}. A torcida está pronta, com bandeiras e tudo.',
+  variables:{ SITUACION_PE:['você tem uma reunião que não pode mudar','o técnico precisa de você no clube','sobraram compromissos de última hora'] },
+  opciones:[
+    { texto:'Ir mesmo assim', sub:'Você cumpre a palavra', msg:'Você foi. A torcida vai lembrar para sempre.' },
+    { texto:'Ir por um tempo', sub:'Meio-termo', msg:'Você foi por um tempo e cumprimentou todo mundo.' },
+    { texto:'Faltar', sub:'Prioridades', msg:'Você faltou. Pareceu uma traição.' },
+  ] },
+
+'m_dep_pretemp_viaje': { titulo:'Viagem de pré-temporada',
+  contexto:'O técnico propõe {DEST_P} para a pré-temporada. {COSTO_P}.',
+  variables:{ DEST_P:['uma excursão pelo interior','um acampamento na montanha','uma viagem ao exterior'],
+              COSTO_P:['Sai caro, mas une o grupo','O orçamento não dá para muito','Os jogadores já estão animados'] },
+  opciones:[
+    { texto:'Aprovar a viagem', sub:'Investimento no grupo', msg:'A viagem organizou o grupo e melhorou a preparação.' },
+    { texto:'Fazer em casa', sub:'Mais barato, menos entusiasmo', msg:'A pré-temporada foi no clube. Cumpriu, sem brilho.' },
+    { texto:'Reduzir pela metade', sub:'Equilíbrio', msg:'Fizeram uma versão curta do plano.' },
+  ] },
+
+'m_dep_nutricion': { titulo:'Equipe de nutrição e saúde',
+  contexto:'O departamento médico pede {RECURSO} para cuidar do rendimento e reduzir as lesões.',
+  variables:{ RECURSO:['um nutricionista em tempo integral','equipamentos de recuperação','um psicólogo esportivo'] },
+  opciones:[
+    { texto:'Contratar', sub:'Cuidado com o elenco', msg:'O investimento apareceu no rendimento.' },
+    { texto:'Pedir um orçamento menor', sub:'Melhor que nada', msg:'Você fechou uma versão reduzida.' },
+    { texto:'Adiar', sub:'Economia hoje', msg:'Você adiou. O departamento médico lembrou disso a cada lesão.' },
+  ] },
+
+'m_dep_recambio': { titulo:'Proposta por um jovem',
+  contexto:'Um clube maior oferece {OFERTA_J} por {JUGADOR}, {JPOS} de {JEDAD} anos. O técnico conta com ele.',
+  variables:{ OFERTA_J:['uma quantia modesta agora','uma porcentagem da venda futura','um empréstimo com opção de compra'] },
+  opciones:[
+    { texto:'Vendê-lo', sub:'Dinheiro e menos risco', msg:'{JUGADOR} foi embora. Entrou dinheiro, mas o técnico perdeu uma peça.' },
+    { texto:'Mantê-lo', sub:'Você aposta no futuro', msg:'Você recusou a proposta. {JUGADOR} ficou motivado.' },
+    { texto:'Pedir mais', sub:'Pode subir ou cair', ok:{ msg:'Aceitaram pagar mais. Grande negócio.' }, mal:{ msg:'A negociação caiu e ficou um clima ruim.' } },
+  ] },
+
+'m_eco_seguro': { titulo:'Renovar os seguros do clube',
+  contexto:'A seguradora propõe {POLIZA}. É um gasto fixo, mas evita sustos maiores.',
+  variables:{ POLIZA:['uma apólice completa','uma apólice só para o estádio','uma apólice para os jogadores'] },
+  opciones:[
+    { texto:'Contratar a completa', sub:'Você cobre tudo', msg:'Você ficou coberto contra imprevistos.' },
+    { texto:'A mínima', sub:'Você cobre o básico', msg:'Você contratou a apólice básica.' },
+    { texto:'Não contratar', sub:'Você confia na sorte', msg:'Você não contratou seguro. Agora é rezar.' },
+  ] },
+
+'m_eco_comedor': { titulo:'O refeitório do clube',
+  contexto:'O refeitório do clube {PROBLEMA_C}. Os funcionários exigem uma solução.',
+  variables:{ PROBLEMA_C:['está dando prejuízo','fechou por uma inspeção','precisa de uma reforma urgente'] },
+  opciones:[
+    { texto:'Investir na reforma', sub:'Caro, necessário', msg:'Você reformou o refeitório. Os sócios o usam mais.' },
+    { texto:'Terceirizar', sub:'Economia e menos controle', msg:'Você o terceirizou. Saiu mais barato.' },
+    { texto:'Fechá-lo', sub:'Você simplifica', msg:'Você fechou o refeitório. Alguns sócios lamentaram.' },
+  ] },
+
+'m_eco_derechos_imagen': { titulo:'Direitos de imagem',
+  contexto:'{JUGADOR} pede para renegociar os direitos de imagem: quer {PORCENTAJE}.',
+  variables:{ PORCENTAJE:['30 por cento a mais','um terço do que a camisa dele gera','uma cláusula de valorização'] },
+  opciones:[
+    { texto:'Aceitar', sub:'Contente, caro', msg:'{JUGADOR} assinou satisfeito.' },
+    { texto:'Contraproposta', sub:'Negociação dura', msg:'Fecharam num ponto intermediário.' },
+    { texto:'Recusar', sub:'Mão firme', msg:'{JUGADOR} saiu chateado.' },
+  ] },
+
+'m_ins_voluntarios': { titulo:'Os voluntários do clube',
+  contexto:'Um grupo de voluntários pede {PEDIDO_V}. Sem eles, muitas atividades não se sustentam.',
+  variables:{ PEDIDO_V:['um reconhecimento oficial','um espaço próprio na sede','que sejam capacitados'] },
+  opciones:[
+    { texto:'Conceder', sub:'Você valoriza o trabalho deles', msg:'Os voluntários se sentiram valorizados.' },
+    { texto:'Um jantar de agradecimento', sub:'Gesto simples', msg:'Você fez um jantar de agradecimento.' },
+    { texto:'Não responder', sub:'Sem recursos', msg:'Ninguém respondeu. Alguns foram embora.' },
+  ] },
+
+'m_ins_colegio': { titulo:'Convênio com uma escola',
+  contexto:'Uma escola propõe {CONVENIO}. É uma boa ação social e uma vitrine para as categorias de base.',
+  variables:{ CONVENIO:['um convênio para treinar seus alunos','visitas guiadas ao estádio','bolsas esportivas'] },
+  opciones:[
+    { texto:'Assinar', sub:'Impacto social', msg:'O convênio foi assinado. A comunidade valorizou.' },
+    { texto:'Um piloto', sub:'Você testa primeiro', msg:'Fizeram um projeto-piloto.' },
+    { texto:'Declinar', sub:'Sem capacidade', msg:'Você declinou. A escola procurou outro clube.' },
+  ] },
+
+'m_ins_mujeres': { titulo:'O futebol feminino pede apoio',
+  contexto:'O time feminino de {CLUB} pede {APOYO_F}. Vem crescendo em todas as frentes.',
+  variables:{ APOYO_F:['mais horários de campo','uma comissão técnica completa','ajuda de custo para viajar'] },
+  opciones:[
+    { texto:'Dar todo o apoio', sub:'Investimento no futuro', msg:'O time feminino respondeu com resultados e público.' },
+    { texto:'Um apoio parcial', sub:'Melhor que nada', msg:'Você deu parte do que pediam.' },
+    { texto:'Adiar o pedido', sub:'Sem recursos', msg:'Você adiou. A reação pública foi forte.' },
+  ] },
+
+'m_med_podcast': { titulo:'Podcast do clube',
+  contexto:'Uma produtora se oferece para fazer {PODCAST} sobre {CLUB}, com acesso aos dirigentes incluído.',
+  variables:{ PODCAST:['um podcast semanal','uma série histórica em áudio','um ciclo de entrevistas'] },
+  opciones:[
+    { texto:'Aceitar', sub:'Mais presença', msg:'O podcast trouxe audiência e simpatia.' },
+    { texto:'Impor condições', sub:'Com controle editorial', msg:'Você impôs condições e acertou-se um formato.' },
+    { texto:'Recusar', sub:'Você protege a intimidade', msg:'Você recusou. Perdeu-se uma vitrine.' },
+  ] },
+
+'m_med_rival': { titulo:'Declarações do presidente rival',
+  contexto:'O presidente de outro clube disse que {DECLARACION}. A imprensa espera a sua resposta.',
+  variables:{ DECLARACION:['o seu clube é uma empresa mal administrada','o time dele está muito acima','você vai cair de divisão'] },
+  opciones:[
+    { texto:'Responder com firmeza', sub:'Defender o clube', msg:'Sua resposta foi contundente e muito compartilhada.' },
+    { texto:'Ignorar', sub:'Melhor não discutir', msg:'Você não respondeu. O rival se sentiu vencedor.' },
+    { texto:'Contra-atacar com ironia', sub:'Você brilha ou falha', ok:{ msg:'Sua ironia foi o assunto da semana.' }, mal:{ msg:'A ironia saiu mal e foi um vexame.' } },
+  ] },
+
+'m_med_fotografia': { titulo:'Foto oficial do elenco',
+  contexto:'Aproxima-se a foto oficial e há {PROBLEMA_F}. O fotógrafo não pode remarcar.',
+  variables:{ PROBLEMA_F:['um jogador lesionado que quer aparecer','um conflito pelo lugar na foto','o novo uniforme que ainda não chegou'] },
+  opciones:[
+    { texto:'Fazer a foto mesmo assim', sub:'Você cumpre a data', msg:'A foto foi feita apesar do problema.' },
+    { texto:'Remarcar', sub:'Mais custo', msg:'Você remarcou. Saiu melhor.' },
+    { texto:'Cancelar a sessão', sub:'Sem foto', msg:'Você cancelou. A imprensa ficou sem imagem.' },
+  ] },
+
+'m_hin_entradas': { titulo:'Ingressos esgotados',
+  contexto:'Para {PARTIDO_E} os ingressos esgotaram em minutos e há {PROBLEMA_E}.',
+  variables:{ PARTIDO_E:['o próximo clássico','o jogo da copa','a despedida de um ídolo'],
+              PROBLEMA_E:['cambismo a preços altíssimos','queixas de sócios sem ingresso','filas gigantescas'] },
+  opciones:[
+    { texto:'Abrir um setor extra', sub:'Mais gente, mais risco', msg:'Abriu-se mais espaço. A festa foi completa.' },
+    { texto:'Controlar o cambismo', sub:'Ordem e transparência', msg:'Você controlou o cambismo e acalmou os sócios.' },
+    { texto:'Deixar tudo como está', sub:'Sem mudanças', msg:'Você não fez nada. Houve confusão nos portões.' },
+  ] },
+
+'m_hin_ninos': { titulo:'Entrada grátis para crianças',
+  contexto:'Um grupo de torcedores propõe {PROPUESTA_N} para encher o estádio de crianças e famílias.',
+  variables:{ PROPUESTA_N:['ingressos grátis para menores','um setor familiar','um dia de escolinhas no estádio'] },
+  opciones:[
+    { texto:'Fazer', sub:'Investimento no futuro', msg:'O estádio se encheu de famílias. Nasce uma geração de torcedores.' },
+    { texto:'Só um jogo de teste', sub:'Prudência', msg:'Fizeram um teste e deu certo.' },
+    { texto:'Descartar', sub:'Sem recursos', msg:'Você descartou. Ficou em nada.' },
+  ] },
+
+'m_hin_cantico': { titulo:'Um canto polêmico',
+  contexto:'A arquibancada entoou {CANTICO} durante o jogo. A liga ameaça punir o clube.',
+  variables:{ CANTICO:['um canto discriminatório','xingamentos ao árbitro','um canto contra a diretoria'] },
+  opciones:[
+    { texto:'Condenar publicamente', sub:'Postura clara', msg:'Você condenou o canto. Alguns torcedores se incomodaram, a liga valorizou.' },
+    { texto:'Conversar com os líderes da organizada', sub:'Diálogo', msg:'Você conversou com a organizada. Prometeram se controlar.' },
+    { texto:'Minimizar', sub:'Era paixão', msg:'Você minimizou. A liga puniu o clube.' },
+  ] },
+
+});
 
 /* ===== i18n_fr.js ===== */
 I18N.fr = {
@@ -12066,6 +13002,474 @@ EVENTOS_I18N.fr = Object.assign(EVENTOS_I18N.fr || {}, {
 
 });
 
+/* ===== ev_fr_4.js ===== */
+/* Événements (eventos2.js et ajouts) — français, partie 4 : les modèles restants */
+EVENTOS_I18N.fr = Object.assign(EVENTOS_I18N.fr || {}, {
+
+'dep_arbitraje_polemico': { titulo:'Un arbitrage qui brûle',
+  contexto:'Après {FALLO}, l\'entraîneur demande que le club dépose une réclamation officielle. {REACCION}.',
+  variables:{ FALLO:['un penalty qui n\'existait pas','un but refusé sans explication','une expulsion douteuse'],
+              REACCION:['Le vestiaire est furieux','La presse le repasse en boucle','Les supporters ont déjà lancé les moqueries'] },
+  opciones:[
+    { texto:'Déposer la réclamation', sub:'Colère institutionnelle', msg:'La réclamation a fait le tour des médias. Elle ne change pas le résultat, mais le groupe s\'est senti soutenu.' },
+    { texto:'Baisser le ton', sub:'Tu ménages la ligue', msg:'Tu as choisi la prudence. L\'effectif a pensé que tu ne l\'avais pas défendu.' },
+    { texto:'Demander une réunion avec la commission des arbitres', sub:'Peut aider ou aggraver', ok:{ msg:'La réunion a servi : le match suivant a été arbitré de façon équilibrée.' }, mal:{ msg:'Ils l\'ont pris pour une pression indue et le climat avec les arbitres s\'est dégradé.' } },
+  ] },
+
+'dep_juvenil_debut': { titulo:'Les débuts d\'un jeune',
+  contexto:'L\'entraîneur veut donner sa chance à {JUGADOR}, {JPOS} de {JEDAD} ans, {CONTEXTO_D}. Le gamin est impatient.',
+  variables:{ CONTEXTO_D:['dans un match clé','face à un rival direct','comme titulaire en coupe'] },
+  opciones:[
+    { texto:'Qu\'il débute', sub:'Tu paries sur le centre de formation', msg:'{JUGADOR} a débuté et a répondu avec personnalité. La tribune l\'a adopté tout de suite.' },
+    { texto:'Attendre un meilleur moment', sub:'Sans risque', msg:'Tu l\'as gardé pour une autre occasion. Le jeune l\'a vécu comme une porte fermée.' },
+    { texto:'Le laisser sur la feuille de match, à disposition', sub:'Entre-deux', ok:{ msg:'Il est entré dans les dernières minutes et a changé le match.' }, mal:{ msg:'Il n\'a pas joué et l\'entraîneur est resté un peu contrarié.' } },
+  ] },
+
+'dep_lesion_figura': { titulo:'La star arrive juste',
+  contexto:'{JUGADOR} ({JPOS}, niveau {JRATING}) s\'est blessé {GRAVEDAD}. Le staff médical dit qu\'il peut jouer dimanche, mais avec un risque.',
+  variables:{ GRAVEDAD:['dans la semaine','à la dernière séance','sans que personne s\'en aperçoive'] },
+  opciones:[
+    { texto:'Le faire jouer quand même', sub:'Quitte ou double', ok:{ msg:'{JUGADOR} a joué infiltré et a gagné le match à lui seul.' }, mal:{ msg:'{JUGADOR} s\'est blessé plus gravement : il a perdu le match et plusieurs journées.' } },
+    { texto:'Le ménager', sub:'On perd le match, on gagne la saison', msg:'{JUGADOR} s\'est reposé. Des points ont été perdus, mais il reviendra en pleine forme.' },
+    { texto:'Faire venir un remplaçant en urgence', sub:'Ça coûte, mais tu as une solution', msg:'Tu as réglé ça avec une recrue d\'urgence qui a tenu son rôle.' },
+  ] },
+
+'dep_tecnico_ultimatum': { titulo:'L\'entraîneur pose un ultimatum',
+  contexto:'L\'entraîneur menace de partir s\'il n\'obtient pas {PEDIDO_T}. Il a le soutien du vestiaire et des tribunes.',
+  variables:{ PEDIDO_T:['deux renforts avant la fin du mois','plus de pouvoir de décision','qu\'un dirigeant soit tenu à l\'écart du vestiaire'] },
+  opciones:[
+    { texto:'Lui céder', sub:'Tu le gardes, ça coûte', msg:'Tu lui as donné satisfaction. L\'entraîneur est resté et l\'effectif a respiré.' },
+    { texto:'Négocier un compromis', sub:'Un peu pour chacun', msg:'Vous avez trouvé un accord à moitié. Personne n\'est vraiment satisfait.' },
+    { texto:'Accepter qu\'il parte', sub:'Tu affirmes ton autorité', msg:'Tu as laissé partir l\'entraîneur. Les dirigeants ont applaudi, le vestiaire non.' },
+  ] },
+
+'dep_amistoso': { titulo:'Offre de match amical international',
+  contexto:'Un club de {PAIS_A} propose de venir jouer un match amical à {CLUB} : {OFERTA_A}.',
+  variables:{ PAIS_A:['Europe','Brésil','Asie','Mexique'],
+              OFERTA_A:['ils paient bien mais ça casse la préparation','c\'est un honneur mais ils ne paient rien','c\'est une belle vitrine pour les jeunes'] },
+  opciones:[
+    { texto:'Accepter', sub:'Argent et visibilité', msg:'Le match amical a attiré du monde. L\'effectif est resté fatigué.' },
+    { texto:'Refuser', sub:'Priorité au championnat', msg:'Tu as refusé l\'offre. L\'entraîneur a apprécié le repos.' },
+    { texto:'Négocier la date et le format', sub:'Une option intermédiaire', msg:'Date et conditions ont été ajustées : ça convient à tout le monde.' },
+  ] },
+
+'eco_sede_alquiler': { titulo:'Louer le siège pour des événements',
+  contexto:'Une entreprise veut louer {ESPACIO} de {CLUB} pour {EVENTO_E}. C\'est de l\'argent frais, mais voisins et adhérents ont leur avis.',
+  variables:{ ESPACIO:['la grande salle','les terrains annexes','le parking'],
+              EVENTO_E:['un salon de la technologie','un mariage géant','des journées d\'entreprise'] },
+  opciones:[
+    { texto:'Accepter la location', sub:'Revenu en plus, un peu de bruit', msg:'La location a été un succès commercial, avec quelques plaintes mineures.' },
+    { texto:'Refuser', sub:'Le siège appartient au club', msg:'Tu as protégé l\'identité du club. La caisse l\'a remarqué.' },
+    { texto:'Accepter sous conditions', sub:'Tu demandes une part des recettes', ok:{ msg:'Tu as obtenu un bon accord avec un pourcentage des recettes.' }, mal:{ msg:'L\'entreprise s\'est retirée et tu n\'as ni l\'événement ni le revenu.' } },
+  ] },
+
+'eco_sueldos_atrasados': { titulo:'Salaires en retard',
+  contexto:'Le club doit {ATRASO} aux employés. Le syndicat menace de {MEDIDA}.',
+  variables:{ ATRASO:['deux mois de salaire','les primes du dernier trimestre','les charges sociales'],
+              MEDIDA:['faire grève','porter plainte publiquement','tenir une assemblée devant le siège'] },
+  opciones:[
+    { texto:'Payer immédiatement', sub:'Le conflit est désamorcé', msg:'Tu as tout payé et le syndicat a levé le conflit.' },
+    { texto:'Échéancier de paiement', sub:'Soulagement aujourd\'hui, engagement demain', msg:'Vous avez convenu d\'un échéancier avec intérêts.' },
+    { texto:'Tenir face au conflit', sub:'Tu protèges la caisse', msg:'Tu as tenu. La grève a nui à l\'image du club et à l\'effectif.' },
+  ] },
+
+'eco_clausula_rescision': { titulo:'Clause libératoire',
+  contexto:'Un club de {DESTINO_C} active la clause de {JUGADOR}, {JPOS} de {JEDAD} ans, pour un montant qui {MONTO_C}.',
+  variables:{ DESTINO_C:['Mexique','Europe','Moyen-Orient','Brésil'],
+              MONTO_C:['est raisonnable','est très bon pour la caisse','est bas pour son niveau'] },
+  opciones:[
+    { texto:'Le laisser partir', sub:'La caisse respire', msg:'{JUGADOR} est parti. Une fortune est rentrée, mais tu as perdu ta star.' },
+    { texto:'Renégocier son contrat', sub:'Tu paies pour le retenir', msg:'Tu as amélioré le contrat de {JUGADOR} et il est resté.' },
+    { texto:'Demander plus d\'argent à l\'acheteur', sub:'Ambitieux', ok:{ msg:'L\'acheteur a accepté de payer plus. Belle opération.' }, mal:{ msg:'L\'opération a capoté et {JUGADOR} en veut à la direction.' } },
+  ] },
+
+'eco_inundacion': { titulo:'Dégâts au stade',
+  contexto:'Un orage a provoqué {DANO}. Les réparations sont urgentes avant le prochain match à domicile.',
+  variables:{ DANO:['des infiltrations dans le vestiaire','l\'effondrement d\'une partie de la tribune couverte','une inondation sur la pelouse'] },
+  opciones:[
+    { texto:'Réparer tout de suite', sub:'Cher mais immédiat', msg:'Tout a été réparé à temps. Le club est en règle.' },
+    { texto:'Réparation partielle', sub:'Le minimum pour jouer', msg:'On a fait le minimum. Il reste des détails en suspens.' },
+    { texto:'Appeler les adhérents à l\'aide', sub:'Geste communautaire', msg:'Les adhérents se sont mobilisés bénévolement et en sont sortis renforcés.' },
+  ] },
+
+'eco_tienda_online': { titulo:'Lancer la boutique en ligne du club',
+  contexto:'Une entreprise propose de monter la boutique en ligne de {CLUB} : {PROPUESTA_T}.',
+  variables:{ PROPUESTA_T:['avec des livraisons dans tout le pays','avec des maillots personnalisés','avec une collection rétro'] },
+  opciones:[
+    { texto:'La faire avec l\'entreprise', sub:'Petit investissement, nouveau revenu', msg:'La boutique en ligne a bien démarré et a rapporté des revenus.' },
+    { texto:'La faire avec une équipe interne', sub:'Plus de contrôle, plus de coût', msg:'Ils ont monté la boutique en interne. Ça prend plus de temps, mais ça reste à la maison.' },
+    { texto:'Reporter le projet', sub:'Ce n\'est pas le moment', msg:'Tu as reporté la boutique. D\'autres clubs l\'ont déjà fait.' },
+  ] },
+
+'ins_denuncia_anonima': { titulo:'Dénonciation anonyme',
+  contexto:'Une dénonciation anonyme est arrivée au sujet de {TEMA_D}. Personne ne sait si elle est vraie, mais elle circule parmi les adhérents.',
+  variables:{ TEMA_D:['des irrégularités dans un contrat','des dépenses injustifiées','du favoritisme envers un fournisseur'] },
+  opciones:[
+    { texto:'Enquêter à fond', sub:'Transparence, même si ça fait mal', msg:'L\'enquête a dissipé les doutes et montré ton sérieux.' },
+    { texto:'Démentir publiquement', sub:'Tu défends ta gestion', msg:'Tu as tout démenti. Certains adhérents gardent un doute.' },
+    { texto:'L\'ignorer', sub:'Qu\'elle s\'éteigne d\'elle-même', msg:'Tu as ignoré la dénonciation et elle a pris de l\'ampleur.' },
+  ] },
+
+'ins_reforma_estatuto': { titulo:'Réforme des statuts',
+  contexto:'Un groupe d\'adhérents propose de réformer les statuts pour {REFORMA}. L\'opposition s\'y oppose durement.',
+  variables:{ REFORMA:['limiter les réélections','permettre le vote numérique','créer un comité d\'éthique'] },
+  opciones:[
+    { texto:'Soutenir la réforme', sub:'Tu modernises le club', msg:'La réforme est passée et le club a gagné en légitimité.' },
+    { texto:'La bloquer', sub:'Tu préserves le statu quo', msg:'Tu l\'as bloquée et l\'opposition s\'est radicalisée.' },
+    { texto:'Proposer une version modérée', sub:'La voie du milieu', ok:{ msg:'La version modérée a fait consensus.' }, mal:{ msg:'La proposition n\'a convaincu personne.' } },
+  ] },
+
+'ins_viaje_dirigentes': { titulo:'Voyage de dirigeants',
+  contexto:'Il a fuité qu\'un groupe de dirigeants s\'est rendu {DESTINO_V} avec l\'argent du club. Les adhérents exigent des explications.',
+  variables:{ DESTINO_V:['en Europe','aux États-Unis','au Qatar'] },
+  opciones:[
+    { texto:'Rembourser et présenter des excuses', sub:'Geste fort', msg:'Tu as remboursé l\'argent. Le geste a calmé les esprits.' },
+    { texto:'Justifier le voyage', sub:'C\'était pour chercher des sponsors', msg:'La justification n\'a pas convaincu, mais personne n\'a creusé.' },
+    { texto:'Désigner l\'opposition', sub:'Contre-attaque', msg:'Tu as accusé l\'opposition d\'avoir monté le scandale. Le fossé s\'est creusé.' },
+  ] },
+
+'ins_sede_inauguracion': { titulo:'Inauguration d\'un ouvrage',
+  contexto:'{OBRA_I} est terminée et le maire veut couper le ruban. {OBSERVACION}.',
+  variables:{ OBRA_I:['La nouvelle buvette','Une tribune rénovée','La salle de sport des catégories de jeunes'],
+              OBSERVACION:['Ça a coûté plus cher que prévu','Des voisins ne sont pas contents','L\'opposition dit que c\'est inauguré à moitié'] },
+  opciones:[
+    { texto:'Faire une grande cérémonie', sub:'Visibilité', msg:'La cérémonie a été un succès médiatique.' },
+    { texto:'Inaugurer sans cérémonie', sub:'Austère', msg:'Tu as inauguré en silence. La sobriété a été remarquée.' },
+    { texto:'Inviter les adhérents les plus anciens', sub:'Reconnaissance', msg:'Les adhérents anciens ont coupé le ruban. Il y a eu des larmes.' },
+  ] },
+
+'ins_tribunal_disciplina': { titulo:'Convocation devant la commission de discipline',
+  contexto:'{JUGADOR} est convoqué pour {INFRACCION}. La commission peut infliger une lourde sanction.',
+  variables:{ INFRACCION:['une agression verbale envers l\'arbitre','une déclaration polémique','un geste obscène envers la tribune adverse'] },
+  opciones:[
+    { texto:'Le défendre avec des avocats', sub:'Ça coûte, mais tu le protèges', msg:'Ils ont réussi à réduire la sanction. {JUGADOR} s\'est senti soutenu.' },
+    { texto:'Le laisser seul', sub:'Sanction complète', msg:'La sanction est tombée en entier. L\'effectif en a pris note.' },
+    { texto:'Lui infliger une amende interne', sub:'Autorité du club', msg:'Tu lui as infligé une amende interne. Ça a remis le groupe en ordre.' },
+  ] },
+
+'med_entrevista_exclusiva': { titulo:'Entretien exclusif',
+  contexto:'{MEDIO} te propose un entretien exclusif de {DURACION}. C\'est l\'occasion de donner ta version.',
+  variables:{ MEDIO:['La chaîne sportive la plus regardée','Une émission de radio historique','Un site très lu'],
+              DURACION:['une demi-heure','une heure en direct','un long papier'] },
+  opciones:[
+    { texto:'Accepter', sub:'Exposition totale', msg:'Tu as été clair et ferme. L\'entretien a eu un écho positif.' },
+    { texto:'Accepter et parler franchement', sub:'Tu peux briller ou couler', ok:{ msg:'Tu as été franc et convaincant. Ce fut le meilleur entretien de l\'année.' }, mal:{ msg:'Des déclarations t\'ont échappé et sont devenues virales.' } },
+    { texto:'Refuser', sub:'Tu gères ton calendrier', msg:'Tu as refusé l\'entretien. Le média l\'a pris froidement.' },
+  ] },
+
+'med_filtracion': { titulo:'Une conversation interne a fuité',
+  contexto:'Une conversation entre dirigeants où l\'on parle de {FILTRACION} a fuité. Les réseaux s\'enflamment.',
+  variables:{ FILTRACION:['l\'entraîneur et son avenir','une possible recrue','le budget de la saison'] },
+  opciones:[
+    { texto:'Présenter des excuses', sub:'Humilité', msg:'Tu as présenté des excuses. Le sujet est vite retombé.' },
+    { texto:'Enquêter sur l\'auteur de la fuite', sub:'Main de fer', msg:'Tu as ouvert une enquête. La presse y a vu une chasse aux sorcières.' },
+    { texto:'Minimiser l\'affaire', sub:'C\'était une discussion privée', msg:'Tu as minimisé. Les médias ont gardé le sujet pendant des jours.' },
+  ] },
+
+'med_premio_dirigente': { titulo:'Prix du meilleur club de l\'année',
+  contexto:'{ORGANIZADOR} veut récompenser {CLUB} comme {CATEGORIA}. Il faut aller à la cérémonie.',
+  variables:{ ORGANIZADOR:['Un magazine sportif','Une chaîne du câble','Une fédération de journalistes'],
+              CATEGORIA:['le club le plus innovant','la meilleure gestion','la révélation de l\'année'] },
+  opciones:[
+    { texto:'Y aller avec l\'effectif', sub:'Briller avec les joueurs', msg:'La cérémonie a été une fête. Le club a remporté le prix.' },
+    { texto:'Y aller seul', sub:'Plus sobre', msg:'Tu es allé le recevoir tout seul.' },
+    { texto:'Ne pas y aller', sub:'Priorité au sportif', msg:'Tu n\'y es pas allé. Certains y ont vu de l\'arrogance.' },
+  ] },
+
+'med_documental_club': { titulo:'Documentaire sur le club',
+  contexto:'Une plateforme veut tourner un documentaire sur {CLUB} : {CONDICION_D}.',
+  variables:{ CONDICION_D:['ils veulent un accès total au vestiaire','ils demandent à interviewer les dirigeants','ils veulent suivre les jeunes toute l\'année'] },
+  opciones:[
+    { texto:'Donner un accès total', sub:'Risque et récompense', msg:'Le documentaire a été un succès, même s\'il a montré des moments intimes.' },
+    { texto:'Accès limité', sub:'Prudence', msg:'Tu as laissé filmer ce que tu voulais. Le résultat est correct.' },
+    { texto:'Refuser', sub:'La vie privée d\'abord', msg:'Tu as protégé l\'intimité de l\'effectif.' },
+  ] },
+
+'med_polemica_redes_jugador': { titulo:'Polémique sur les réseaux',
+  contexto:'{JUGADOR} a publié {POSTEO} et un scandale a éclaté.',
+  variables:{ POSTEO:['une story à 3 heures du matin','un commentaire sur la direction','une photo en soirée'] },
+  opciones:[
+    { texto:'Le sanctionner', sub:'Tu affirmes ton autorité', msg:'Tu as sanctionné {JUGADOR}. Le groupe s\'est remis en ordre.' },
+    { texto:'Lui parler en privé', sub:'Discrétion', msg:'Tu as parlé en privé. L\'affaire est retombée.' },
+    { texto:'Le défendre en public', sub:'Soutien total', msg:'Tu l\'as défendu. Le vestiaire t\'en a su gré, la presse non.' },
+  ] },
+
+'hin_caravana': { titulo:'Caravane à l\'aéroport',
+  contexto:'Les supporters organisent {EVENTO_H} et demandent aux joueurs de s\'y joindre.',
+  variables:{ EVENTO_H:['une caravane d\'adieu','un rassemblement de drapeaux avant le derby','une sérénade devant la porte du club'] },
+  opciones:[
+    { texto:'Que les joueurs y participent', sub:'Proximité', msg:'L\'effectif est sorti saluer. La tribune était émue.' },
+    { texto:'Envoyer un message de remerciement', sub:'Une distance prudente', msg:'Tu as envoyé un message. Il a été apprécié.' },
+    { texto:'L\'ignorer', sub:'Priorité au travail', msg:'Tu ne t\'es pas manifesté. Certains l\'ont mal pris.' },
+  ] },
+
+'hin_peña_ayuda': { titulo:'Un groupe de supporters demande de l\'aide',
+  contexto:'Le groupe de supporters de {BARRIO} demande l\'aide du club pour {AYUDA}. C\'est un quartier plein de passion.',
+  variables:{ BARRIO:['la zone sud','un village de l\'intérieur','le quartier de l\'usine'],
+              AYUDA:['réparer leur local','se déplacer pour un match','monter une cantine solidaire'] },
+  opciones:[
+    { texto:'Les aider', sub:'Geste solidaire', msg:'Le groupe a reçu l\'aide avec une immense gratitude.' },
+    { texto:'Une aide symbolique', sub:'C\'est toujours ça', msg:'Tu leur as donné une aide symbolique.' },
+    { texto:'Dire qu\'il n\'y a pas de budget', sub:'Austérité', msg:'Tu leur as dit non. Ils ont paru résignés.' },
+  ] },
+
+'hin_clasico': { titulo:'Semaine de derby',
+  contexto:'Le derby approche. {SITUACION_C}. Toute la ville parle du match.',
+  variables:{ SITUACION_C:['La tension est à son comble','Les supporters veulent un match à quitte ou double','Le rival arrive en meilleure forme'] },
+  opciones:[
+    { texto:'Motiver l\'effectif', sub:'Leur parler du maillot', msg:'Le discours a enflammé l\'effectif.' },
+    { texto:'Défier le rival dans les médias', sub:'Passion ou risque', ok:{ msg:'Tes déclarations ont enflammé le derby. L\'équipe a répondu.' }, mal:{ msg:'Tes déclarations ont énervé le rival et le match a mal tourné.' } },
+    { texto:'Faire baisser la tension', sub:'Prudence', msg:'Tu as demandé le calme. Le derby a été équilibré.' },
+  ] },
+
+'hin_asamblea_hinchas': { titulo:'Les supporters demandent une réunion',
+  contexto:'Un groupe de supporters réclame {RECLAMO_H}. Si tu ne les reçois pas, ils menacent de manifester.',
+  variables:{ RECLAMO_H:['de meilleures places pour les supporters visiteurs','une plus grande présence des adhérents dans les décisions','que davantage de matchs se jouent dans le stade du club'] },
+  opciones:[
+    { texto:'Les recevoir', sub:'Dialogue ouvert', msg:'La réunion a été constructive. La manifestation a été levée.' },
+    { texto:'Envoyer un délégué', sub:'Peu de présence', msg:'Tu as envoyé un délégué. Ils sont restés sur leur faim.' },
+    { texto:'Ignorer la revendication', sub:'Tu protèges ton autorité', msg:'Tu ne les as pas reçus. La manifestation a été bruyante.' },
+  ] },
+
+'hin_homenaje_idolo': { titulo:'Un monument du club s\'éteint',
+  contexto:'La mort de {JUGADOR}, ancien {JPOS} du club qui a marqué les supporters, est confirmée. Les adhérents demandent un hommage.',
+  opciones:[
+    { texto:'Hommage au stade', sub:'Minute de silence et drapeaux', msg:'L\'hommage a été émouvant et a uni toute la ville.' },
+    { texto:'Un message institutionnel', sub:'Simple et sincère', msg:'Un message institutionnel a été publié.' },
+    { texto:'Laisser les adhérents le faire', sub:'Sans protagonisme', msg:'Les adhérents ont organisé quelque chose eux-mêmes. Certains attendaient plus du club.' },
+  ] },
+
+'cad_promesa_arco': { titulo:'Tu promets un renfort à l\'entraîneur',
+  contexto:'L\'entraîneur te demande {PEDIDO_R} et veut une parole : y a-t-il un renfort, oui ou non ?',
+  variables:{ PEDIDO_R:['un attaquant pour la seconde moitié de saison','un défenseur central d\'expérience','un milieu créatif'] },
+  opciones:[
+    { texto:'Le promettre', sub:'Parole donnée', msg:'Tu as donné ta parole à l\'entraîneur. Maintenant il faut tenir.' },
+    { texto:'Ne rien promettre', sub:'Tu protèges la caisse', msg:'Tu n\'as rien promis. L\'entraîneur s\'est résigné, sans enthousiasme.' },
+    { texto:'Lui dire que tu étudies la question', sub:'Esquive diplomatique', msg:'Tu l\'as laissé avec un « on verra ».' },
+  ] },
+
+'cad_promesa_cobra': { titulo:'L\'entraîneur te rappelle ta promesse',
+  contexto:'{MOMENTO_P}, l\'entraîneur t\'arrête dans le couloir : « Tu m\'avais dit qu\'il y aurait un renfort ».',
+  variables:{ MOMENTO_P:['Après une défaite','Avant un match clé','En pleine conférence de presse'] },
+  opciones:[
+    { texto:'Tenir parole et recruter', sub:'Tu paies ce que tu as promis', msg:'Tu as tenu parole. L\'effectif l\'a beaucoup apprécié.' },
+    { texto:'Demander de la patience', sub:'Encore une fois', msg:'Tu as demandé plus de temps. L\'entraîneur a cessé de te croire.' },
+    { texto:'Reconnaître que c\'est impossible', sub:'Franchise', msg:'Tu as admis qu\'il n\'y avait pas d\'argent. Ta parole a perdu du poids, mais ton honnêteté a été saluée.' },
+  ] },
+
+'cad_obra_promesa': { titulo:'Tu promets un chantier aux adhérents',
+  contexto:'En pleine assemblée, quelqu\'un demande {OBRA_P}. La salle attend ta réponse.',
+  variables:{ OBRA_P:['d\'éclairer le terrain d\'entraînement','de rénover les vestiaires','de construire une piscine'] },
+  opciones:[
+    { texto:'T\'engager publiquement', sub:'Applaudissements aujourd\'hui, dette demain', msg:'La salle a applaudi debout. C\'est consigné au procès-verbal.' },
+    { texto:'Dire que c\'est à l\'étude', sub:'Prudence', msg:'Tu as dit que c\'était à l\'étude. Personne n\'est reparti content.' },
+    { texto:'Refuser, chiffres à l\'appui', sub:'Réalisme', msg:'Tu as montré les comptes. Pas d\'applaudissements, mais du respect.' },
+  ] },
+
+'cad_obra_cobra': { titulo:'L\'heure du chantier est venue',
+  contexto:'Les adhérents s\'interrogent sur {OBRA_Q}. Le budget est {COSTO_O}.',
+  variables:{ OBRA_Q:['le chantier que tu as promis','l\'engagement du procès-verbal','la promesse de l\'assemblée'],
+              COSTO_O:['bien plus élevé que prévu','exactement celui estimé','inférieur à ce qui était attendu'] },
+  opciones:[
+    { texto:'Le faire en entier', sub:'Tu tiens parole', msg:'Le chantier a été inauguré. Tu as tenu parole.' },
+    { texto:'Le faire par étapes', sub:'À moitié', msg:'La première étape a été faite. La seconde reste en suspens.' },
+    { texto:'Le repousser encore', sub:'Tu perds en crédibilité', msg:'Tu l\'as repoussé. Les adhérents ont commencé à parler de « promesses en l\'air ».' },
+  ] },
+
+'cad_tv_negociacion': { titulo:'Tu négocies un accord télévisé',
+  contexto:'Une chaîne propose {OFERTA_TV} pour les droits de {CLUB}. Il y a des clauses que même toi ne comprends pas tout à fait.',
+  variables:{ OFERTA_TV:['un contrat de trois ans','une exclusivité régionale','un forfait de matchs à la carte'] },
+  opciones:[
+    { texto:'Signer l\'accord', sub:'Revenu sûr, petits caractères', msg:'Tu as signé l\'accord. L\'argent est vite arrivé.' },
+    { texto:'Négocier mieux', sub:'Plus lent', msg:'Tu as négocié quelques points et conclu un peu mieux.' },
+    { texto:'Le refuser', sub:'Indépendance', msg:'Tu as refusé l\'accord. D\'autres clubs l\'ont accepté.' },
+  ] },
+
+'cad_tv_letra_chica': { titulo:'Les petits caractères de la chaîne',
+  contexto:'La chaîne invoque {CLAUSULA_TV} : elle exige des changements d\'horaires et {EXIGENCIA}.',
+  variables:{ CLAUSULA_TV:['une clause d\'exclusivité','le point 14 du contrat','les petits caractères de l\'annexe'],
+              EXIGENCIA:['des conférences de presse obligatoires','des matchs à des horaires gênants','des mentions de sponsors'] },
+  opciones:[
+    { texto:'Accepter les changements', sub:'Tu respectes le contrat', msg:'Tu as accepté les conditions. L\'effectif a souffert des horaires.' },
+    { texto:'Renégocier avec des avocats', sub:'Ça coûte, tu défends le club', msg:'Les avocats ont obtenu une sortie raisonnable.' },
+    { texto:'Camper sur tes positions', sub:'Peut bien ou mal tourner', ok:{ msg:'La chaîne a cédé. Tu es passé pour un négociateur coriace.' }, mal:{ msg:'La chaîne t\'a poursuivi et tu as payé une amende.' } },
+  ] },
+
+'cad_denuncia_abierta': { titulo:'Tu ouvres une enquête interne',
+  contexto:'Après des rumeurs sur {ASUNTO_I}, un groupe d\'adhérents demande une enquête.',
+  variables:{ ASUNTO_I:['les achats du siège','les frais de déplacement de la commission','les contrats de la boutique'] },
+  opciones:[
+    { texto:'Ouvrir l\'enquête', sub:'Transparence', msg:'L\'enquête a été ouverte. Le siège est en suspens.' },
+    { texto:'Demander un audit externe', sub:'Plus sérieux, plus cher', msg:'Tu as engagé des auditeurs externes. La presse l\'a salué.' },
+    { texto:'Clore le sujet', sub:'Tu évites le scandale', msg:'Tu as clos le sujet. Les rumeurs continuent.' },
+  ] },
+
+'cad_denuncia_resultado': { titulo:'Résultats de l\'enquête',
+  contexto:'L\'enquête conclut : {HALLAZGO}. Il faut décider quoi faire.',
+  variables:{ HALLAZGO:['il y a eu des irrégularités mineures','il n\'y a rien eu de grave','des erreurs administratives ont été détectées'] },
+  opciones:[
+    { texto:'Publier le rapport complet', sub:'Transparence totale', msg:'Tu as tout publié. L\'honnêteté a renforcé ton image.' },
+    { texto:'Un résumé exécutif', sub:'Prudence', msg:'Tu as publié un résumé. Il y a eu des critiques, mais ça s\'est calmé.' },
+    { texto:'Le ranger dans un tiroir', sub:'Risque de fuite', msg:'Tu as rangé le rapport. Quelqu\'un l\'a fait fuiter.' },
+  ] },
+
+'cad_peña_ayuda': { titulo:'Tu promets d\'être avec les supporters',
+  contexto:'Un groupe de supporters traditionnel t\'invite à {EVENTO_PE} et attend que tu viennes.',
+  variables:{ EVENTO_PE:['son anniversaire','un dîner solidaire','un rassemblement de drapeaux dans le quartier'] },
+  opciones:[
+    { texto:'Confirmer ta présence', sub:'Engagement', msg:'Tu as confirmé. Le groupe s\'est réjoui.' },
+    { texto:'Envoyer un représentant', sub:'Distance', msg:'Tu as envoyé un représentant.' },
+    { texto:'Décliner avec respect', sub:'Agenda chargé', msg:'Tu as décliné. Ils ont compris, sans grande grâce.' },
+  ] },
+
+'cad_peña_cobra': { titulo:'Le groupe de supporters t\'attend',
+  contexto:'C\'est le jour de l\'événement et {SITUACION_PE}. Le groupe est prêt, drapeaux compris.',
+  variables:{ SITUACION_PE:['tu as une réunion que tu ne peux pas déplacer','l\'entraîneur a besoin de toi au club','les engagements de dernière minute s\'accumulent'] },
+  opciones:[
+    { texto:'Y aller quand même', sub:'Tu tiens parole', msg:'Tu y es allé. Le groupe s\'en souviendra toujours.' },
+    { texto:'Y passer un moment', sub:'Entre-deux', msg:'Tu y es allé un moment et tu as salué tout le monde.' },
+    { texto:'Manquer à l\'appel', sub:'Priorités', msg:'Tu n\'y es pas allé. Ça a ressemblé à une trahison.' },
+  ] },
+
+'m_dep_pretemp_viaje': { titulo:'Voyage de préparation',
+  contexto:'L\'entraîneur propose {DEST_P} pour la préparation d\'avant-saison. {COSTO_P}.',
+  variables:{ DEST_P:['une tournée dans l\'intérieur du pays','un stage à la montagne','un voyage à l\'étranger'],
+              COSTO_P:['Ça coûte cher mais ça soude le groupe','Le budget ne permet pas grand-chose','Les joueurs sont déjà enthousiastes'] },
+  opciones:[
+    { texto:'Approuver le voyage', sub:'Investissement dans le groupe', msg:'Le voyage a soudé le groupe et amélioré la préparation.' },
+    { texto:'Le faire sur place', sub:'Moins cher, moins d\'enthousiasme', msg:'La préparation s\'est faite au club. Elle a fait le travail, sans éclat.' },
+    { texto:'Le réduire de moitié', sub:'Équilibre', msg:'Ils ont fait une version courte du plan.' },
+  ] },
+
+'m_dep_nutricion': { titulo:'Équipe de nutrition et de santé',
+  contexto:'Le staff médical demande {RECURSO} pour préserver les performances et réduire les blessures.',
+  variables:{ RECURSO:['un nutritionniste à plein temps','du matériel de récupération','un psychologue du sport'] },
+  opciones:[
+    { texto:'Le recruter', sub:'Soin de l\'effectif', msg:'L\'investissement s\'est vu dans les performances.' },
+    { texto:'Demander un budget plus petit', sub:'C\'est toujours ça', msg:'Tu as conclu une version réduite.' },
+    { texto:'Le reporter', sub:'Économie aujourd\'hui', msg:'Tu l\'as reporté. Le staff médical te l\'a rappelé à chaque blessure.' },
+  ] },
+
+'m_dep_recambio': { titulo:'Offre pour un jeune',
+  contexto:'Un plus grand club offre {OFERTA_J} pour {JUGADOR}, {JPOS} de {JEDAD} ans. L\'entraîneur compte sur lui.',
+  variables:{ OFERTA_J:['une somme modeste tout de suite','un pourcentage de la revente future','un prêt avec option d\'achat'] },
+  opciones:[
+    { texto:'Le vendre', sub:'Argent et moins de risque', msg:'{JUGADOR} est parti. De l\'argent est rentré, mais l\'entraîneur a perdu une pièce.' },
+    { texto:'Le retenir', sub:'Tu paries sur l\'avenir', msg:'Tu as dit non à l\'offre. {JUGADOR} est resté motivé.' },
+    { texto:'Demander plus', sub:'Ça peut monter ou capoter', ok:{ msg:'Ils ont accepté de payer plus. Belle affaire.' }, mal:{ msg:'L\'opération a capoté et il en reste un mauvais climat.' } },
+  ] },
+
+'m_eco_seguro': { titulo:'Renouveler les assurances du club',
+  contexto:'L\'assureur propose {POLIZA}. C\'est une dépense fixe, mais elle évite de plus gros ennuis.',
+  variables:{ POLIZA:['une police tous risques','une police pour le stade seulement','une police pour les joueurs'] },
+  opciones:[
+    { texto:'Prendre la police complète', sub:'Tu couvres tout', msg:'Te voilà couvert face aux imprévus.' },
+    { texto:'La minimale', sub:'Tu couvres l\'essentiel', msg:'Tu as souscrit la police de base.' },
+    { texto:'Ne pas s\'assurer', sub:'Tu comptes sur la chance', msg:'Tu n\'as pas pris d\'assurance. Tu pries.' },
+  ] },
+
+'m_eco_comedor': { titulo:'La cantine du club',
+  contexto:'La cantine du club {PROBLEMA_C}. Les employés réclament une solution.',
+  variables:{ PROBLEMA_C:['perd de l\'argent','a fermé après une inspection','a besoin d\'une rénovation urgente'] },
+  opciones:[
+    { texto:'Investir dans une rénovation', sub:'Coûteux, nécessaire', msg:'Tu as rénové la cantine. Les adhérents l\'utilisent davantage.' },
+    { texto:'La sous-traiter', sub:'Économie et moins de contrôle', msg:'Tu l\'as sous-traitée. Ça revient moins cher.' },
+    { texto:'La fermer', sub:'Tu simplifies', msg:'Tu as fermé la cantine. Certains adhérents l\'ont regretté.' },
+  ] },
+
+'m_eco_derechos_imagen': { titulo:'Droits à l\'image',
+  contexto:'{JUGADOR} demande de renégocier ses droits à l\'image : il veut {PORCENTAJE}.',
+  variables:{ PORCENTAJE:['30 pour cent de plus','un tiers de ce que génère son maillot','une clause de revalorisation'] },
+  opciones:[
+    { texto:'Accepter', sub:'Content, cher', msg:'{JUGADOR} a signé, satisfait.' },
+    { texto:'Contre-proposition', sub:'Négociation dure', msg:'Vous avez trouvé un point d\'équilibre.' },
+    { texto:'Refuser', sub:'Main ferme', msg:'{JUGADOR} est parti contrarié.' },
+  ] },
+
+'m_ins_voluntarios': { titulo:'Les bénévoles du club',
+  contexto:'Un groupe de bénévoles demande {PEDIDO_V}. Sans eux, beaucoup d\'activités ne tiennent pas.',
+  variables:{ PEDIDO_V:['une reconnaissance officielle','un espace à eux au siège','d\'être formés'] },
+  opciones:[
+    { texto:'Accorder', sub:'Tu valorises leur travail', msg:'Les bénévoles se sont sentis valorisés.' },
+    { texto:'Un dîner de remerciement', sub:'Geste simple', msg:'Tu as organisé un dîner de remerciement.' },
+    { texto:'Ne pas répondre', sub:'Sans ressources', msg:'Personne n\'a répondu. Certains sont partis.' },
+  ] },
+
+'m_ins_colegio': { titulo:'Convention avec une école',
+  contexto:'Une école propose {CONVENIO}. C\'est une belle action sociale et une vitrine pour les jeunes.',
+  variables:{ CONVENIO:['une convention pour entraîner ses élèves','des visites guidées du stade','des bourses sportives'] },
+  opciones:[
+    { texto:'La signer', sub:'Impact social', msg:'La convention a été signée. La communauté l\'a appréciée.' },
+    { texto:'Un projet pilote', sub:'Tu testes d\'abord', msg:'Ils ont mené un projet pilote.' },
+    { texto:'Décliner', sub:'Pas la capacité', msg:'Tu as décliné. L\'école a cherché un autre club.' },
+  ] },
+
+'m_ins_mujeres': { titulo:'Le football féminin demande du soutien',
+  contexto:'L\'équipe féminine de {CLUB} demande {APOYO_F}. Elle progresse sur tous les fronts.',
+  variables:{ APOYO_F:['plus de créneaux de terrain','un staff technique complet','des frais de déplacement'] },
+  opciones:[
+    { texto:'Donner tout le soutien', sub:'Investissement d\'avenir', msg:'L\'équipe féminine a répondu avec des résultats et du public.' },
+    { texto:'Un soutien partiel', sub:'C\'est toujours ça', msg:'Tu leur as donné une partie de ce qu\'elles demandaient.' },
+    { texto:'Reporter la demande', sub:'Sans ressources', msg:'Tu l\'as reportée. La réaction du public a été forte.' },
+  ] },
+
+'m_med_podcast': { titulo:'Podcast du club',
+  contexto:'Une société de production propose de faire {PODCAST} sur {CLUB}, accès aux dirigeants compris.',
+  variables:{ PODCAST:['un podcast hebdomadaire','une série audio historique','un cycle d\'entretiens'] },
+  opciones:[
+    { texto:'Accepter', sub:'Plus de présence', msg:'Le podcast a apporté de l\'audience et de la sympathie.' },
+    { texto:'Poser des conditions', sub:'Avec contrôle éditorial', msg:'Tu as posé des conditions et un format a été convenu.' },
+    { texto:'Refuser', sub:'Tu protèges l\'intimité', msg:'Tu as refusé. Une vitrine a été perdue.' },
+  ] },
+
+'m_med_rival': { titulo:'Déclarations du président rival',
+  contexto:'Le président d\'un autre club a dit que {DECLARACION}. La presse attend ta réponse.',
+  variables:{ DECLARACION:['ton club est une entreprise mal gérée','son équipe est très au-dessus','tu vas être relégué'] },
+  opciones:[
+    { texto:'Répondre avec fermeté', sub:'Défendre le club', msg:'Ta réponse a été percutante et très partagée.' },
+    { texto:'Ignorer', sub:'Mieux vaut ne pas polémiquer', msg:'Tu n\'as pas répondu. Le rival s\'est senti vainqueur.' },
+    { texto:'Contre-attaquer avec ironie', sub:'Tu brilles ou tu échoues', ok:{ msg:'Ton ironie a été la plus commentée de la semaine.' }, mal:{ msg:'L\'ironie a mal tourné et c\'était la honte.' } },
+  ] },
+
+'m_med_fotografia': { titulo:'Photo officielle de l\'effectif',
+  contexto:'La photo officielle approche et il y a {PROBLEMA_F}. Le photographe ne peut pas reporter.',
+  variables:{ PROBLEMA_F:['un joueur blessé qui veut y figurer','un conflit à propos de la place sur la photo','le nouveau maillot qui n\'est toujours pas arrivé'] },
+  opciones:[
+    { texto:'Faire la photo quand même', sub:'Tu tiens la date', msg:'La photo a été faite malgré le problème.' },
+    { texto:'Reprogrammer', sub:'Plus de coût', msg:'Tu as reprogrammé. Elle est mieux sortie.' },
+    { texto:'Annuler la séance', sub:'Pas de photo', msg:'Tu as annulé. La presse s\'est retrouvée sans image.' },
+  ] },
+
+'m_hin_entradas': { titulo:'Billets épuisés',
+  contexto:'Pour {PARTIDO_E}, les billets sont partis en quelques minutes et il y a {PROBLEMA_E}.',
+  variables:{ PARTIDO_E:['le prochain derby','le match de coupe','l\'adieu d\'une idole'],
+              PROBLEMA_E:['de la revente à des prix exorbitants','des plaintes d\'adhérents sans billet','des files gigantesques'] },
+  opciones:[
+    { texto:'Ouvrir une tribune supplémentaire', sub:'Plus de monde, plus de risque', msg:'Plus de places ont été ouvertes. La fête a été complète.' },
+    { texto:'Contrôler la revente', sub:'Ordre et transparence', msg:'Tu as contrôlé la revente et calmé les adhérents.' },
+    { texto:'Laisser les choses en l\'état', sub:'Aucun changement', msg:'Tu n\'as rien fait. Il y a eu des scènes aux portes.' },
+  ] },
+
+'m_hin_ninos': { titulo:'Entrée gratuite pour les enfants',
+  contexto:'Une association propose {PROPUESTA_N} pour remplir le stade d\'enfants et de familles.',
+  variables:{ PROPUESTA_N:['des billets gratuits pour les mineurs','une tribune familiale','une journée d\'écoles de foot au stade'] },
+  opciones:[
+    { texto:'Le faire', sub:'Investissement d\'avenir', msg:'Le stade s\'est rempli de familles. Une génération de supporters naît.' },
+    { texto:'Un seul match d\'essai', sub:'Prudence', msg:'Ils ont fait un essai et c\'est bien passé.' },
+    { texto:'L\'écarter', sub:'Sans ressources', msg:'Tu l\'as écarté. Ça n\'a rien donné.' },
+  ] },
+
+'m_hin_cantico': { titulo:'Un chant polémique',
+  contexto:'La tribune a entonné {CANTICO} pendant le match. La ligue menace de sanctionner le club.',
+  variables:{ CANTICO:['un chant discriminatoire','des insultes à l\'arbitre','un chant contre la direction'] },
+  opciones:[
+    { texto:'Le condamner publiquement', sub:'Position claire', msg:'Tu as condamné le chant. Certains supporters se sont froissés, la ligue l\'a apprécié.' },
+    { texto:'Parler aux leaders des ultras', sub:'Dialogue', msg:'Tu as parlé aux ultras. Ils ont promis de se tenir.' },
+    { texto:'Minimiser', sub:'C\'était de la passion', msg:'Tu as minimisé. La ligue a sanctionné le club.' },
+  ] },
+
+});
+
 /* ===== i18n_it.js ===== */
 I18N.it = {
 "app.titulo": "Diventa Dirigente",
@@ -14397,6 +15801,474 @@ EVENTOS_I18N.it = Object.assign(EVENTOS_I18N.it || {}, {
     {texto:'Ingaggiare {JUGADOR}', sub:'Sicurezza tra i pali', msg:'{JUGADOR} approda a {CLUB}: l’allenatore ha dormito tranquillo per la prima volta da settimane.'},
     {texto:'Promuovere un giovane', sub:'Fidarsi del vivaio', msg:'Hai promosso un giovane come riserva. È una scommessa.'},
     {texto:'Arrangiarsi con quello che c’è', sub:'Zero spesa, zero rete', msg:'Non hai fatto nulla. L’allenatore ha chiarito di averti avvisato.'},
+  ] },
+
+});
+
+/* ===== ev_it_4.js ===== */
+/* Eventi (eventos2.js e aggiunte) — italiano, parte 4: i modelli rimanenti */
+EVENTOS_I18N.it = Object.assign(EVENTOS_I18N.it || {}, {
+
+'dep_arbitraje_polemico': { titulo:'Un arbitraggio che brucia',
+  contexto:'Dopo {FALLO}, l\'allenatore chiede che il club presenti un reclamo formale. {REACCION}.',
+  variables:{ FALLO:['un rigore che non c\'era','un gol annullato senza spiegazioni','un\'espulsione dubbia'],
+              REACCION:['Lo spogliatoio è furioso','La stampa lo ripropone in loop','I tifosi hanno già iniziato a prendere in giro'] },
+  opciones:[
+    { texto:'Presentare il reclamo', sub:'Rabbia istituzionale', msg:'Il reclamo è finito su tutti i media. Non cambia il risultato, ma il gruppo si è sentito sostenuto.' },
+    { texto:'Abbassare i toni', sub:'Tieni buoni i rapporti con la lega', msg:'Hai scelto la cautela. La rosa ha pensato che non l\'avessi difesa.' },
+    { texto:'Chiedere un incontro con la commissione arbitri', sub:'Può migliorare o peggiorare', ok:{ msg:'L\'incontro è servito: la partita successiva è stata arbitrata in modo equilibrato.' }, mal:{ msg:'L\'hanno preso come una pressione indebita e il clima con gli arbitri è peggiorato.' } },
+  ] },
+
+'dep_juvenil_debut': { titulo:'L\'esordio di un giovane',
+  contexto:'L\'allenatore vuole dare una chance a {JUGADOR}, {JPOS} di {JEDAD} anni, {CONTEXTO_D}. Il ragazzo è teso.',
+  variables:{ CONTEXTO_D:['in una partita chiave','contro un rivale diretto','da titolare in coppa'] },
+  opciones:[
+    { texto:'Che esordisca', sub:'Punti sul vivaio', msg:'{JUGADOR} ha esordito e ha risposto con personalità. La tribuna lo ha adottato subito.' },
+    { texto:'Aspettare un momento migliore', sub:'Senza rischi', msg:'Lo hai tenuto per un\'altra occasione. Il giovane l\'ha vissuta come una porta chiusa.' },
+    { texto:'Lasciarlo in panchina, a disposizione', sub:'Via di mezzo', ok:{ msg:'È entrato negli ultimi minuti e ha cambiato la partita.' }, mal:{ msg:'Non ha giocato e l\'allenatore è rimasto un po\' scocciato.' } },
+  ] },
+
+'dep_lesion_figura': { titulo:'La stella arriva al limite',
+  contexto:'{JUGADOR} ({JPOS}, livello {JRATING}) si è infortunato {GRAVEDAD}. Lo staff medico dice che può giocare domenica, ma con un rischio.',
+  variables:{ GRAVEDAD:['durante la settimana','nell\'ultimo allenamento','senza che nessuno se ne accorgesse'] },
+  opciones:[
+    { texto:'Schierarlo comunque', sub:'Tutto o niente', ok:{ msg:'{JUGADOR} ha giocato infiltrato e ha vinto la partita da solo.' }, mal:{ msg:'{JUGADOR} si è fatto più male: ha perso la partita e diverse giornate.' } },
+    { texto:'Preservarlo', sub:'Perdi la partita, vinci la stagione', msg:'{JUGADOR} ha riposato. Si sono persi punti, ma tornerà in forma.' },
+    { texto:'Portare un sostituto in fretta', sub:'Costa, ma hai una soluzione', msg:'Hai risolto con un acquisto d\'emergenza che ha fatto il suo dovere.' },
+  ] },
+
+'dep_tecnico_ultimatum': { titulo:'L\'allenatore pone un ultimatum',
+  contexto:'L\'allenatore minaccia di andarsene se non ottiene {PEDIDO_T}. Ha l\'appoggio dello spogliatoio e delle tribune.',
+  variables:{ PEDIDO_T:['due rinforzi entro fine mese','più potere decisionale','che un dirigente sia tenuto lontano dallo spogliatoio'] },
+  opciones:[
+    { texto:'Cedere a ciò che chiede', sub:'Lo tieni, costa', msg:'Gli hai dato ciò che voleva. L\'allenatore è rimasto e la rosa ha respirato.' },
+    { texto:'Negoziare una via di mezzo', sub:'Qualcosa per ciascuno', msg:'Avete raggiunto un accordo a metà. Nessuno è del tutto soddisfatto.' },
+    { texto:'Accettare che se ne vada', sub:'Affermi la tua autorità', msg:'Hai lasciato andare l\'allenatore. I dirigenti hanno applaudito, lo spogliatoio no.' },
+  ] },
+
+'dep_amistoso': { titulo:'Offerta per un\'amichevole internazionale',
+  contexto:'Un club di {PAIS_A} si offre di venire a giocare un\'amichevole a {CLUB}: {OFERTA_A}.',
+  variables:{ PAIS_A:['Europa','Brasile','Asia','Messico'],
+              OFERTA_A:['pagano bene ma rovina il ritiro','è un onore ma non pagano nulla','è un\'ottima vetrina per i giovani'] },
+  opciones:[
+    { texto:'Accettare', sub:'Soldi e visibilità', msg:'L\'amichevole ha avuto una buona affluenza. La rosa è rimasta stanca.' },
+    { texto:'Rifiutare', sub:'Concentrazione sul campionato', msg:'Hai rifiutato l\'offerta. L\'allenatore ha apprezzato il riposo.' },
+    { texto:'Negoziare data e formato', sub:'Un\'opzione intermedia', msg:'Data e condizioni sono state aggiustate: va bene per tutti.' },
+  ] },
+
+'eco_sede_alquiler': { titulo:'Affittare la sede per eventi',
+  contexto:'Un\'azienda vuole affittare {ESPACIO} di {CLUB} per {EVENTO_E}. Sono soldi freschi, ma vicini e soci hanno da dire.',
+  variables:{ ESPACIO:['il salone principale','i campi ausiliari','il parcheggio'],
+              EVENTO_E:['una fiera della tecnologia','un matrimonio enorme','delle giornate aziendali'] },
+  opciones:[
+    { texto:'Accettare l\'affitto', sub:'Entrata extra, un po\' di rumore', msg:'L\'affitto è stato un successo commerciale, con qualche lamentela minore.' },
+    { texto:'Rifiutare', sub:'La sede è del club', msg:'Hai protetto l\'identità del club. La cassa se n\'è accorta.' },
+    { texto:'Accettare con condizioni', sub:'Chiedi una parte dell\'incasso', ok:{ msg:'Hai ottenuto un buon accordo con una percentuale dell\'incasso.' }, mal:{ msg:'L\'azienda si è ritirata e sei rimasto senza evento e senza entrata.' } },
+  ] },
+
+'eco_sueldos_atrasados': { titulo:'Stipendi arretrati',
+  contexto:'Il club deve {ATRASO} ai dipendenti. Il sindacato minaccia {MEDIDA}.',
+  variables:{ ATRASO:['due mesi di stipendio','i premi dell\'ultimo trimestre','i contributi previdenziali'],
+              MEDIDA:['uno sciopero','una denuncia pubblica','un\'assemblea davanti alla sede'] },
+  opciones:[
+    { texto:'Pagare subito', sub:'Il conflitto si disinnesca', msg:'Hai pagato tutto e il sindacato ha ritirato la protesta.' },
+    { texto:'Piano di pagamento', sub:'Sollievo oggi, impegno domani', msg:'Avete concordato un piano di pagamento con interessi.' },
+    { texto:'Reggere il conflitto', sub:'Proteggi la cassa', msg:'Hai retto. Lo sciopero ha danneggiato l\'immagine del club e la rosa.' },
+  ] },
+
+'eco_clausula_rescision': { titulo:'Clausola rescissoria',
+  contexto:'Un club di {DESTINO_C} attiva la clausola di {JUGADOR}, {JPOS} di {JEDAD} anni, per una cifra che {MONTO_C}.',
+  variables:{ DESTINO_C:['Messico','Europa','Medio Oriente','Brasile'],
+              MONTO_C:['è ragionevole','è molto buona per la cassa','è bassa per il suo livello'] },
+  opciones:[
+    { texto:'Lasciarlo andare', sub:'La cassa respira', msg:'{JUGADOR} se n\'è andato. È entrata una fortuna, ma hai perso la tua stella.' },
+    { texto:'Rinegoziare il contratto', sub:'Paghi per trattenerlo', msg:'Hai migliorato il contratto di {JUGADOR} ed è rimasto.' },
+    { texto:'Chiedere più soldi all\'acquirente', sub:'Ambizioso', ok:{ msg:'L\'acquirente ha accettato di pagare di più. Un grande affare.' }, mal:{ msg:'L\'operazione è saltata e {JUGADOR} è rimasto rancoroso verso la gestione.' } },
+  ] },
+
+'eco_inundacion': { titulo:'Danni allo stadio',
+  contexto:'Un temporale ha provocato {DANO}. Le riparazioni sono urgenti prima della prossima partita in casa.',
+  variables:{ DANO:['infiltrazioni nello spogliatoio','il crollo di parte della tribuna coperta','un allagamento del campo'] },
+  opciones:[
+    { texto:'Riparare subito', sub:'Costoso ma immediato', msg:'Hanno sistemato tutto in tempo. Il club è in regola.' },
+    { texto:'Riparazione parziale', sub:'Il minimo per giocare', msg:'Si è fatto il minimo. Restano dettagli in sospeso.' },
+    { texto:'Chiamare i soci ad aiutare', sub:'Gesto comunitario', msg:'I soci si sono uniti come volontari e ne sono usciti rafforzati.' },
+  ] },
+
+'eco_tienda_online': { titulo:'Lanciare il negozio online del club',
+  contexto:'Un\'azienda propone di creare il negozio online di {CLUB}: {PROPUESTA_T}.',
+  variables:{ PROPUESTA_T:['con consegne in tutto il paese','con maglie personalizzate','con una collezione retrò'] },
+  opciones:[
+    { texto:'Farlo con l\'azienda', sub:'Investimento minore, entrata nuova', msg:'Il negozio online è partito bene e ha portato entrate.' },
+    { texto:'Farlo con un team interno', sub:'Più controllo, più costi', msg:'Hanno creato il negozio con un team interno. Ci vuole più tempo, ma resta in casa.' },
+    { texto:'Rimandare il progetto', sub:'Non è il momento', msg:'Hai rimandato il negozio. Altri club l\'hanno già fatto.' },
+  ] },
+
+'ins_denuncia_anonima': { titulo:'Denuncia anonima',
+  contexto:'È arrivata una denuncia anonima su {TEMA_D}. Nessuno sa se sia vera, ma circola tra i soci.',
+  variables:{ TEMA_D:['irregolarità in un contratto','spese ingiustificate','favoritismi verso un fornitore'] },
+  opciones:[
+    { texto:'Indagare a fondo', sub:'Trasparenza, anche se fa male', msg:'L\'indagine ha dissipato i dubbi e ha mostrato serietà.' },
+    { texto:'Smentire pubblicamente', sub:'Difendi la gestione', msg:'Hai smentito tutto. Alcuni soci hanno ancora dei dubbi.' },
+    { texto:'Ignorarla', sub:'Che si spenga da sola', msg:'Hai ignorato la denuncia ed è cresciuta come una palla di neve.' },
+  ] },
+
+'ins_reforma_estatuto': { titulo:'Riforma dello statuto',
+  contexto:'Un gruppo di soci propone di riformare lo statuto per {REFORMA}. L\'opposizione si oppone con durezza.',
+  variables:{ REFORMA:['limitare le rielezioni','consentire il voto digitale','creare un comitato etico'] },
+  opciones:[
+    { texto:'Sostenere la riforma', sub:'Modernizzi il club', msg:'La riforma è passata e il club ha guadagnato legittimità.' },
+    { texto:'Bloccarla', sub:'Preservi lo status quo', msg:'L\'hai bloccata e l\'opposizione si è radicalizzata.' },
+    { texto:'Proporre una versione moderata', sub:'La via di mezzo', ok:{ msg:'La versione moderata ha ottenuto consenso.' }, mal:{ msg:'La proposta non ha convinto nessuno.' } },
+  ] },
+
+'ins_viaje_dirigentes': { titulo:'Viaggio dei dirigenti',
+  contexto:'È trapelato che un gruppo di dirigenti ha viaggiato {DESTINO_V} con fondi del club. I soci chiedono spiegazioni.',
+  variables:{ DESTINO_V:['in Europa','negli Stati Uniti','in Qatar'] },
+  opciones:[
+    { texto:'Restituire i soldi e chiedere scusa', sub:'Gesto forte', msg:'Hai restituito i soldi. Il gesto ha calmato gli animi.' },
+    { texto:'Giustificare il viaggio', sub:'Serviva a cercare sponsor', msg:'La giustificazione non ha convinto, ma nessuno ha approfondito.' },
+    { texto:'Puntare il dito sull\'opposizione', sub:'Contrattacco', msg:'Hai accusato l\'opposizione di aver montato lo scandalo. La frattura si è approfondita.' },
+  ] },
+
+'ins_sede_inauguracion': { titulo:'Inaugurazione di un\'opera',
+  contexto:'I lavori per {OBRA_I} sono finiti e il sindaco vuole tagliare il nastro. {OBSERVACION}.',
+  variables:{ OBRA_I:['il nuovo bar','una tribuna rinnovata','la palestra delle giovanili'],
+              OBSERVACION:['L\'opera è costata più del previsto','Ci sono vicini che non sono contenti','L\'opposizione dice che è stata inaugurata a metà'] },
+  opciones:[
+    { texto:'Fare una grande cerimonia', sub:'Visibilità', msg:'La cerimonia è stata un successo mediatico.' },
+    { texto:'Inaugurare senza cerimonia', sub:'Austero', msg:'Hai inaugurato in silenzio. La sobrietà è stata notata.' },
+    { texto:'Invitare i soci veterani', sub:'Riconoscimento', msg:'I soci veterani hanno tagliato il nastro. C\'erano le lacrime.' },
+  ] },
+
+'ins_tribunal_disciplina': { titulo:'Convocazione davanti al giudice sportivo',
+  contexto:'{JUGADOR} è stato convocato per {INFRACCION}. Il giudice può applicare una sanzione pesante.',
+  variables:{ INFRACCION:['un\'aggressione verbale all\'arbitro','una dichiarazione polemica','un gesto osceno alla tribuna rivale'] },
+  opciones:[
+    { texto:'Difenderlo con gli avvocati', sub:'Costa, lo proteggi', msg:'Sono riusciti a ridurre la sanzione. {JUGADOR} si è sentito sostenuto.' },
+    { texto:'Lasciarlo solo', sub:'Sanzione completa', msg:'La sanzione è arrivata per intero. La rosa ha preso nota.' },
+    { texto:'Multarlo internamente', sub:'Autorità del club', msg:'Gli hai dato una multa interna. Ha rimesso in ordine il gruppo.' },
+  ] },
+
+'med_entrevista_exclusiva': { titulo:'Intervista esclusiva',
+  contexto:'{MEDIO} ti offre un\'intervista esclusiva di {DURACION}. È la tua occasione per raccontare la tua versione.',
+  variables:{ MEDIO:['Il canale sportivo più visto','Un programma radiofonico storico','Un portale molto letto'],
+              DURACION:['mezz\'ora','un\'ora in diretta','un lungo articolo'] },
+  opciones:[
+    { texto:'Accettare', sub:'Esposizione totale', msg:'Sei stato chiaro e fermo. L\'intervista ha avuto un\'eco positiva.' },
+    { texto:'Accettare ed essere diretto', sub:'Puoi brillare o affondare', ok:{ msg:'Sei stato diretto e convincente. È rimasta come la migliore intervista dell\'anno.' }, mal:{ msg:'Ti sono sfuggite dichiarazioni che sono diventate virali.' } },
+    { texto:'Rifiutare', sub:'Curi i tempi', msg:'Hai rifiutato l\'intervista. Il media l\'ha presa con freddezza.' },
+  ] },
+
+'med_filtracion': { titulo:'È trapelata una chat interna',
+  contexto:'È trapelata una chat di dirigenti in cui si parla di {FILTRACION}. I social sono in fiamme.',
+  variables:{ FILTRACION:['l\'allenatore e il suo futuro','un possibile acquisto','il budget della stagione'] },
+  opciones:[
+    { texto:'Chiedere scusa', sub:'Umiltà', msg:'Hai chiesto scusa. La questione si è raffreddata in fretta.' },
+    { texto:'Indagare su chi ha fatto la soffiata', sub:'Mano dura', msg:'Hai aperto un\'indagine. La stampa l\'ha vista come una caccia alle streghe.' },
+    { texto:'Minimizzare la questione', sub:'Era una chiacchierata privata', msg:'Hai minimizzato. I media sono andati avanti per giorni.' },
+  ] },
+
+'med_premio_dirigente': { titulo:'Premio per il miglior club dell\'anno',
+  contexto:'{ORGANIZADOR} vuole premiare {CLUB} come {CATEGORIA}. Bisogna andare alla serata di gala.',
+  variables:{ ORGANIZADOR:['Una rivista sportiva','Un canale via cavo','Un\'associazione di giornalisti'],
+              CATEGORIA:['il club più innovativo','la migliore gestione','la rivelazione dell\'anno'] },
+  opciones:[
+    { texto:'Andare con la rosa', sub:'Brillare insieme ai giocatori', msg:'La serata è stata una festa. Il club ha portato a casa il premio.' },
+    { texto:'Andare da solo', sub:'Più sobrio', msg:'Sei andato a ritirarlo da solo.' },
+    { texto:'Non andare', sub:'Concentrazione sul campo', msg:'Non sei andato. Qualcuno l\'ha interpretato come arroganza.' },
+  ] },
+
+'med_documental_club': { titulo:'Documentario sul club',
+  contexto:'Una piattaforma vuole girare un documentario su {CLUB}: {CONDICION_D}.',
+  variables:{ CONDICION_D:['vogliono accesso totale allo spogliatoio','chiedono di intervistare i dirigenti','vogliono seguire i giovani tutto l\'anno'] },
+  opciones:[
+    { texto:'Dare accesso totale', sub:'Rischio e premio', msg:'Il documentario è stato un successo, anche se ha mostrato momenti intimi.' },
+    { texto:'Accesso limitato', sub:'Prudenza', msg:'Hai lasciato girare ciò che hai voluto. È venuto bene.' },
+    { texto:'Rifiutare', sub:'Prima la privacy', msg:'Hai protetto l\'intimità della rosa.' },
+  ] },
+
+'med_polemica_redes_jugador': { titulo:'Polemica sui social',
+  contexto:'{JUGADOR} ha pubblicato {POSTEO} ed è scoppiato uno scandalo.',
+  variables:{ POSTEO:['una storia alle 3 di notte','un commento sulla dirigenza','una foto a una festa'] },
+  opciones:[
+    { texto:'Sanzionarlo', sub:'Affermi l\'autorità', msg:'Hai sanzionato {JUGADOR}. Il gruppo si è rimesso in riga.' },
+    { texto:'Parlargli in privato', sub:'Discrezione', msg:'Hai parlato in privato. La questione si è raffreddata.' },
+    { texto:'Difenderlo in pubblico', sub:'Sostegno totale', msg:'Lo hai difeso. Lo spogliatoio ha apprezzato, la stampa no.' },
+  ] },
+
+'hin_caravana': { titulo:'Carovana all\'aeroporto',
+  contexto:'I tifosi organizzano {EVENTO_H} e chiedono ai giocatori di unirsi.',
+  variables:{ EVENTO_H:['una carovana d\'addio','una sventolata di bandiere prima del derby','una serenata davanti al club'] },
+  opciones:[
+    { texto:'Che i giocatori partecipino', sub:'Vicinanza', msg:'La rosa è uscita a salutare. La tribuna era commossa.' },
+    { texto:'Mandare un messaggio di ringraziamento', sub:'Distanza prudente', msg:'Hai mandato un messaggio. È stato apprezzato.' },
+    { texto:'Ignorarlo', sub:'Concentrazione sul lavoro', msg:'Non ti sei fatto vedere. Alcuni l\'hanno presa male.' },
+  ] },
+
+'hin_peña_ayuda': { titulo:'Un gruppo di tifosi chiede aiuto',
+  contexto:'Il gruppo di tifosi di {BARRIO} chiede aiuto al club per {AYUDA}. È un quartiere pieno di passione.',
+  variables:{ BARRIO:['la zona sud','un paese dell\'entroterra','il quartiere della fabbrica'],
+              AYUDA:['sistemare la loro sede','viaggiare per una partita','allestire una mensa solidale'] },
+  opciones:[
+    { texto:'Aiutarli', sub:'Gesto solidale', msg:'Il gruppo ha ricevuto l\'aiuto con enorme gratitudine.' },
+    { texto:'Un aiuto simbolico', sub:'Meglio di niente', msg:'Hai dato loro un aiuto simbolico.' },
+    { texto:'Dire che non c\'è budget', sub:'Austerità', msg:'Hai detto loro di no. Sono sembrati rassegnati.' },
+  ] },
+
+'hin_clasico': { titulo:'Settimana di derby',
+  contexto:'Arriva il derby. {SITUACION_C}. L\'intera città parla della partita.',
+  variables:{ SITUACION_C:['La tensione è al massimo','I tifosi chiedono una partita da dentro o fuori','Il rivale arriva meglio'] },
+  opciones:[
+    { texto:'Motivare la rosa', sub:'Parlare loro della maglia', msg:'Il discorso ha acceso la rosa.' },
+    { texto:'Sfidare il rivale sui media', sub:'Passione o rischio', ok:{ msg:'Le tue dichiarazioni hanno acceso il derby. La squadra ha risposto.' }, mal:{ msg:'Le tue dichiarazioni hanno scaldato il rivale e la partita è andata male.' } },
+    { texto:'Abbassare la tensione', sub:'Prudenza', msg:'Hai chiesto calma. Il derby è stato equilibrato.' },
+  ] },
+
+'hin_asamblea_hinchas': { titulo:'I tifosi chiedono un incontro',
+  contexto:'Un gruppo di tifosi reclama {RECLAMO_H}. Se non li ricevi, minacciano una protesta.',
+  variables:{ RECLAMO_H:['biglietti migliori per i tifosi ospiti','una maggiore presenza dei soci nelle decisioni','che si giochino più partite nello stadio di casa'] },
+  opciones:[
+    { texto:'Riceverli', sub:'Dialogo aperto', msg:'L\'incontro è stato costruttivo. La protesta è stata ritirata.' },
+    { texto:'Mandare un delegato', sub:'Poca presenza', msg:'Hai mandato un delegato. Sono rimasti con l\'amaro in bocca.' },
+    { texto:'Ignorare la richiesta', sub:'Difendi l\'autorità', msg:'Non li hai ricevuti. La protesta è stata rumorosa.' },
+  ] },
+
+'hin_homenaje_idolo': { titulo:'Muore una bandiera del club',
+  contexto:'È stata confermata la morte di {JUGADOR}, ex {JPOS} del club che ha lasciato il segno nei tifosi. I soci chiedono un omaggio.',
+  opciones:[
+    { texto:'Omaggio allo stadio', sub:'Minuto di silenzio e bandiere', msg:'L\'omaggio è stato commovente e ha unito tutta la città.' },
+    { texto:'Un messaggio istituzionale', sub:'Semplice e sentito', msg:'È stato pubblicato un messaggio istituzionale.' },
+    { texto:'Lasciare che lo facciano i soci', sub:'Senza protagonismo', msg:'I soci hanno organizzato qualcosa di proprio. Alcuni si aspettavano di più dal club.' },
+  ] },
+
+'cad_promesa_arco': { titulo:'Prometti un rinforzo all\'allenatore',
+  contexto:'L\'allenatore ti chiede {PEDIDO_R} e vuole una parola: c\'è il rinforzo o no?',
+  variables:{ PEDIDO_R:['un attaccante per il girone di ritorno','un difensore centrale d\'esperienza','un centrocampista creativo'] },
+  opciones:[
+    { texto:'Prometterlo', sub:'Parola data', msg:'Hai dato la tua parola all\'allenatore. Ora bisogna mantenerla.' },
+    { texto:'Non promettere nulla', sub:'Proteggi la cassa', msg:'Non hai promesso nulla. L\'allenatore si è rassegnato, senza entusiasmo.' },
+    { texto:'Dirgli che valuterai', sub:'Evasiva diplomatica', msg:'Lo hai lasciato con un «vedremo».' },
+  ] },
+
+'cad_promesa_cobra': { titulo:'L\'allenatore ti ricorda la promessa',
+  contexto:'{MOMENTO_P}, l\'allenatore ti ferma nel corridoio: «Mi avevi detto che ci sarebbe stato un rinforzo».',
+  variables:{ MOMENTO_P:['Dopo una sconfitta','Prima di una partita chiave','In piena conferenza stampa'] },
+  opciones:[
+    { texto:'Mantenere la parola e acquistare', sub:'Paghi ciò che hai promesso', msg:'Hai mantenuto la parola. La rosa l\'ha apprezzato molto.' },
+    { texto:'Chiedere pazienza', sub:'Ancora una volta', msg:'Hai chiesto altro tempo. L\'allenatore ha smesso di crederti.' },
+    { texto:'Riconoscere che non si può', sub:'Franchezza', msg:'Hai ammesso che non ci sono soldi. La tua parola ha perso peso, ma l\'onestà è stata apprezzata.' },
+  ] },
+
+'cad_obra_promesa': { titulo:'Prometti un\'opera ai soci',
+  contexto:'In piena assemblea, qualcuno chiede {OBRA_P}. La sala attende la tua risposta.',
+  variables:{ OBRA_P:['di illuminare il campo d\'allenamento','di rinnovare gli spogliatoi','di costruire una piscina'] },
+  opciones:[
+    { texto:'Impegnarti pubblicamente', sub:'Applausi oggi, debito domani', msg:'La sala ha applaudito in piedi. È rimasto a verbale.' },
+    { texto:'Dire che si sta valutando', sub:'Prudenza', msg:'Hai detto che si sta valutando. Nessuno è uscito contento.' },
+    { texto:'Rifiutare, con i numeri', sub:'Realismo', msg:'Hai mostrato i conti. Non ci sono stati applausi, ma c\'è stato rispetto.' },
+  ] },
+
+'cad_obra_cobra': { titulo:'È arrivata l\'ora dell\'opera',
+  contexto:'{OBRA_Q}: i soci vogliono sapere a che punto siamo. C\'è un preventivo {COSTO_O}.',
+  variables:{ OBRA_Q:['L\'opera che hai promesso','L\'impegno messo a verbale','La promessa dell\'assemblea'],
+              COSTO_O:['molto più caro del previsto','esattamente come stimato','inferiore al previsto'] },
+  opciones:[
+    { texto:'Farla completa', sub:'Mantieni la parola', msg:'L\'opera è stata inaugurata. Hai mantenuto la parola.' },
+    { texto:'Farla a tappe', sub:'A metà', msg:'È stata fatta la prima tappa. La seconda resta in sospeso.' },
+    { texto:'Rimandarla ancora', sub:'Perdi credibilità', msg:'L\'hai rimandata. I soci hanno cominciato a parlare di «promesse vuote».' },
+  ] },
+
+'cad_tv_negociacion': { titulo:'Negozi un accordo televisivo',
+  contexto:'Un canale offre {OFERTA_TV} per i diritti di {CLUB}. Ci sono clausole che nemmeno tu capisci fino in fondo.',
+  variables:{ OFERTA_TV:['un contratto triennale','un\'esclusiva regionale','un pacchetto con partite a la carte'] },
+  opciones:[
+    { texto:'Firmare l\'accordo', sub:'Entrata sicura, lettere piccole', msg:'Hai firmato l\'accordo. I soldi sono arrivati presto.' },
+    { texto:'Negoziare meglio', sub:'Più lento', msg:'Hai negoziato alcuni punti e chiuso qualcosa di meglio.' },
+    { texto:'Rifiutarlo', sub:'Indipendenza', msg:'Hai rifiutato l\'accordo. Altri club l\'hanno accettato.' },
+  ] },
+
+'cad_tv_letra_chica': { titulo:'Le lettere piccole del canale',
+  contexto:'Il canale invoca {CLAUSULA_TV}: ti chiede cambi di orario e {EXIGENCIA}.',
+  variables:{ CLAUSULA_TV:['una clausola di esclusiva','il punto 14 del contratto','le lettere piccole dell\'allegato'],
+              EXIGENCIA:['conferenze stampa obbligatorie','partite in orari scomodi','menzioni degli sponsor'] },
+  opciones:[
+    { texto:'Accettare i cambiamenti', sub:'Rispetti il contratto', msg:'Hai accettato le condizioni. La rosa ha sofferto gli orari.' },
+    { texto:'Rinegoziare con gli avvocati', sub:'Costa, difendi il club', msg:'Gli avvocati hanno ottenuto una via d\'uscita ragionevole.' },
+    { texto:'Puntare i piedi', sub:'Può andare bene o male', ok:{ msg:'Il canale ha ceduto. Sei passato per un negoziatore duro.' }, mal:{ msg:'Il canale ti ha fatto causa e hai pagato una multa.' } },
+  ] },
+
+'cad_denuncia_abierta': { titulo:'Apri un\'indagine interna',
+  contexto:'Dopo le voci su {ASUNTO_I}, un gruppo di soci chiede un\'indagine.',
+  variables:{ ASUNTO_I:['gli acquisti della sede','le trasferte della commissione','i contratti del negozio'] },
+  opciones:[
+    { texto:'Aprire l\'indagine', sub:'Trasparenza', msg:'L\'indagine è stata aperta. La sede è rimasta col fiato sospeso.' },
+    { texto:'Chiedere un audit esterno', sub:'Più serio, più caro', msg:'Hai assunto revisori esterni. La stampa l\'ha apprezzato.' },
+    { texto:'Chiudere la questione', sub:'Eviti lo scandalo', msg:'Hai chiuso la questione. Le voci continuano.' },
+  ] },
+
+'cad_denuncia_resultado': { titulo:'Risultati dell\'indagine',
+  contexto:'L\'indagine conclude: {HALLAZGO}. Bisogna decidere cosa fare.',
+  variables:{ HALLAZGO:['ci sono state irregolarità minori','non c\'è stato nulla di grave','sono stati rilevati errori amministrativi'] },
+  opciones:[
+    { texto:'Pubblicare il rapporto completo', sub:'Trasparenza totale', msg:'Hai pubblicato tutto. L\'onestà ha rafforzato la tua immagine.' },
+    { texto:'Un riassunto esecutivo', sub:'Prudenza', msg:'Hai pubblicato un riassunto. Ci sono state critiche, ma si è calmato.' },
+    { texto:'Metterlo in un cassetto', sub:'Rischio di fuga di notizie', msg:'Hai riposto il rapporto. Qualcuno l\'ha fatto trapelare.' },
+  ] },
+
+'cad_peña_ayuda': { titulo:'Prometti di stare con i tifosi',
+  contexto:'Un gruppo di tifosi storico ti invita a {EVENTO_PE} e si aspetta che tu vada.',
+  variables:{ EVENTO_PE:['il suo anniversario','una cena solidale','una sventolata di bandiere nel quartiere'] },
+  opciones:[
+    { texto:'Confermare la presenza', sub:'Impegno', msg:'Hai confermato. Il gruppo si è illuso.' },
+    { texto:'Mandare un rappresentante', sub:'Distanza', msg:'Hai mandato un rappresentante.' },
+    { texto:'Declinare con rispetto', sub:'Agenda piena', msg:'Hai declinato. Hanno capito, senza troppa grazia.' },
+  ] },
+
+'cad_peña_cobra': { titulo:'Il gruppo di tifosi ti aspetta',
+  contexto:'È il giorno dell\'evento e {SITUACION_PE}. Il gruppo è pronto, con tanto di bandiere.',
+  variables:{ SITUACION_PE:['hai una riunione che non puoi spostare','l\'allenatore ha bisogno di te al club','si sono accumulati impegni dell\'ultimo minuto'] },
+  opciones:[
+    { texto:'Andare comunque', sub:'Mantieni la parola', msg:'Sei andato. Il gruppo se lo ricorderà per sempre.' },
+    { texto:'Andare per un po\'', sub:'Via di mezzo', msg:'Sei andato per un po\' e hai salutato tutti.' },
+    { texto:'Mancare', sub:'Priorità', msg:'Sei mancato. Si è sentito come un tradimento.' },
+  ] },
+
+'m_dep_pretemp_viaje': { titulo:'Viaggio di preparazione',
+  contexto:'L\'allenatore propone {DEST_P} per il ritiro precampionato. {COSTO_P}.',
+  variables:{ DEST_P:['un tour nell\'entroterra','un campus in montagna','un viaggio all\'estero'],
+              COSTO_P:['Costa caro ma unisce il gruppo','Il budget non basta per molto','I giocatori sono già entusiasti'] },
+  opciones:[
+    { texto:'Approvare il viaggio', sub:'Investimento nel gruppo', msg:'Il viaggio ha unito il gruppo e migliorato la preparazione.' },
+    { texto:'Farlo in casa', sub:'Più economico, meno entusiasmo', msg:'Il ritiro si è fatto al club. Ha fatto il suo, senza brillare.' },
+    { texto:'Dimezzarlo', sub:'Equilibrio', msg:'Hanno fatto una versione breve del piano.' },
+  ] },
+
+'m_dep_nutricion': { titulo:'Team di nutrizione e salute',
+  contexto:'Lo staff medico chiede {RECURSO} per tutelare il rendimento e ridurre gli infortuni.',
+  variables:{ RECURSO:['un nutrizionista a tempo pieno','attrezzature per il recupero','uno psicologo dello sport'] },
+  opciones:[
+    { texto:'Assumerlo', sub:'Cura della rosa', msg:'L\'investimento si è visto nel rendimento.' },
+    { texto:'Chiedere un budget minore', sub:'Meglio di niente', msg:'Hai chiuso una versione ridotta.' },
+    { texto:'Rimandarlo', sub:'Risparmio oggi', msg:'Lo hai rimandato. Lo staff medico te l\'ha ricordato a ogni infortunio.' },
+  ] },
+
+'m_dep_recambio': { titulo:'Offerta per un giovane',
+  contexto:'Un club più grande offre {OFERTA_J} per {JUGADOR}, {JPOS} di {JEDAD} anni. L\'allenatore conta su di lui.',
+  variables:{ OFERTA_J:['una cifra modesta subito','una percentuale della futura rivendita','un prestito con opzione'] },
+  opciones:[
+    { texto:'Venderlo', sub:'Soldi e meno rischio', msg:'{JUGADOR} se n\'è andato. Sono entrati soldi, ma l\'allenatore ha perso un tassello.' },
+    { texto:'Trattenerlo', sub:'Punti sul futuro', msg:'Hai detto no all\'offerta. {JUGADOR} è rimasto motivato.' },
+    { texto:'Chiedere di più', sub:'Può salire o saltare', ok:{ msg:'Hanno accettato di pagare di più. Grande affare.' }, mal:{ msg:'L\'operazione è saltata ed è rimasto un brutto clima.' } },
+  ] },
+
+'m_eco_seguro': { titulo:'Rinnovare le assicurazioni del club',
+  contexto:'L\'assicuratore propone {POLIZA}. È una spesa fissa, ma evita brutte sorprese.',
+  variables:{ POLIZA:['una polizza completa','una polizza solo per lo stadio','una polizza per i giocatori'] },
+  opciones:[
+    { texto:'Sottoscrivere quella completa', sub:'Copri tutto', msg:'Sei coperto contro gli imprevisti.' },
+    { texto:'La minima', sub:'Copri l\'essenziale', msg:'Hai sottoscritto la polizza base.' },
+    { texto:'Non assicurarsi', sub:'Ti affidi alla fortuna', msg:'Non hai sottoscritto nessuna assicurazione. Ora si prega.' },
+  ] },
+
+'m_eco_comedor': { titulo:'La mensa del club',
+  contexto:'La mensa del club {PROBLEMA_C}. I dipendenti chiedono una soluzione.',
+  variables:{ PROBLEMA_C:['è in perdita','ha chiuso per un\'ispezione','ha bisogno di un rinnovo urgente'] },
+  opciones:[
+    { texto:'Investire nel rinnovo', sub:'Costoso, necessario', msg:'Hai rinnovato la mensa. I soci la usano di più.' },
+    { texto:'Esternalizzarla', sub:'Risparmio e meno controllo', msg:'L\'hai esternalizzata. È costata meno.' },
+    { texto:'Chiuderla', sub:'Semplifichi', msg:'Hai chiuso la mensa. Alcuni soci l\'hanno rimpianta.' },
+  ] },
+
+'m_eco_derechos_imagen': { titulo:'Diritti d\'immagine',
+  contexto:'{JUGADOR} chiede di rinegoziare i suoi diritti d\'immagine: vuole {PORCENTAJE}.',
+  variables:{ PORCENTAJE:['il 30 per cento in più','un terzo di ciò che genera la sua maglia','una clausola di rivalutazione'] },
+  opciones:[
+    { texto:'Accettare', sub:'Contento, caro', msg:'{JUGADOR} ha firmato soddisfatto.' },
+    { texto:'Controfferta', sub:'Trattativa dura', msg:'Hanno chiuso a metà strada.' },
+    { texto:'Rifiutare', sub:'Mano ferma', msg:'{JUGADOR} se n\'è andato scontento.' },
+  ] },
+
+'m_ins_voluntarios': { titulo:'I volontari del club',
+  contexto:'Un gruppo di volontari chiede {PEDIDO_V}. Senza di loro, molte attività non reggono.',
+  variables:{ PEDIDO_V:['un riconoscimento ufficiale','uno spazio proprio nella sede','di essere formati'] },
+  opciones:[
+    { texto:'Concederlo', sub:'Valorizzi il loro lavoro', msg:'I volontari si sono sentiti valorizzati.' },
+    { texto:'Una cena di ringraziamento', sub:'Gesto semplice', msg:'Hai organizzato una cena di ringraziamento.' },
+    { texto:'Non rispondere', sub:'Senza risorse', msg:'Nessuno ha risposto. Alcuni se ne sono andati.' },
+  ] },
+
+'m_ins_colegio': { titulo:'Convenzione con una scuola',
+  contexto:'Una scuola propone {CONVENIO}. È una buona opera sociale e una vetrina per le giovanili.',
+  variables:{ CONVENIO:['una convenzione per allenare i suoi alunni','visite guidate allo stadio','borse di studio sportive'] },
+  opciones:[
+    { texto:'Firmarla', sub:'Impatto sociale', msg:'La convenzione è stata firmata. La comunità l\'ha apprezzata.' },
+    { texto:'Un progetto pilota', sub:'Prima provi', msg:'Hanno fatto un progetto pilota.' },
+    { texto:'Declinare', sub:'Nessuna capacità', msg:'Hai declinato. La scuola ha cercato un altro club.' },
+  ] },
+
+'m_ins_mujeres': { titulo:'Il calcio femminile chiede sostegno',
+  contexto:'La squadra femminile di {CLUB} chiede {APOYO_F}. Sta crescendo su tutti i fronti.',
+  variables:{ APOYO_F:['più orari di campo','uno staff tecnico completo','rimborsi per le trasferte'] },
+  opciones:[
+    { texto:'Dare tutto il sostegno', sub:'Investimento sul futuro', msg:'La squadra femminile ha risposto con risultati e pubblico.' },
+    { texto:'Un sostegno parziale', sub:'Meglio di niente', msg:'Hai dato loro parte di ciò che chiedevano.' },
+    { texto:'Rimandare la richiesta', sub:'Senza risorse', msg:'L\'hai rimandata. La reazione del pubblico è stata forte.' },
+  ] },
+
+'m_med_podcast': { titulo:'Podcast del club',
+  contexto:'Una casa di produzione si offre di fare {PODCAST} su {CLUB}, con accesso ai dirigenti incluso.',
+  variables:{ PODCAST:['un podcast settimanale','una serie audio storica','un ciclo di interviste'] },
+  opciones:[
+    { texto:'Accettare', sub:'Più presenza', msg:'Il podcast ha portato pubblico e simpatia.' },
+    { texto:'Porre condizioni', sub:'Con controllo editoriale', msg:'Hai posto condizioni ed è stato concordato un formato.' },
+    { texto:'Rifiutare', sub:'Proteggi l\'intimità', msg:'Hai rifiutato. Si è persa una vetrina.' },
+  ] },
+
+'m_med_rival': { titulo:'Dichiarazioni del presidente rivale',
+  contexto:'Il presidente di un altro club ha detto che {DECLARACION}. La stampa attende la tua risposta.',
+  variables:{ DECLARACION:['il tuo club è un\'azienda mal gestita','la sua squadra è molto più forte','retrocederai'] },
+  opciones:[
+    { texto:'Rispondere con fermezza', sub:'Difendere il club', msg:'La tua risposta è stata decisa e molto condivisa.' },
+    { texto:'Ignorare', sub:'Meglio non discutere', msg:'Non hai risposto. Il rivale si è sentito vincitore.' },
+    { texto:'Contrattaccare con ironia', sub:'Brilli o fallisci', ok:{ msg:'La tua ironia è stata la più commentata della settimana.' }, mal:{ msg:'L\'ironia è andata male ed è stata una figuraccia.' } },
+  ] },
+
+'m_med_fotografia': { titulo:'Foto ufficiale della rosa',
+  contexto:'Si avvicina la foto ufficiale e c\'è {PROBLEMA_F}. Il fotografo non può spostare la data.',
+  variables:{ PROBLEMA_F:['un giocatore infortunato che vuole esserci','un litigio per il posto nella foto','la nuova maglia che non è ancora arrivata'] },
+  opciones:[
+    { texto:'Fare la foto comunque', sub:'Rispetti la data', msg:'La foto è stata fatta nonostante il problema.' },
+    { texto:'Riprogrammare', sub:'Più costo', msg:'Hai riprogrammato. È venuta meglio.' },
+    { texto:'Annullare la sessione', sub:'Niente foto', msg:'Hai annullato. La stampa è rimasta senza immagine.' },
+  ] },
+
+'m_hin_entradas': { titulo:'Biglietti esauriti',
+  contexto:'Per {PARTIDO_E} i biglietti sono finiti in pochi minuti e c\'è {PROBLEMA_E}.',
+  variables:{ PARTIDO_E:['il prossimo derby','la partita di coppa','l\'addio di un idolo'],
+              PROBLEMA_E:['bagarinaggio a prezzi altissimi','proteste dei soci senza biglietto','code gigantesche'] },
+  opciones:[
+    { texto:'Aprire un settore extra', sub:'Più gente, più rischio', msg:'È stato aperto più spazio. La festa è stata completa.' },
+    { texto:'Controllare il bagarinaggio', sub:'Ordine e trasparenza', msg:'Hai controllato il bagarinaggio e calmato i soci.' },
+    { texto:'Lasciare tutto com\'è', sub:'Nessun cambiamento', msg:'Non hai fatto nulla. Ci sono state scene ai cancelli.' },
+  ] },
+
+'m_hin_ninos': { titulo:'Ingresso gratis per i bambini',
+  contexto:'Un\'associazione propone {PROPUESTA_N} per riempire lo stadio di bambini e famiglie.',
+  variables:{ PROPUESTA_N:['biglietti gratis per i minori','un settore famiglie','una giornata di scuole calcio allo stadio'] },
+  opciones:[
+    { texto:'Farlo', sub:'Investimento sul futuro', msg:'Lo stadio si è riempito di famiglie. Nasce una generazione di tifosi.' },
+    { texto:'Solo una partita di prova', sub:'Prudenza', msg:'Hanno fatto una prova ed è andata bene.' },
+    { texto:'Scartarlo', sub:'Senza risorse', msg:'L\'hai scartato. È finito nel nulla.' },
+  ] },
+
+'m_hin_cantico': { titulo:'Un coro polemico',
+  contexto:'La tribuna ha cantato {CANTICO} durante la partita. La lega minaccia di sanzionare il club.',
+  variables:{ CANTICO:['un coro discriminatorio','insulti all\'arbitro','un coro contro la dirigenza'] },
+  opciones:[
+    { texto:'Condannarlo pubblicamente', sub:'Posizione chiara', msg:'Hai condannato il coro. Alcuni tifosi si sono offesi, la lega ha apprezzato.' },
+    { texto:'Parlare con i capi degli ultras', sub:'Dialogo', msg:'Hai parlato con gli ultras. Hanno promesso di darsi una regolata.' },
+    { texto:'Minimizzare', sub:'Era passione', msg:'Hai minimizzato. La lega ha sanzionato il club.' },
   ] },
 
 });

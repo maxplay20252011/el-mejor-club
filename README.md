@@ -43,8 +43,10 @@ Rediseño visual (temas oscuro, claro y colores del club; modo daltónico, tipog
 ## Pruebas
 - `node tools/test.js` — pruebas del motor (determinismo, guardado, lesiones, descenso…).
 - `node tools/i18n_check.js` — las 5 lenguas tienen todas las claves y el código no usa claves inexistentes.
+- `node tools/ev_cobertura.js` — todas las plantillas de eventos traducidas y aplicadas en en/pt/fr/it.
 - `node tools/simular.js 100` — simulación de temporadas.
+- `e2e/` — prueba con Playwright (workflow manual `e2e`; todavía no se corrió en CI).
 - `python tools/iconos.py` — regenera los íconos de la app.
 
 ## Legal
-Ver [LEGAL.md](LEGAL.md): todos los nombres de clubes son inventados, no hay servicios externos de tipografías y el juego incluye términos de uso y política de privacidad.
+Ver [LEGAL.md](LEGAL.md), [PRIVACIDAD.md](PRIVACIDAD.md), [ARQUITECTURA.md](ARQUITECTURA.md) y [CONTRIBUTING.md](CONTRIBUTING.md): todos los nombres de clubes son inventados, no hay servicios externos de tipografías y el juego incluye términos de uso y política de privacidad.

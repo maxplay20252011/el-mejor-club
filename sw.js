@@ -1,5 +1,5 @@
-/* Service worker de Volvete Dirigente. Version de la compilacion: 1fbe396c8f */
-const CACHE = 'vd-1fbe396c8f';
+/* Service worker de Volvete Dirigente. Version de la compilacion: af9765ed90 */
+const CACHE = 'vd-af9765ed90';
 const PRECACHE = ['./', 'volvete-dirigente.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
