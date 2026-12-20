@@ -484,6 +484,7 @@ function logros(){
   if(state.copa.estado === 'campeon') add('🥇', 'copa');
   const g = goleadorDelEquipo();
   if(g && g.goles >= 10) add('⚽', 'goleada');
+  if(!fin && state.encadenados >= 2 && Object.keys(state.flags).length >= 3) add('🤝', 'palabra');
   if(state.encadenados >= 3) add('🎲', 'domino');
   if(state.temporada >= 3 && !fin) add('📆', 'carrera');
   return L;

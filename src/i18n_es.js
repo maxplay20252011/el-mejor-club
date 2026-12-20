@@ -140,6 +140,7 @@ Object.assign(I18N.es, {
   'logro.domino.t': 'Efecto dominó', 'logro.domino.d': 'Tus decisiones volvieron a buscarte 3 veces o más.',
   'logro.copa.t': 'Campeón de copa', 'logro.copa.d': 'Ganaste la copa.',
   'logro.goleada.t': 'Goleador letal', 'logro.goleada.d': 'Un jugador tuyo metió 10 goles o más.',
+  'logro.palabra.t': 'Dirigente de palabra', 'logro.palabra.d': 'Tus promesas y acuerdos tuvieron consecuencias, y las afrontaste.',
   'logro.carrera.t': 'Dirigente de carrera', 'logro.carrera.d': 'Completaste tres temporadas seguidas.',
 
   'car.temporada': 'Temporada {n}', 'car.titulo': 'Tu carrera', 'car.resumen': '{n} temporada(s) · {titulos} título(s) de liga · {copas} copa(s)',
