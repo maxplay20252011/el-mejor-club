@@ -268,6 +268,7 @@ function proximaTemporada(){
   if(s.copa.estado === 'campeon') s.carrera.copas++;
   const premio = premioTemporada(pos);
   s.stats.caja += premio;
+  if(typeof alCerrarMandato === 'function') alCerrarMandato(s, pos);
   s.temporada++;
   s.seed = (Math.imul(s.seed, 1664525) + 1013904223 + s.temporada * 7919) >>> 0;
   s.rng = mulberry32(s.seed); s.rngEv = mulberry32((s.seed ^ 0x9E3779B9) >>> 0);
@@ -298,7 +299,6 @@ function proximaTemporada(){
   s.bajasCarrera = bajas; s.premioCarrera = premio;
   ui.mercado = []; ui.slotAbierto = null; ui.sponsors = null; ui.dts = null;
   ui.screen = 'formacion'; ui.volverA = 'presupuesto';
-  guardarPartida();
 }
 
 /* ---------- finales especiales ---------- */

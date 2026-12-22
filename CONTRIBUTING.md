@@ -1,7 +1,7 @@
 # Cómo contribuir
 
 1. Editá solo `src/` (no el HTML generado) y corré `python3 src/build.py`.
-2. Commiteá también `volvete-dirigente.html` y `sw.js`: la CI falla si no coinciden con `src/`.
+2. Commiteá también `volvete-dirigente.html`: la CI falla si no coinciden con `src/`.
 3. Antes de abrir el pull request:
    ```
    node tools/test.js

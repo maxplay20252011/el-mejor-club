@@ -132,6 +132,7 @@ function iniciarPartida(clubData, seed){
   };
   state.club.crest = { ...clubData.crest, nombre: clubData.crest.nombre || null };
   insertarClasicos();
+  if(typeof alIniciarPartida === 'function') alIniciarPartida();
   ui.mercado = []; ui.slotAbierto = null; ui.sponsors = null; ui.sugerencias = null;
   ui.dts = generarDTs(state.rng, state.club);
   ui.screen = 'dt';
@@ -218,6 +219,7 @@ function aplicarOpcion(op, ev, ctx){
     if(d.gestion < 0) d.gestion = Math.round(d.gestion * 1.25);
     if(d.prensa < 0) d.prensa = Math.round(d.prensa * 1.25);
   }
+  if(typeof ajusteReglas === 'function') ajusteReglas(d);
   if(d.vestuario == null) d.vestuario = derivarVestuario(d, ev, op, r, ctx);
   if(ev.cat === 'deportivo'){
     if(state.stats.vestuario < 15){ d.resultado -= 4; notas.push(t('nota.vestLlamas')); }
@@ -270,6 +272,8 @@ function aplicarOpcion(op, ev, ctx){
   const ing = ingresoPorEvento();
   d.caja += ing; notas.push(t('nota.socios', { n: fmtCaja(ing) }));
   if(dt){ d.caja -= dt.sueldo; notas.push(t('nota.sueldo', { n: fmtCaja(dt.sueldo) })); }
+  const inte = typeof interesDeuda === 'function' ? interesDeuda() : 0;
+  if(inte){ d.caja -= inte; notas.push(t('nota.interes', { n: fmtCaja(inte) })); }
   const cuota = state.estadio.cuota;
   if(cuota === 'premium' && state.stats.resultado + d.resultado < 6){ d.gestion -= 1; notas.push(t('nota.cuotaPremium')); }
   if(cuota === 'popular' && state.idx % 2 === 1 && state.stats.resultado + d.resultado >= 0){ d.gestion += 1; notas.push(t('nota.cuotaPopular')); }
@@ -322,10 +326,11 @@ function elegirOpcion(i){
     const a = autos.find(([f, cond]) => cond && !state.flags[f]);
     if(a){ state.flags[a[0]] = true; insertarEncadenado(a[0]); }
   }
-  if(state.stats.gestion <= 0) state.fin = 'destituido';
+  if(typeof alElegirOpcion === 'function') alElegirOpcion(ev, res);
+  if(state.reto === 'relajado'){ /* sin destitucion ni quiebra */ }
+  else if(state.stats.gestion <= 0) state.fin = 'destituido';
   else if(state.stats.caja <= -250) state.fin = 'quiebra';
   else if(state.stats.vestuario <= 0) state.fin = 'motin';
-  if(state.fin) borrarGuardado();
   ui.screen = 'resultado';
 }
 function insertarEncadenado(flag){
@@ -346,7 +351,6 @@ function entrarHook(h){
 function terminarHook(){
   const h = proximoHook();
   if(h){ entrarHook(h); return; }
-  guardarPartida();
   ui.screen = 'evento';
 }
 function siguienteEvento(){
@@ -354,10 +358,9 @@ function siguienteEvento(){
   state.idx++;
   state.ctx = null;
   state.resultado = null;
-  if(state.fin || state.idx >= state.eventos.length){ borrarGuardado(); cerrarTemporada(); ui.screen = 'diario'; return; }
+  if(state.fin || state.idx >= state.eventos.length){ cerrarTemporada(); ui.screen = 'diario'; return; }
   const h = proximoHook();
   if(h){ entrarHook(h); return; }
-  guardarPartida();
   ui.screen = 'evento';
 }
 
@@ -388,6 +391,7 @@ function veredicto(){
   let sc = calcularScore();
   const ob = objetivo();
   sc += ob.cumplido ? 6 : -4;
+  if(typeof ajusteScore === 'function') sc += ajusteScore();
   if(state.club.dif === 'dificil') sc += 12; else if(state.club.dif === 'medio') sc += 2; else sc -= 8;
   const vi = VEREDICTOS.findIndex(x => sc >= x.min);
   const idx = vi < 0 ? VEREDICTOS.length - 1 : vi;
@@ -401,6 +405,7 @@ function veredicto(){
     extra = (extra ? extra + ' ' : '') + (ob.cumplido ? t('ver.extra.objok') : t('ver.extra.objno'));
     extra += ' ' + t('ver.extra.cerraste', { pos: ordinal(pos), n: LIGA_N }) + (zonaLiga(pos) === 'descenso' ? t('ver.extra.desciende') : zonaLiga(pos) === 'campeon' ? t('ver.extra.campeon') : t('ver.extra.punto'));
   }
+  if(typeof textoReto === 'function'){ const tr = textoReto(); if(tr) extra = (extra ? extra + ' ' : '') + tr; }
   let titulo = state.fin ? t('ver.interrumpido') : t('ver.' + idx + '.t');
   let texto = t('ver.' + idx + '.' + dif);
   const esp = finalEspecial(pos);
@@ -492,18 +497,19 @@ function logros(){
   if(!fin && state.encadenados >= 2 && Object.keys(state.flags).length >= 3) add('🤝', 'palabra');
   if(state.encadenados >= 3) add('🎲', 'domino');
   if(state.temporada >= 3 && !fin) add('📆', 'carrera');
+  if(typeof logrosIdeas === 'function') logrosIdeas(L, add, fin, pos);
   return L;
 }
-const HIST_KEY = 'vd_hist_v1';
-function leerHist(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); }catch(e){ return []; } }
+/* Nada de la partida se guarda: el historial vive solo en memoria mientras la pagina esta abierta. */
+const SESION = { hist: [], diario: {} };
+function leerHist(){ return SESION.hist; }
 function guardarHist(){
   if(!state || state.guardado) return;
   state.guardado = true;
   const v = veredicto();
-  const h = leerHist();
-  h.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, pos: state.fin ? 0 : miPuesto(), copa: state.copa.estado, div: state.division || 1, dia: state.diario || null, f: Date.now() });
+  SESION.hist.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, pos: state.fin ? 0 : miPuesto(), copa: state.copa.estado, div: state.division || 1, dia: state.diario || null, f: Date.now() });
+  SESION.hist.length = Math.min(SESION.hist.length, 30);
   if(state.diario && typeof registrarDiario === 'function') registrarDiario(state.diario, { score: v.score, titulo: v.titulo });
-  try{ localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); }catch(e){}
 }
 const SFX = { on: (() => { try{ return localStorage.getItem('vd_mute') !== '1'; }catch(e){ return true; } })(), ctx: null };
 function toggleSonido(){ SFX.on = !SFX.on; try{ localStorage.setItem('vd_mute', SFX.on ? '0' : '1'); }catch(e){} }
@@ -522,36 +528,4 @@ function feedback(bueno){
   }catch(e){}
 }
 
-/* ---------- migraciones de guardado ---------- */
-function migrarEstado(s){
-  if(!s.division) s.division = 1;
-  if(!s.tactica) s.tactica = 'equilibrada';
-  if(!s.curva) s.curva = [];
-  if(!s.notasLesion) s.notasLesion = [];
-  if(!s.usosDeshacer) s.usosDeshacer = 0;
-  return s;
-}
 
-/* ---------- partida guardada (entre evento y evento) ---------- */
-const SAVE_KEY = 'vd_save_v2';
-function guardarPartida(){
-  if(!state || state.fin) return;
-  try{
-    const s = Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), ctx: null, resultado: null });
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 2, f: Date.now(), state: s }));
-  }catch(e){}
-}
-function hayGuardado(){
-  try{ const g = JSON.parse(localStorage.getItem(SAVE_KEY)); return g && g.v === 2 && g.state && g.state.club ? g : null; }catch(e){ return null; }
-}
-function borrarGuardado(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
-function cargarPartida(){
-  const g = hayGuardado();
-  if(!g) return false;
-  const s = g.state;
-  migrarEstado(s);
-  s.rng = mulberry32(s.rng); s.rngEv = mulberry32(s.rngEv);
-  state = s; ui.mercado = []; ui.slotAbierto = null; ui.screen = 'evento'; ui.volverA = 'evento';
-  reidiomarPartida();
-  return true;
-}

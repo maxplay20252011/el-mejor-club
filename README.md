@@ -38,10 +38,15 @@ Español, English, Português, Français e Italiano (se elige en el inicio o en 
 - CI verifica que el HTML versionado coincida con `src/`.
 
 ## Novedades v3
-Rediseño visual (temas oscuro, claro y colores del club; modo daltónico, tipografía para dislexia), partidos en vivo, táctica y lesiones, segunda división con ascenso y descenso, desafío diario y retos con código, 3 espacios de guardado + exportar/importar, estadísticas y niveles de dirigente, historia de la temporada (gráfico y línea de tiempo), deshacer en dificultad fácil, tutorial, filtros y comparador de jugadores, tarjeta vertical 9:16, enlace para compartir escudos y app instalable (PWA, funciona sin conexión).
+Rediseño visual (temas oscuro, claro y colores del club; modo daltónico, tipografía para dislexia), partidos en vivo, táctica y lesiones, segunda división con ascenso y descenso, desafío diario, estadísticas y niveles de dirigente (solo mientras la pestaña está abierta), historia de la temporada (gráfico y línea de tiempo), deshacer en dificultad fácil, tutorial, filtros y comparador de jugadores, tarjeta vertical 9:16 y enlace para compartir escudos.
+
+**Sin guardado ni instalación:** el juego no guarda partidas, no usa base de datos, no se instala (sin PWA) y no tiene código de partida. Solo recuerda preferencias (idioma, sonido, accesibilidad).
+
+## Novedades v4
+Retos de reglas (sin vender, sin escándalos, caja en cero, relajado, duro), banco y préstamos con interés, elecciones de socios e inflación al cerrar cada mandato, 6 eventos nuevos (vicepresidente traidor, auditoría, rumor falso, carta documento, representante, donación), clima y estadísticas en cada partido, rachas y gráfico de caja, sala de trofeos de la sesión, avatares dibujados, temas retro/diario/TV, botones grandes, lectura en voz alta y panel `?debug=1`.
 
 ## Pruebas
-- `node tools/test.js` — pruebas del motor (determinismo, guardado, lesiones, descenso…).
+- `node tools/test.js` — pruebas del motor (determinismo, que nada se guarde, retos, banco, lesiones, descenso…).
 - `node tools/i18n_check.js` — las 5 lenguas tienen todas las claves y el código no usa claves inexistentes.
 - `node tools/ev_cobertura.js` — todas las plantillas de eventos traducidas y aplicadas en en/pt/fr/it.
 - `node tools/simular.js 100` — simulación de temporadas.

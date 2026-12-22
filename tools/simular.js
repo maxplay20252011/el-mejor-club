@@ -1,7 +1,7 @@
 // Simula N temporadas por club/política y reporta finales. Uso: node tools/simular.js [N]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'src');
-const orden = ['paises.js','nombres.js','eventos.js','eventos2.js','i18n.js','i18n_es.js','crest.js','clubes.js','jugadores.js','liga.js','temporada.js','camiseta.js','juego.js'];
+const orden = ['paises.js','nombres.js','eventos.js','eventos2.js','eventos3.js','i18n.js','i18n_es.js','crest.js','clubes.js','jugadores.js','liga.js','temporada.js','camiseta.js','juego.js','ideas.js'];
 const ctx = { console, Math, Date, Intl, window:{}, navigator:{ language:'es' }, localStorage:{ getItem(){return null;}, setItem(){} }, document:{ documentElement:{}, title:'', getElementById(){ return null; } } };
 vm.createContext(ctx);
 vm.runInContext(orden.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') +

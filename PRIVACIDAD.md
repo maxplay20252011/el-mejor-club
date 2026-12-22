@@ -3,16 +3,18 @@
 **Volvete Dirigente** no tiene cuentas, no usa cookies ni analítica y no envía tus datos a ningún servidor.
 
 ## Qué se guarda y dónde
-Solo en el almacenamiento local de tu navegador (`localStorage`), en tu dispositivo:
+**No se guarda ninguna partida y no hay base de datos.** Tu partida, el historial de temporadas, los trofeos, las rachas y las estadísticas viven solo en la memoria de la pestaña y desaparecen al cerrarla o recargarla.
+
+Lo único que se recuerda, en el almacenamiento local de tu navegador (`localStorage`) y en tu dispositivo, son **preferencias**:
 
 | Clave | Para qué |
 |---|---|
-| `vd_save_v2`, `vd_slot_1..3` | Partidas guardadas |
-| `vd_hist_v1` | Historial de temporadas |
-| `vd_diario` | Resultado del desafío diario |
-| `vd_a11y`, `vd_lang`, `vd_mute`, `vd_tuto`, `vd_pwa_no` | Preferencias (accesibilidad, idioma, sonido, tutorial visto, aviso de instalación) |
+| `vd_a11y` | Accesibilidad y tema (tamaño de letra, contraste, daltonismo, botones grandes, tema visual) |
+| `vd_lang` | Idioma |
+| `vd_mute` | Sonido activado o no |
+| `vd_tuto` | Si ya viste el tutorial |
 
-Es información estrictamente necesaria para que el juego funcione, por eso no requiere banner de consentimiento. En ⚙ → *Borrar todos mis datos* se elimina todo.
+Es información estrictamente necesaria para que el juego funcione como lo configuraste, por eso no requiere banner de consentimiento. En ⚙ → *Borrar todos mis datos* se eliminan estas preferencias. Si en una versión anterior tuviste partidas guardadas o la app instalada, el juego borra esos restos (claves viejas, service worker y cachés) al abrirse.
 
 ## Servicios externos
 - **Banderas** (`flagcdn.com`): se piden como imagen mientras jugás con conexión; ese servicio puede ver tu dirección IP, como en cualquier página web. Sin conexión se usan emojis.

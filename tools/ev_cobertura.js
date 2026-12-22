@@ -1,7 +1,7 @@
 // Plantillas de eventos sin traducción por idioma. Uso: node tools/ev_cobertura.js [--lista]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const dir = path.join(__dirname, '..', 'src');
-const base = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'i18n.js'];
+const base = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'eventos3.js', 'i18n.js'];
 const ctx = { console, Math, Date, JSON, window: {}, navigator: { language: 'es' }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, document: { documentElement: {}, title: '' } };
 vm.createContext(ctx);
 const lenguas = ['en', 'pt', 'fr', 'it'];

@@ -1,4 +1,4 @@
-/* ===================== Extras v3: guardados, desafio diario, partido en vivo, historia, tutorial, PWA ===================== */
+/* ===================== Extras v3: desafio diario, partido en vivo, historia, tutorial (sin guardado de partidas, sin instalacion) ===================== */
 
 const VERSION = '3.0.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } };
@@ -20,64 +20,15 @@ function dbg(){ if(DEBUG) console.log.apply(console, ['[VD]'].concat([].slice.ca
   window.addEventListener('unhandledrejection', aviso);
 })();
 
-/* ---------- partidas guardadas (3 espacios + autoguardado) ---------- */
-const SLOT_N = 3;
-function serializarPartida(){
-  if(!state || state.fin) return null;
-  return { v: 2, f: Date.now(), state: Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), ctx: null, resultado: null }) };
-}
-function leerSlot(n){
-  try{ const g = JSON.parse(localStorage.getItem('vd_slot_' + n)); return g && g.v === 2 && g.state && g.state.club ? g : null; }catch(e){ return null; }
-}
-function guardarSlot(n){
-  const p = serializarPartida();
-  if(!p){ toast(t('slot.nada')); return false; }
-  lsSet('vd_slot_' + n, JSON.stringify(p)); toast(t('slot.ok')); return true;
-}
-function cargarSlot(n){
-  const g = leerSlot(n); if(!g) return false;
-  lsSet(SAVE_KEY, JSON.stringify(g));
-  const ok = cargarPartida(); if(ok) toast(t('slot.cargada'));
-  return ok;
-}
-function infoPartida(g){
-  const s = g.state;
-  return t('slot.info', { club: s.club.nombre, temp: s.temporada || 1, n: Math.min(s.idx + 1, s.eventos.length), total: s.eventos.length });
-}
-function exportarPartida(){
-  const p = serializarPartida() || hayGuardado();
-  if(!p){ toast(t('exp.nada')); return; }
-  const data = { app: 'volvete-dirigente', version: VERSION, exportado: new Date().toISOString(), partida: p, historial: leerHist() };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-  const a = document.createElement('a'); a.href = url; a.download = 'volvete-dirigente-partida.json';
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 3000);
-  toast(t('exp.ok'));
-}
-function importarTexto(txt){
-  try{
-    const d = JSON.parse(txt), p = d && d.partida, s = p && p.state;
-    if(!d || d.app !== 'volvete-dirigente' || !p || p.v !== 2 || !s || !s.club || typeof s.club.nombre !== 'string' || !Array.isArray(s.plantel) || !Array.isArray(s.eventos) || !s.stats) throw new Error('formato');
-    lsSet(SAVE_KEY, JSON.stringify(p));
-    if(Array.isArray(d.historial) && d.historial.length && !leerHist().length) lsSet(HIST_KEY, JSON.stringify(d.historial.slice(0, 30)));
-    if(cargarPartida()){ toast(t('imp.ok')); render(); return true; }
-  }catch(e){ dbg('import', e); }
-  toast(t('imp.mal')); return false;
-}
-function elegirArchivoImportar(){
-  let inp = document.getElementById('fileImp');
-  if(!inp){
-    inp = document.createElement('input'); inp.type = 'file'; inp.id = 'fileImp'; inp.accept = 'application/json,.json'; inp.hidden = true;
-    inp.addEventListener('change', () => {
-      const f = inp.files && inp.files[0]; if(!f) return;
-      const r = new FileReader(); r.onload = () => importarTexto(String(r.result)); r.readAsText(f); inp.value = '';
-    });
-    document.body.appendChild(inp);
-  }
-  inp.click();
+function limpiarInstalacionVieja(){
+  /* versiones anteriores registraban un service worker y guardaban partidas: se limpian */
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); }catch(e){}
+  try{ if(window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); }catch(e){}
+  try{ ['vd_save_v2', 'vd_slot_1', 'vd_slot_2', 'vd_slot_3', 'vd_hist_v1', 'vd_diario', 'vd_pwa_no'].forEach(k => localStorage.removeItem(k)); }catch(e){}
 }
 function borrarTodo(){
   try{ Object.keys(localStorage).filter(k => k.indexOf('vd_') === 0).forEach(k => localStorage.removeItem(k)); }catch(e){}
-  try{ if(window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); }catch(e){}
+  limpiarInstalacionVieja();
   toast(t('borrar.ok'));
   setTimeout(() => location.reload(), 700);
 }
@@ -105,43 +56,30 @@ function clubDelDia(k){
   const rng = mulberry32(semillaDia(k)), lista = CLUBES.filter(c => c.dif === 'medio');
   return lista[Math.floor(rng() * lista.length)];
 }
-function leerDiario(){ try{ return JSON.parse(lsGet('vd_diario', '{}')) || {}; }catch(e){ return {}; } }
-function registrarDiario(k, v){
-  const d = leerDiario();
-  if(!d[k] || v.score > d[k].score) d[k] = { score: v.score, titulo: v.titulo };
-  const claves = Object.keys(d).sort().slice(-30), out = {}; claves.forEach(c => { out[c] = d[c]; });
-  lsSet('vd_diario', JSON.stringify(out));
-}
+function leerDiario(){ return SESION.diario; }
+function registrarDiario(k, v){ if(!SESION.diario[k] || v.score > SESION.diario[k].score) SESION.diario[k] = { score: v.score, titulo: v.titulo }; }
 function desafioDiarioHtml(){
   const k = claveHoy(), c = clubDelDia(k), hecho = leerDiario()[k];
   return `<button class="diario-card" data-act="jugarDiario"><span class="em" aria-hidden="true">🗓</span><span><b>${esc(t('dia.titulo'))}</b>
     <small class="mut">${esc(hecho ? t('dia.hecho', hecho) : t('dia.desc', { fecha: k }))}</small><br><small class="mut">${esc(t('dia.club', { club: c.nombre }))}${hecho ? ' · ' + esc(t('dia.mejorar')) : ''}</small></span></button>`;
 }
-function menuExtraHtml(){
-  return `<div class="row" style="align-items:stretch"><input class="in" data-in="seedcode" inputmode="numeric" maxlength="10" placeholder="${esc(t('seed.ph'))}" aria-label="${esc(t('seed.titulo'))}" value="${esc(ui.seedTxt || '')}">
-    <button class="btn" data-act="jugarSeed" aria-describedby="seedAyuda">${esc(t('seed.jugar'))}</button></div><div class="mut" id="seedAyuda">${esc(t('seed.ayuda'))}</div>`;
-}
 function piePortadaHtml(){
   const st = estadisticasJugador();
   const pills = st.n ? `<div class="chip-fila"><span class="pill">${esc(t('stats.nivel', { n: st.nivel + 1, nombre: t('nivel.' + st.nivel) }))}</span><span class="pill">🏆 ${st.titulos}</span><span class="pill">⭐ ${st.mejor}</span></div>` : '';
-  const inst = ui.instalable && lsGet('vd_pwa_no', '0') !== '1' ? `<div class="instalar" role="region" aria-label="${esc(t('pwa.boton'))}"><span>${esc(t('pwa.instalar'))}</span><button class="btn sm primary" data-act="instalarPwa">${esc(t('pwa.boton'))}</button><button class="btn sm ghost" data-act="pwaNo">${esc(t('pwa.no'))}</button></div>` : '';
   return `${pills}
-    <div class="enlaces"><button data-act="abrirDialogo" data-v="guardados">${esc(t('aj.guardados'))}</button><button data-act="abrirDialogo" data-v="stats">${esc(t('aj.stats'))}</button><button data-act="abrirDialogo" data-v="privacidad">${esc(t('aj.privacidad'))}</button><button data-act="abrirDialogo" data-v="terminos">${esc(t('aj.terminos'))}</button><button data-act="abrirDialogo" data-v="licencias">${esc(t('aj.licencias'))}</button></div>
-    <div class="version">v${VERSION}</div>${inst}`;
+    <div class="enlaces"><button data-act="abrirDialogo" data-v="stats">${esc(t('aj.stats'))}</button><button data-act="abrirDialogo" data-v="trofeos">${esc(t('trofeos.btn'))}</button><button data-act="abrirDialogo" data-v="privacidad">${esc(t('aj.privacidad'))}</button><button data-act="abrirDialogo" data-v="terminos">${esc(t('aj.terminos'))}</button><button data-act="abrirDialogo" data-v="licencias">${esc(t('aj.licencias'))}</button></div>
+    <div class="version">v${VERSION}</div>`;
 }
 
 /* ---------- ajustes ---------- */
 function panelExtraHtml(){
   const sw = (act, on, label) => `<button class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" data-act="${act}"><span>${esc(label)}</span><b>${esc(on ? t('a11y.on') : t('a11y.off'))}</b></button>`;
-  const temas = [['oscuro', t('tema.oscuro')], ['claro', t('tema.claro')], ['club', t('tema.club')]];
+  const temas = [['oscuro', t('tema.oscuro')], ['claro', t('tema.claro')], ['club', t('tema.club')], ['retro', t('tema.retro')], ['diario', t('tema.diario')], ['tv', t('tema.tv')]];
   const btn = (v, txt) => `<button class="btn ghost" data-act="abrirDialogo" data-v="${v}">${esc(txt)}</button>`;
   return `<div class="label">${esc(t('tema.titulo'))}</div>
     <div class="tabs sm">${temas.map(([v, l]) => `<button class="tab ${A11Y.tema === v ? 'on' : ''}" data-act="tema" data-v="${v}" aria-pressed="${A11Y.tema === v}">${esc(l)}</button>`).join('')}</div>
-    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}
+    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}${sw('toggleTouch', A11Y.touch, t('a11y.touch'))}
     <div class="label">${esc(t('aj.datos'))}</div>
-    ${btn('guardados', t('aj.guardados'))}
-    <button class="btn ghost" data-act="exportar">${esc(t('aj.exportar'))}</button>
-    <button class="btn ghost" data-act="importar">${esc(t('aj.importar'))}</button>
     ${btn('stats', t('aj.stats'))}${btn('tutorial', t('aj.tutorial'))}${btn('atajos', t('aj.atajos'))}
     ${document.fullscreenEnabled ? `<button class="btn ghost" data-act="pantallaCompleta">${esc(t('aj.pantalla'))}</button>` : ''}
     ${btn('privacidad', t('aj.privacidad'))}${btn('terminos', t('aj.terminos'))}${btn('licencias', t('aj.licencias'))}
@@ -157,14 +95,6 @@ const DIALOGOS = {
   atajos: () => `<h2 id="dlgTit2" tabindex="-1">${esc(t('atajos.titulo'))}</h2><div class="legal">${[1,2,3,4,5,6].map(i => `<p>${esc(t('atajos.' + i))}</p>`).join('')}</div>${cerrarBtn()}`,
   borrar: () => `<h2 id="dlgTit2" tabindex="-1">${esc(t('borrar.titulo'))}</h2><p>${esc(t('borrar.conf'))}</p>
     <button class="btn primary" style="background:var(--bad);color:#fff" data-act="borrarTodo">${esc(t('borrar.si'))}</button><button class="btn" data-act="cerrarDialogo">${esc(t('borrar.no'))}</button>`,
-  guardados: () => {
-    const auto = hayGuardado();
-    const fila = (titulo, g, n) => `<div class="slotsave"><div class="grow"><b>${esc(titulo)}</b><br><span class="mut">${g ? esc(infoPartida(g)) : esc(t('slot.vacio'))}</span></div>
-      ${n ? `<button class="btn sm" data-act="slotGuardar" data-v="${n}">${esc(t('slot.guardar'))}</button>` : ''}
-      ${g ? `<button class="btn sm primary" data-act="${n ? 'slotCargar' : 'cargarAuto'}" data-v="${n}">${esc(t('slot.cargar'))}</button>` : ''}
-      ${g && n ? `<button class="btn sm ghost" data-act="slotBorrar" data-v="${n}" aria-label="${esc(t('slot.borrar'))}">🗑</button>` : ''}</div>`;
-    return `<h2 id="dlgTit2" tabindex="-1">${esc(t('slot.titulo'))}</h2>${fila(t('slot.auto'), auto, 0)}${[1, 2, 3].map(n => fila(t('slot.n', { n }), leerSlot(n), n)).join('')}${cerrarBtn()}`;
-  },
   stats: () => {
     const s = estadisticasJugador();
     if(!s.n) return `<h2 id="dlgTit2" tabindex="-1">${esc(t('stats.titulo'))}</h2><p class="mut">${esc(t('stats.vacio'))}</p>${cerrarBtn()}`;
@@ -206,9 +136,9 @@ function curvaSvg(){
     <div class="leyenda">${SERIES.map(([, n, col]) => `<span><i style="background:${col}"></i>${esc(t('hud.' + n))}</span>`).join('')}</div></div>`;
 }
 function objetivoSecundario(){
-  const ids = ['caja', 'prensa', 'vestuario', 'cantera', 'copa', 'goleador'];
+  const ids = ['caja', 'prensa', 'vestuario', 'cantera', 'copa', 'goleador', 'invicto3', 'sinDeuda', 'sinVentas', 'socios'];
   const id = ids[(state.seed >>> 0) % ids.length], s = state.stats, g = goleadorDelEquipo();
-  const ok = { caja: s.caja > state.cajaInicial, prensa: s.prensa >= 60, vestuario: s.vestuario >= 60, cantera: state.cantera >= 2, copa: state.copa.estado === 'campeon' || state.copa.ronda >= 2, goleador: !!g && g.goles >= 8 }[id];
+  const ok = { caja: s.caja > state.cajaInicial, prensa: s.prensa >= 60, vestuario: s.vestuario >= 60, cantera: state.cantera >= 2, copa: state.copa.estado === 'campeon' || state.copa.ronda >= 2, goleador: !!g && g.goles >= 8, invicto3: rachas().sinPerder >= 3, sinDeuda: !state.deuda, sinVentas: state.ventas === 0, socios: state.estadio.socios >= state.estadio.aforo * 0.7 }[id];
   return { id, ok };
 }
 function objetivoSecundarioHtml(){
@@ -222,17 +152,17 @@ function pantallaHistoria(){
     return `<div class="it ${tot > 1 ? 'pos' : tot < -1 ? 'neg' : ''}"><b>${esc(x.titulo)}</b><small>${esc(x.opcion)}</small><div class="chips">${chipDelta('gestion', x.d.gestion)}${chipDelta('prensa', x.d.prensa)}${chipDelta('resultado', x.d.resultado)}${chipDelta('caja', x.d.caja)}${chipDelta('vestuario', x.d.vestuario)}</div></div>`;
   }).join('');
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="volver">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('hist.titulo'))}</h2></div>
-    <h3 class="sub">${esc(t('hist.curva'))}</h3>${curvaSvg()}
-    ${objetivoSecundarioHtml()}
+    <h3 class="sub">${esc(t('hist.curva'))}</h3>${curvaSvg()}${cajaSvg()}
+    ${objetivoSecundarioHtml()}${rachasHtml()}
     <h3 class="sub">${esc(t('hist.linea'))}</h3>
     ${items ? `<div class="linea">${items}</div>` : `<p class="mut center">${esc(t('hist.vacio'))}</p>`}</div>`;
 }
-function botonesEventoExtra(){ return `<button class="btn ghost sm" data-act="irHistoria">${esc(t('btn.historia'))}</button>`; }
+function botonesEventoExtra(){ return `<button class="btn ghost sm" data-act="irHistoria">${esc(t('btn.historia'))}</button>` + (typeof botonesIdeasHtml === 'function' ? botonesIdeasHtml() : ''); }
 
 /* ---------- deshacer (solo en dificultad facil) ---------- */
 function preOpcion(){
   ui.undo = null;
-  if(!state || state.club.dif !== 'facil' || (state.usosDeshacer || 0) >= 3) return;
+  if(!state || state.club.dif !== 'facil' || state.reto === 'duro' || (state.usosDeshacer || 0) >= 3) return;
   try{ ui.undo = JSON.stringify(Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), resultado: null })); }catch(e){ ui.undo = null; }
 }
 function deshacerDecision(){
@@ -240,7 +170,7 @@ function deshacerDecision(){
   const usos = (state.usosDeshacer || 0) + 1, s = JSON.parse(ui.undo);
   s.rng = mulberry32(s.rng); s.rngEv = mulberry32(s.rngEv); s.usosDeshacer = usos;
   if(s.ctx && s.ctx.jugador && !s.ctx.esNuevo){ const j = jugadorPorNombre(s.plantel, s.ctx.jugador.nombreCompleto); if(j) s.ctx.jugador = j; }
-  state = s; ui.undo = null; ui.screen = 'evento'; guardarPartida(); toast(t('undo.ok'));
+  state = s; ui.undo = null; ui.screen = 'evento'; toast(t('undo.ok'));
   return true;
 }
 function botonesResultadoExtra(){
@@ -271,7 +201,6 @@ function botonesFinalExtra(){
 function extraFinalHtml(){
   if(!state) return '';
   let h = objetivoSecundarioHtml();
-  h += `<div class="nota">${esc(t('final.codigo', { n: state.seed }))}</div>`;
   const pos = miPuesto();
   if(!state.fin){
     if((state.division || 1) === 1 && pos >= LIGA_N - 1) h += `<div class="aviso show">${esc(t('div.aviso.baja'))}</div>`;
@@ -352,6 +281,7 @@ function lineasPartido(p){
   const out = [{ min: 0, tipo: 'inicio', texto: t('pm.inicio', { club, rival }) }];
   if(p.clasico) out.push({ min: 0, tipo: 'inicio', texto: t('pm.clasico') });
   out.push({ min: 0, tipo: 'tac', texto: t('pm.tac.' + (p.tac || 'equilibrada'), { club }) });
+  out.push({ min: 0, tipo: 'inicio', texto: t('pm.clima.' + climaPartido(p)) });
   let medio = false;
   ev.forEach(e => { if(!medio && e.min > 45){ out.push({ min: 45, tipo: 'medio', texto: t('pm.medio') }); medio = true; } out.push(e); });
   if(!medio) out.push({ min: 45, tipo: 'medio', texto: t('pm.medio') });
@@ -375,6 +305,7 @@ function cuerpoPartidoVivo(){
   return `<div class="marcador"><div class="eq"><span aria-hidden="true">🛡</span>${esc(state.club.nombre)}</div><div class="goles" aria-live="off">${a} - ${b}</div><div class="eq"><span aria-hidden="true">⚔</span>${esc(pv.p.rival)}</div></div>
     <div class="minuto">${ult.min ? esc(t('pm.min', { n: ult.min })) : '—'}${pv.p.tac ? ' · ' + esc(t('pm.tac', { tac: t('tac.' + pv.p.tac) })) : ''}</div>
     <div class="relato" role="log" aria-live="polite">${ls.slice().reverse().map(l => `<div class="l ${l.tipo === 'gol' ? 'gol' : l.tipo === 'golrival' ? 'gol-rival' : l.tipo}"><b>${l.min ? l.min + '′' : '·'}</b>${esc(l.texto)}</div>`).join('')}</div>
+    ${fin ? estadPartidoHtml(pv.p) : ''}
     ${fin ? `<button class="btn primary" data-act="pvCerrar">${esc(t('pm.cerrar'))}</button>` : `<button class="btn" data-act="pvSaltar">${esc(t('pm.saltar'))}</button>`}`;
 }
 function pantallaPartidoVivo(){
@@ -411,27 +342,15 @@ function onActMas(act, v, el){
     case 'cerrarDialogo': ui.dialogo = null; break;
     case 'tutoSig': ui.tuto = Math.min(4, (ui.tuto || 1) + 1); break;
     case 'tutoFin': lsSet('vd_tuto', '1'); ui.dialogo = null; break;
-    case 'slotGuardar': guardarSlot(Number(v)); break;
-    case 'slotCargar': if(cargarSlot(Number(v))) ui.dialogo = null; break;
-    case 'cargarAuto': if(cargarPartida()) ui.dialogo = null; break;
-    case 'slotBorrar': try{ localStorage.removeItem('vd_slot_' + v); }catch(e){} break;
-    case 'exportar': exportarPartida(); return true;
-    case 'importar': elegirArchivoImportar(); return true;
     case 'borrarTodo': borrarTodo(); return true;
     case 'pantallaCompleta': try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} return true;
     case 'jugarDiario': {
       const k = claveHoy(), c = clubDelDia(k);
       iniciarPartida({ nombre: c.nombre, ciudad: '', paisCode: c.paisCode, dif: c.dif, stats: c.stats, crest: c.crest }, semillaDia(k));
       state.diario = k; break; }
-    case 'jugarSeed': {
-      const n = Number(String(ui.seedTxt || '').replace(/\D/g, ''));
-      if(!n){ toast(t('seed.ph')); return true; }
-      ui.seed = n; ui.screen = 'elegir'; break; }
     case 'irHistoria': ui.volverA = ui.screen; ui.screen = 'historia'; break;
     case 'deshacer': if(!deshacerDecision()) return true; break;
     case 'descargarHistoria': descargarHistoria(); return true;
-    case 'instalarPwa': { const e = ui.instalable; if(e){ e.prompt(); e.userChoice.finally(() => { ui.instalable = null; render(); }); } return true; }
-    case 'pwaNo': lsSet('vd_pwa_no', '1'); break;
     case 'verPartido': abrirPartido(v); break;
     case 'pvSaltar': ui.pv.n = ui.pv.lineas.length; break;
     case 'pvCerrar': ui.screen = ui.pvVolver || 'partidos'; ui.pv = null; break;
@@ -441,7 +360,7 @@ function onActMas(act, v, el){
     case 'deshacerCrest': { const h = ui.crestUndo || []; if(!h.length) return true; (ui.crestRedo = ui.crestRedo || []).push(JSON.stringify(ui.cfg.crest)); ui.cfg.crest = JSON.parse(h.pop()); ui.cfg.aviso = false; break; }
     case 'rehacerCrest': { const h = ui.crestRedo || []; if(!h.length) return true; (ui.crestUndo = ui.crestUndo || []).push(JSON.stringify(ui.cfg.crest)); ui.cfg.crest = JSON.parse(h.pop()); ui.cfg.aviso = false; break; }
     case 'copiarEnlaceEscudo': copiarEnlaceEscudo(); return true;
-    default: return false;
+    default: return typeof onActIdeas === 'function' ? onActIdeas(act, v, el) : false;
   }
   render();
   return true;
@@ -453,21 +372,12 @@ function alArrancar(){
   if(m){
     try{ const c = decodificarEscudo(m[1]); ui.cfg = nuevoCfg(); ui.cfg.crest = Object.assign(ui.cfg.crest, c); normalizarTinturas(ui.cfg.crest); ui.cfg.aviso = false; ui.screen = 'crear'; setTimeout(() => toast(t('escudo.recibido')), 400); history.replaceState(null, '', location.pathname + location.search); }catch(e){ dbg('hash', e); }
   }
-  const sp = /[?&]seed=(\d+)/.exec(location.search || ''); if(sp) ui.seed = Number(sp[1]);
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').then(reg => {
-        reg.addEventListener('updatefound', () => { const w = reg.installing; if(w) w.addEventListener('statechange', () => { if(w.state === 'installed' && navigator.serviceWorker.controller) toast(t('pwa.nuevo')); }); });
-      }).catch(e => dbg('sw', e));
-    });
-  }
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ui.instalable = e; if(ui.screen === 'inicio') render(); });
+  limpiarInstalacionVieja();
   const bar = () => { let b = document.getElementById('offline'); if(!navigator.onLine && !b){ b = document.createElement('div'); b.id = 'offline'; b.className = 'bajoconexion'; b.textContent = t('off.msg'); document.body.appendChild(b); } else if(navigator.onLine && b) b.remove(); };
   window.addEventListener('online', bar); window.addEventListener('offline', bar); bar();
 }
 document.addEventListener('input', e => {
   const el = e.target;
-  if(el.dataset && el.dataset.in === 'seedcode'){ ui.seedTxt = el.value; return; }
   if(el.dataset && el.dataset.fil){
     (ui.fil = ui.fil || { q: '', pos: '', ord: 'rating' })[el.dataset.fil] = el.value;
     const c = document.getElementById('listaJug');

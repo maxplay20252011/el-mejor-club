@@ -93,11 +93,13 @@ function aplicarTema(){
   const h = document.documentElement, A = A11Y;
   h.classList.toggle('light', A.tema === 'claro');
   h.classList.toggle('club', A.tema === 'club');
+  ['retro', 'diario', 'tv'].forEach(x => h.classList.toggle('tema-' + x, A.tema === x));
+  h.classList.toggle('touch', !!A.touch);
   h.classList.toggle('dalto', !!A.dalto);
   h.classList.toggle('disl', !!A.disl);
   h.classList.toggle('simple', !!A.simple);
   const meta = document.querySelector('meta[name=theme-color]');
-  if(meta) meta.setAttribute('content', A.tema === 'claro' ? '#eef1f6' : '#060910');
+  if(meta) meta.setAttribute('content', A.tema === 'claro' ? '#eef1f6' : A.tema === 'diario' ? '#efe7d4' : A.tema === 'retro' ? '#1a0b2e' : '#060910');
   if(typeof state !== 'undefined' && state && state.club && state.club.crest){
     const c = coloresClub(state.club.crest);
     if(c){ h.style.setProperty('--club1', c.acento); h.style.setProperty('--club2', c.oscuro); }
@@ -109,6 +111,7 @@ function postRender(pantalla){
   const h = document.documentElement;
   h.dir = (typeof LANG !== 'undefined' && LANG === 'ar') ? 'rtl' : 'ltr';
   if(typeof gestionarTimerPartido === 'function') gestionarTimerPartido();
+  if(typeof ideasPostRender === 'function') ideasPostRender(pantalla);
   if(typeof state !== 'undefined' && state && state.avisoDiv && pantalla !== 'inicio'){ const k = state.avisoDiv; state.avisoDiv = null; setTimeout(() => toast(t(k === 'sube' ? 'div.sube' : 'div.baja')), 500); }
   if(pantalla === 'evento' && !ui.dialogo && typeof mostrarTutorial === 'function' && lsGet('vd_tuto', '0') !== '1'){ mostrarTutorial(false); render(); return; }
   if(pantalla === 'final' && state && !state.fin && !state._confeti){

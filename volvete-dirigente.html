@@ -11,12 +11,8 @@
 <meta property="og:description" content="Una temporada como presidente de un club. ¿Te echan o te aplauden?">
 <meta property="og:type" content="website">
 <meta property="og:image" content="icon-512.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Volvete Dirigente">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#0b0e13;--panel:#171b22;--panel2:#1e2430;--line:#2a3140;--gold:#d8b45a;--text:#e8e4d8;--mut:#9aa3b2;--ok:#3ddc84;--bad:#e5534b;--acc:#4fb5e0;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -353,8 +349,6 @@ html.light .overlay{background:#1b2a4a66;}
 .slot .player-avatar{box-shadow:0 6px 12px -4px #000;}
 
 /* ---------- instalacion / banners ---------- */
-.instalar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:80;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 50px -10px #000;animation:subir .4s var(--ease) both;}
-.instalar span{flex:1;font-size:.86rem;} .instalar .btn{width:auto;padding:9px 14px;font-size:.8rem;}
 .bajoconexion{position:fixed;top:0;left:0;right:0;background:#ff9d00;color:#1d1400;text-align:center;font:700 .74rem Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:3px;z-index:150;}
 .version{font:500 .66rem 'JetBrains Mono',monospace;color:var(--mut);opacity:.7;text-align:center;margin-top:6px;}
 .enlaces{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;} .enlaces button{background:none;border:none;color:var(--mut);font:600 .74rem Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-decoration:underline;cursor:pointer;padding:4px;}
@@ -386,6 +380,37 @@ html.rm .screen,html.rm .screen>*{animation:none!important;}
 .club-card.lesionado{border-color:color-mix(in srgb,var(--bad) 55%,transparent);}
 .badge.les{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);}
 .cmp .mejor{color:var(--ok);font-weight:800;}
+
+
+/* ===================== Ideas v4: temas retro, diario y TV, botones grandes, avatares, estadisticas ===================== */
+html.tema-retro{
+  --bg:#1a0b2e;--bg2:#241046;--panel:#2b1659;--panel2:#351c6e;--line:#4b2a93;--line2:#6a3fc4;
+  --gold:#ff9f1c;--gold2:#ffd166;--gold3:#c76d00;--text:#fdf0ff;--mut:#b9a3e3;--acc:#2de2e6;--ok:#4cf2a0;--bad:#ff5c8a;
+}
+html.tema-retro body,html.tema-retro button,html.tema-retro input,html.tema-retro select{font-family:'Courier New',ui-monospace,monospace;}
+html.tema-diario{
+  --bg:#efe7d4;--bg2:#e4dac2;--panel:#f7f1e1;--panel2:#ece3cb;--line:#cbbf9f;--line2:#a89a77;
+  --gold:#7a1f1f;--gold2:#5c1414;--gold3:#3d0d0d;--text:#1c1a16;--mut:#5d5646;--ok:#2d6a3a;--bad:#9b2323;--acc:#1f4e79;
+  --sombra:0 6px 18px -12px #3a2f1a66;color-scheme:light;
+}
+html.tema-diario body,html.tema-diario button,html.tema-diario input,html.tema-diario select{font-family:Georgia,'Times New Roman',serif;}
+html.tema-diario .btn.primary,html.tema-diario .lang.on,html.tema-diario .tab.on{color:#fff;}
+html.tema-tv{--fs:1.5!important;}
+html.tema-tv #app{max-width:1100px;}
+html.tema-tv :focus-visible{outline:5px solid var(--gold);outline-offset:3px;}
+html.touch .btn,html.touch .opt,html.touch .tab,html.touch .lang,html.touch .switch{min-height:58px;}
+html.touch .btn{padding:16px 20px;}
+.tabs.sm{flex-wrap:wrap;}
+.player-avatar.av{background:none;box-shadow:none;position:relative;overflow:visible;padding:0;}
+.player-avatar.av svg{width:100%;height:100%;border-radius:50%;display:block;}
+.player-avatar.av i{position:absolute;right:-5px;bottom:-4px;background:var(--gold);color:#241a00;border-radius:8px;font:800 .62rem Inter,system-ui,sans-serif;padding:1px 5px;font-style:normal;line-height:1.3;}
+.reto-bloque{display:flex;flex-direction:column;gap:6px;text-align:left;} .reto-bloque p{margin:0;}
+.estad{display:flex;flex-direction:column;gap:8px;}
+.estrow{display:grid;grid-template-columns:3rem 1fr 3rem;align-items:center;gap:8px;} .estrow b{font:700 .85rem 'JetBrains Mono',monospace;} .estrow b:last-of-type{text-align:right;} .estrow .mut{grid-column:1 / -1;text-align:center;font-size:.72rem;margin-top:-4px;}
+.estbar{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden;} .estbar i{display:block;height:100%;background:var(--gold);}
+#debugPanel{position:fixed;left:6px;bottom:6px;z-index:90;max-width:60vw;margin:0;padding:6px 8px;border-radius:8px;background:#000c;color:#9f9;font:10px/1.3 monospace;white-space:pre-wrap;pointer-events:none;}
+html.light .cat,html.tema-diario .cat{color:color-mix(in srgb,var(--c,var(--gold)) 38%,#000);}
+html.light .key{color:color-mix(in srgb,var(--gold) 65%,#000);}
 
 </style>
 </head>
@@ -3332,6 +3357,74 @@ PLANTILLAS_EVENTOS.push(
 
 );
 
+/* ===== eventos3.js ===== */
+/* Eventos 3 — nuevas decisiones: vicepresidente, auditoria, rumores, carta documento, representantes y donaciones.
+   Se carga despues de eventos2.js y usa sus helpers (D, O, A, VENDE). */
+
+PLANTILLAS_EVENTOS.push(
+
+{ id:'ins3_vice_traidor', cat:'institucional', jugador:null,
+  titulo:'Tu vicepresidente arma una lista propia',
+  contexto:'{QUIEN} anda reuniéndose con {GRUPO} y en los pasillos se dice que quiere tu silla antes de las próximas elecciones.',
+  variables:{ QUIEN:['El vicepresidente','El secretario general','El tesorero'], GRUPO:['dirigentes de las peñas','un empresario de la zona','ex presidentes del club'] },
+  opciones:[
+    O('Desplazarlo de la comisión','Mano dura, pero hace ruido',D(3,-3,0,0,-2),'Lo sacaste de la comisión. Quedó clara tu autoridad, y también un nuevo enemigo.'),
+    O('Ofrecerle una secretaría con más poder','Lo comprás, pero sale caro',D(1,0,0,-60,1),'Aceptó el cargo y bajó el tono. La tesorería lo sintió.'),
+    A('Confrontarlo en la próxima asamblea','Todo o nada',0.5,D(6,3,0,0,2),'Lo dejaste sin argumentos delante de todos y la asamblea te aplaudió.',D(-7,-4,0,0,-3),'La confrontación salió mal: quedaste como un presidente inseguro.'),
+  ] },
+
+{ id:'ins3_auditoria', cat:'institucional', jugador:null,
+  titulo:'Auditoría sorpresa en el club',
+  contexto:'Un organismo de control anunció una auditoría sobre {AREA}. {CLIMA}.',
+  variables:{ AREA:['las cuentas del último año','los contratos con sponsors','las comisiones por pases'], CLIMA:['Los empleados están nerviosos','La prensa ya pidió los papeles','Los socios esperan explicaciones'] },
+  opciones:[
+    O('Entregar todo de inmediato','Transparencia, cuesta tiempo y plata',D(3,2,0,-40),'Entregaste todo en tiempo y forma. La auditoría no encontró nada grave.'),
+    O('Pedir una prórroga','Ganás tiempo, levanta sospechas',D(-2,-4,0,0),'La prórroga te dio aire, pero la prensa habló de «algo que ocultar».'),
+    A('Contratar un estudio contable externo','Caro, puede salvarte',0.6,D(4,3,0,-80),'El estudio ordenó los papeles y la auditoría terminó sin sobresaltos.',D(-5,-4,0,-80),'El estudio encontró irregularidades viejas y hubo que explicarlas en público.'),
+  ] },
+
+{ id:'med3_rumor_falso', cat:'mediatico', jugador:null,
+  titulo:'Corre un rumor falso sobre el club',
+  contexto:'Una cuenta anónima difundió que {RUMOR}. Nada de eso es cierto, pero ya circula por los grupos de mensajes.',
+  variables:{ RUMOR:['el club vendería a su figura por una deuda','el técnico renunciaría esta semana','la tribuna popular se cierra por falta de pagos'] },
+  opciones:[
+    O('Desmentirlo con un comunicado oficial','Cortás el rumor, pero le das entidad',D(1,2,0,0),'El comunicado frenó el rumor, aunque algunos dijeron que «algo había».'),
+    O('Dejar que se apague solo','Ahorrás energía, el rumor crece',D(-2,-4,0,0),'Callaste y el rumor se instaló: durante días no se habló de otra cosa.'),
+    A('Responder con humor en las redes','Puede viralizarse bien o mal',0.5,D(3,6,0,0),'Tu respuesta con humor se hizo viral y el rumor quedó en ridículo.',D(-3,-6,0,0),'La broma cayó mal y te acusaron de tomarte el tema a la ligera.'),
+  ] },
+
+{ id:'dep3_carta_documento', cat:'deportivo', jugador:'figura',
+  titulo:'Carta documento de {JUGADOR}',
+  contexto:'El abogado de {JUGADOR} ({JPOS}, nivel {JRATING}) mandó una carta documento reclamando {RECLAMO}.',
+  variables:{ RECLAMO:['primas atrasadas','una mejora de contrato prometida','el pago de derechos de imagen'] },
+  opciones:[
+    O('Pagar lo que reclama','Cerrás el tema, sale plata',D(1,0,1,-90,4),'Pagaste y {JUGADOR} retiró el reclamo. El vestuario lo tomó bien.'),
+    O('Negociar un acuerdo','Lleva tiempo y tensión',D(0,-1,0,-40,1),'Llegaron a un acuerdo intermedio: nadie quedó del todo conforme.'),
+    A('Ir a juicio','Alto riesgo',0.4,D(4,2,0,0,-2),'La justicia te dio la razón y la dirigencia salió fortalecida.',D(-5,-4,-2,-120,-8),'Perdiste el juicio: pagaste todo con costas y {JUGADOR} quedó resentido.'),
+  ] },
+
+{ id:'dep3_representante', cat:'deportivo', jugador:'figura',
+  titulo:'El representante de {JUGADOR} juega a dos puntas',
+  contexto:'El representante de {JUGADOR} ({JPOS}) asegura que {INTERES} lo quiere, pero nadie vio una oferta por escrito. {NOTA}.',
+  variables:{ INTERES:['un grande del exterior','un club de la liga vecina','un equipo millonario del Golfo'], NOTA:['Huele a bluff, pero no estás seguro','Lo que quiere es mejorar su sueldo','El jugador se muestra incómodo'] },
+  opciones:[
+    O('Subirle el sueldo','Si era un bluff, pagaste de más',D(0,0,1,-70,3),'Le subiste el sueldo y {JUGADOR} se mostró agradecido.'),
+    A('Pedir una oferta formal','Ponés a prueba el bluff',0.5,D(2,1,0,60,0),'No había oferta: el representante se llevó el chasco y nadie te volvió a apurar.',D(-3,-2,-3,0,-6),'La oferta era real: {JUGADOR} se quedó con ganas de irse y el vestuario se resintió.'),
+    O('Escuchar ofertas','Si es real, entra plata',D(0,0,-3,140),'Escuchaste ofertas y concretaste la venta de {JUGADOR}.',VENDE),
+  ] },
+
+{ id:'hin3_donacion', cat:'hinchada', jugador:null,
+  titulo:'Un socio histórico quiere dejar una donación',
+  contexto:'{SOCIO}, socio desde hace más de cuarenta años, ofrece una donación al club con una condición: {CONDICION}.',
+  variables:{ SOCIO:['Don Aníbal','Doña Clara','El viejo Ferrari'], CONDICION:['que una tribuna lleve su nombre','que se cante el himno antes de cada partido','que el club no venda nunca el estadio'] },
+  opciones:[
+    O('Aceptar la condición','Plata y cariño, pero te atás las manos',D(3,2,0,100),'Aceptaste. La donación llegó y el socio lloró de emoción en la asamblea.'),
+    O('Agradecer sin condiciones','Recibís menos, pero quedás libre',D(2,1,0,25),'Agradeciste la gentileza y aceptaste una donación más chica, sin condiciones.'),
+    A('Negociar otra condición','Puede salir redondo',0.5,D(3,2,0,80),'Se pusieron de acuerdo en otra condición: ambos quedaron contentos.',D(-1,-1,0,0),'El socio se ofendió y retiró la oferta.'),
+  ] },
+
+);
+
 /* ===== i18n.js ===== */
 /* ===================== Idiomas (es, en, pt, fr, it) ===================== */
 
@@ -4687,6 +4780,7 @@ function proximaTemporada(){
   if(s.copa.estado === 'campeon') s.carrera.copas++;
   const premio = premioTemporada(pos);
   s.stats.caja += premio;
+  if(typeof alCerrarMandato === 'function') alCerrarMandato(s, pos);
   s.temporada++;
   s.seed = (Math.imul(s.seed, 1664525) + 1013904223 + s.temporada * 7919) >>> 0;
   s.rng = mulberry32(s.seed); s.rngEv = mulberry32((s.seed ^ 0x9E3779B9) >>> 0);
@@ -4717,7 +4811,6 @@ function proximaTemporada(){
   s.bajasCarrera = bajas; s.premioCarrera = premio;
   ui.mercado = []; ui.slotAbierto = null; ui.sponsors = null; ui.dts = null;
   ui.screen = 'formacion'; ui.volverA = 'presupuesto';
-  guardarPartida();
 }
 
 /* ---------- finales especiales ---------- */
@@ -4876,11 +4969,13 @@ function aplicarTema(){
   const h = document.documentElement, A = A11Y;
   h.classList.toggle('light', A.tema === 'claro');
   h.classList.toggle('club', A.tema === 'club');
+  ['retro', 'diario', 'tv'].forEach(x => h.classList.toggle('tema-' + x, A.tema === x));
+  h.classList.toggle('touch', !!A.touch);
   h.classList.toggle('dalto', !!A.dalto);
   h.classList.toggle('disl', !!A.disl);
   h.classList.toggle('simple', !!A.simple);
   const meta = document.querySelector('meta[name=theme-color]');
-  if(meta) meta.setAttribute('content', A.tema === 'claro' ? '#eef1f6' : '#060910');
+  if(meta) meta.setAttribute('content', A.tema === 'claro' ? '#eef1f6' : A.tema === 'diario' ? '#efe7d4' : A.tema === 'retro' ? '#1a0b2e' : '#060910');
   if(typeof state !== 'undefined' && state && state.club && state.club.crest){
     const c = coloresClub(state.club.crest);
     if(c){ h.style.setProperty('--club1', c.acento); h.style.setProperty('--club2', c.oscuro); }
@@ -4892,6 +4987,7 @@ function postRender(pantalla){
   const h = document.documentElement;
   h.dir = (typeof LANG !== 'undefined' && LANG === 'ar') ? 'rtl' : 'ltr';
   if(typeof gestionarTimerPartido === 'function') gestionarTimerPartido();
+  if(typeof ideasPostRender === 'function') ideasPostRender(pantalla);
   if(typeof state !== 'undefined' && state && state.avisoDiv && pantalla !== 'inicio'){ const k = state.avisoDiv; state.avisoDiv = null; setTimeout(() => toast(t(k === 'sube' ? 'div.sube' : 'div.baja')), 500); }
   if(pantalla === 'evento' && !ui.dialogo && typeof mostrarTutorial === 'function' && lsGet('vd_tuto', '0') !== '1'){ mostrarTutorial(false); render(); return; }
   if(pantalla === 'final' && state && !state.fin && !state._confeti){
@@ -7713,6 +7809,66 @@ EVENTOS_I18N.en = Object.assign(EVENTOS_I18N.en || {}, {
       { texto:"Condemn it publicly", sub:"A clear stance", msg:"You condemned the chant. Some fans were upset; the league appreciated it." },
       { texto:"Talk to the ultras' leaders", sub:"Dialogue", msg:"You spoke to the ultras. They promised to behave." },
       { texto:"Play it down", sub:"It was passion", msg:"You played it down. The league sanctioned the club." },
+    ] },
+
+});
+
+/* ===== ev_en_5.js ===== */
+/* Event templates from eventos3.js, in English. */
+EVENTOS_I18N.en = Object.assign(EVENTOS_I18N.en || {}, {
+
+  "ins3_vice_traidor": { titulo:"Your vice-chairman is building his own slate",
+    contexto:"{QUIEN} has been meeting {GRUPO} and the corridors say he wants your seat before the next election.",
+    variables:{ QUIEN:["The vice-chairman","The general secretary","The treasurer"], GRUPO:["leaders of the supporters’ groups","a local businessman","former club chairmen"] },
+    opciones:[
+      { texto:"Remove him from the board", sub:"A firm hand, but it makes noise", msg:"You removed him from the board. Your authority is clear, and so is a new enemy." },
+      { texto:"Offer him a secretaryship with more power", sub:"You buy him off, at a price", msg:"He took the post and toned it down. The treasury felt it." },
+      { texto:"Confront him at the next assembly", sub:"All or nothing", ok:{ msg:"You left him without arguments in front of everyone and the assembly applauded you." }, mal:{ msg:"The confrontation went wrong: you came across as an insecure chairman." } },
+    ] },
+
+  "ins3_auditoria": { titulo:"Surprise audit at the club",
+    contexto:"A watchdog has announced an audit of {AREA}. {CLIMA}.",
+    variables:{ AREA:["last year’s accounts","the sponsor contracts","the transfer commissions"], CLIMA:["Staff are nervous","The press has already asked for the papers","The members expect explanations"] },
+    opciones:[
+      { texto:"Hand everything over at once", sub:"Transparency, costs time and money", msg:"You handed everything over on time. The audit found nothing serious." },
+      { texto:"Ask for an extension", sub:"You gain time, it raises suspicion", msg:"The extension gave you breathing room, but the press spoke of “something to hide”." },
+      { texto:"Hire an outside accounting firm", sub:"Expensive, might save you", ok:{ msg:"The firm tidied up the papers and the audit ended without a fuss." }, mal:{ msg:"The firm found old irregularities and they had to be explained in public." } },
+    ] },
+
+  "med3_rumor_falso": { titulo:"A false rumour spreads about the club",
+    contexto:"An anonymous account claimed that {RUMOR}. None of it is true, but it is already doing the rounds in the group chats.",
+    variables:{ RUMOR:["the club would sell its star to cover a debt","the manager is about to resign this week","the popular stand will close for lack of payments"] },
+    opciones:[
+      { texto:"Deny it in an official statement", sub:"You stop the rumour, but give it weight", msg:"The statement stopped the rumour, although some said “there must be something to it”." },
+      { texto:"Let it die down by itself", sub:"You save energy, the rumour grows", msg:"You stayed silent and the rumour took hold: for days nothing else was discussed." },
+      { texto:"Answer with humour on social media", sub:"Could go viral for better or worse", ok:{ msg:"Your humorous reply went viral and the rumour looked ridiculous." }, mal:{ msg:"The joke landed badly and you were accused of not taking it seriously." } },
+    ] },
+
+  "dep3_carta_documento": { titulo:"A formal legal letter from {JUGADOR}",
+    contexto:"{JUGADOR}’s lawyer ({JPOS}, rated {JRATING}) has sent a formal letter demanding {RECLAMO}.",
+    variables:{ RECLAMO:["overdue bonuses","a promised contract improvement","payment of image rights"] },
+    opciones:[
+      { texto:"Pay what he demands", sub:"The matter closes, it costs money", msg:"You paid and {JUGADOR} withdrew the claim. The dressing room took it well." },
+      { texto:"Negotiate a settlement", sub:"Takes time and tension", msg:"You reached a middle-ground deal: nobody was entirely happy." },
+      { texto:"Go to court", sub:"High risk", ok:{ msg:"The court sided with you and the board came out stronger." }, mal:{ msg:"You lost the case: you paid everything plus costs and {JUGADOR} is resentful." } },
+    ] },
+
+  "dep3_representante": { titulo:"{JUGADOR}’s agent is playing both sides",
+    contexto:"{JUGADOR}’s agent ({JPOS}) insists that {INTERES} wants him, but nobody has seen a written offer. {NOTA}.",
+    variables:{ INTERES:["a big club abroad","a club from the neighbouring league","a wealthy side from the Gulf"], NOTA:["It smells like a bluff, but you are not sure","What he really wants is a better wage","The player looks uncomfortable"] },
+    opciones:[
+      { texto:"Raise his wage", sub:"If it was a bluff, you overpaid", msg:"You raised his wage and {JUGADOR} was grateful." },
+      { texto:"Ask for a formal offer", sub:"You test the bluff", ok:{ msg:"There was no offer: the agent was left red-faced and nobody pressured you again." }, mal:{ msg:"The offer was real: {JUGADOR} is itching to leave and the dressing room suffered." } },
+      { texto:"Listen to offers", sub:"If it is real, money comes in", msg:"You listened to offers and sold {JUGADOR}." },
+    ] },
+
+  "hin3_donacion": { titulo:"A lifelong member wants to make a donation",
+    contexto:"{SOCIO}, a member for over forty years, offers the club a donation on one condition: {CONDICION}.",
+    variables:{ SOCIO:["Don Aníbal","Doña Clara","Old Ferrari"], CONDICION:["that a stand carries his name","that the anthem is sung before every match","that the club never sells the stadium"] },
+    opciones:[
+      { texto:"Accept the condition", sub:"Money and affection, but your hands are tied", msg:"You accepted. The donation arrived and the member wept with emotion at the assembly." },
+      { texto:"Thank him with no conditions", sub:"You receive less, but stay free", msg:"You thanked him for his kindness and accepted a smaller donation with no strings." },
+      { texto:"Negotiate a different condition", sub:"Could work out perfectly", ok:{ msg:"You agreed on a different condition: both sides were happy." }, mal:{ msg:"The member took offence and withdrew the offer." } },
     ] },
 
 });
@@ -10556,6 +10712,66 @@ EVENTOS_I18N.pt = Object.assign(EVENTOS_I18N.pt || {}, {
     { texto:'Conversar com os líderes da organizada', sub:'Diálogo', msg:'Você conversou com a organizada. Prometeram se controlar.' },
     { texto:'Minimizar', sub:'Era paixão', msg:'Você minimizou. A liga puniu o clube.' },
   ] },
+
+});
+
+/* ===== ev_pt_5.js ===== */
+/* Modelos de eventos de eventos3.js, em português. */
+EVENTOS_I18N.pt = Object.assign(EVENTOS_I18N.pt || {}, {
+
+  "ins3_vice_traidor": { titulo:"Seu vice-presidente monta uma chapa própria",
+    contexto:"{QUIEN} anda se reunindo com {GRUPO} e nos corredores se diz que ele quer a sua cadeira antes das próximas eleições.",
+    variables:{ QUIEN:["O vice-presidente","O secretário-geral","O tesoureiro"], GRUPO:["dirigentes das torcidas","um empresário da região","ex-presidentes do clube"] },
+    opciones:[
+      { texto:"Afastá-lo da diretoria", sub:"Mão firme, mas faz barulho", msg:"Você o tirou da diretoria. Ficou clara a sua autoridade, e também um novo inimigo." },
+      { texto:"Oferecer uma secretaria com mais poder", sub:"Você o compra, mas sai caro", msg:"Ele aceitou o cargo e baixou o tom. A tesouraria sentiu." },
+      { texto:"Confrontá-lo na próxima assembleia", sub:"Tudo ou nada", ok:{ msg:"Você o deixou sem argumentos diante de todos e a assembleia o aplaudiu." }, mal:{ msg:"O confronto deu errado: você passou por um presidente inseguro." } },
+    ] },
+
+  "ins3_auditoria": { titulo:"Auditoria surpresa no clube",
+    contexto:"Um órgão de controle anunciou uma auditoria sobre {AREA}. {CLIMA}.",
+    variables:{ AREA:["as contas do último ano","os contratos com patrocinadores","as comissões por transferências"], CLIMA:["Os funcionários estão nervosos","A imprensa já pediu os papéis","Os sócios esperam explicações"] },
+    opciones:[
+      { texto:"Entregar tudo imediatamente", sub:"Transparência, custa tempo e dinheiro", msg:"Você entregou tudo dentro do prazo. A auditoria não encontrou nada grave." },
+      { texto:"Pedir uma prorrogação", sub:"Você ganha tempo, levanta suspeitas", msg:"A prorrogação deu fôlego, mas a imprensa falou em «algo a esconder»." },
+      { texto:"Contratar uma auditoria externa", sub:"Caro, pode te salvar", ok:{ msg:"O escritório organizou os papéis e a auditoria terminou sem sobressaltos." }, mal:{ msg:"O escritório achou irregularidades antigas e foi preciso explicá-las em público." } },
+    ] },
+
+  "med3_rumor_falso": { titulo:"Corre um boato falso sobre o clube",
+    contexto:"Uma conta anônima espalhou que {RUMOR}. Nada disso é verdade, mas já circula pelos grupos de mensagens.",
+    variables:{ RUMOR:["o clube venderia sua estrela para pagar uma dívida","o técnico pediria demissão esta semana","a arquibancada popular será fechada por falta de pagamento"] },
+    opciones:[
+      { texto:"Desmentir com um comunicado oficial", sub:"Você corta o boato, mas dá peso a ele", msg:"O comunicado freou o boato, embora alguns dissessem que «alguma coisa havia»." },
+      { texto:"Deixar que se apague sozinho", sub:"Você poupa energia, o boato cresce", msg:"Você se calou e o boato pegou: por dias não se falou de outra coisa." },
+      { texto:"Responder com humor nas redes", sub:"Pode viralizar bem ou mal", ok:{ msg:"Sua resposta com humor viralizou e o boato ficou ridículo." }, mal:{ msg:"A piada pegou mal e te acusaram de não levar o assunto a sério." } },
+    ] },
+
+  "dep3_carta_documento": { titulo:"Notificação extrajudicial de {JUGADOR}",
+    contexto:"O advogado de {JUGADOR} ({JPOS}, nível {JRATING}) enviou uma notificação extrajudicial cobrando {RECLAMO}.",
+    variables:{ RECLAMO:["prêmios atrasados","uma melhora de contrato prometida","o pagamento de direitos de imagem"] },
+    opciones:[
+      { texto:"Pagar o que ele cobra", sub:"O assunto se encerra, custa dinheiro", msg:"Você pagou e {JUGADOR} retirou a reclamação. O vestiário recebeu bem." },
+      { texto:"Negociar um acordo", sub:"Leva tempo e tensão", msg:"Chegaram a um acordo intermediário: ninguém ficou totalmente satisfeito." },
+      { texto:"Ir a juízo", sub:"Alto risco", ok:{ msg:"A justiça te deu razão e a diretoria saiu fortalecida." }, mal:{ msg:"Você perdeu a ação: pagou tudo com custas e {JUGADOR} ficou ressentido." } },
+    ] },
+
+  "dep3_representante": { titulo:"O empresário de {JUGADOR} joga em duas pontas",
+    contexto:"O empresário de {JUGADOR} ({JPOS}) garante que {INTERES} o quer, mas ninguém viu uma proposta por escrito. {NOTA}.",
+    variables:{ INTERES:["um grande do exterior","um clube da liga vizinha","um time milionário do Golfo"], NOTA:["Cheira a blefe, mas você não tem certeza","O que ele quer é melhorar o salário","O jogador parece desconfortável"] },
+    opciones:[
+      { texto:"Aumentar o salário", sub:"Se era blefe, você pagou a mais", msg:"Você aumentou o salário e {JUGADOR} ficou agradecido." },
+      { texto:"Pedir uma proposta formal", sub:"Você testa o blefe", ok:{ msg:"Não havia proposta: o empresário ficou sem graça e ninguém te apressou de novo." }, mal:{ msg:"A proposta era real: {JUGADOR} ficou com vontade de sair e o vestiário se ressentiu." } },
+      { texto:"Ouvir propostas", sub:"Se for real, entra dinheiro", msg:"Você ouviu propostas e concretizou a venda de {JUGADOR}." },
+    ] },
+
+  "hin3_donacion": { titulo:"Um sócio histórico quer fazer uma doação",
+    contexto:"{SOCIO}, sócio há mais de quarenta anos, oferece uma doação ao clube com uma condição: {CONDICION}.",
+    variables:{ SOCIO:["Don Aníbal","Dona Clara","O velho Ferrari"], CONDICION:["que uma arquibancada leve o seu nome","que o hino seja cantado antes de cada jogo","que o clube nunca venda o estádio"] },
+    opciones:[
+      { texto:"Aceitar a condição", sub:"Dinheiro e carinho, mas você fica de mãos atadas", msg:"Você aceitou. A doação chegou e o sócio chorou de emoção na assembleia." },
+      { texto:"Agradecer sem condições", sub:"Você recebe menos, mas fica livre", msg:"Você agradeceu a gentileza e aceitou uma doação menor, sem condições." },
+      { texto:"Negociar outra condição", sub:"Pode dar muito certo", ok:{ msg:"Chegaram a um acordo sobre outra condição: ambos ficaram contentes." }, mal:{ msg:"O sócio se ofendeu e retirou a oferta." } },
+    ] },
 
 });
 
@@ -13470,6 +13686,66 @@ EVENTOS_I18N.fr = Object.assign(EVENTOS_I18N.fr || {}, {
 
 });
 
+/* ===== ev_fr_5.js ===== */
+/* Modèles d’événements de eventos3.js, en français. */
+EVENTOS_I18N.fr = Object.assign(EVENTOS_I18N.fr || {}, {
+
+  "ins3_vice_traidor": { titulo:"Ton vice-président monte sa propre liste",
+    contexto:"{QUIEN} rencontre {GRUPO} et, dans les couloirs, on dit qu’il veut ton fauteuil avant les prochaines élections.",
+    variables:{ QUIEN:["Le vice-président","Le secrétaire général","Le trésorier"], GRUPO:["des responsables de groupes de supporters","un homme d’affaires de la région","d’anciens présidents du club"] },
+    opciones:[
+      { texto:"L’écarter du comité", sub:"Main de fer, mais ça fait du bruit", msg:"Tu l’as écarté du comité. Ton autorité est claire, et un nouvel ennemi aussi." },
+      { texto:"Lui offrir un secrétariat avec plus de pouvoir", sub:"Tu l’achètes, mais ça coûte cher", msg:"Il a accepté le poste et baissé le ton. La trésorerie l’a senti." },
+      { texto:"L’affronter à la prochaine assemblée", sub:"Quitte ou double", ok:{ msg:"Tu l’as laissé sans arguments devant tout le monde et l’assemblée t’a applaudi." }, mal:{ msg:"L’affrontement a mal tourné : tu es apparu comme un président peu sûr de lui." } },
+    ] },
+
+  "ins3_auditoria": { titulo:"Audit surprise au club",
+    contexto:"Un organisme de contrôle a annoncé un audit portant sur {AREA}. {CLIMA}.",
+    variables:{ AREA:["les comptes de l’an dernier","les contrats de sponsoring","les commissions de transfert"], CLIMA:["Le personnel est nerveux","La presse a déjà demandé les documents","Les membres attendent des explications"] },
+    opciones:[
+      { texto:"Tout remettre immédiatement", sub:"Transparence, coûte du temps et de l’argent", msg:"Tu as tout remis dans les temps. L’audit n’a rien trouvé de grave." },
+      { texto:"Demander un délai", sub:"Tu gagnes du temps, tu éveilles les soupçons", msg:"Le délai t’a donné de l’air, mais la presse a parlé de « quelque chose à cacher »." },
+      { texto:"Engager un cabinet comptable externe", sub:"Cher, peut te sauver", ok:{ msg:"Le cabinet a mis les documents en ordre et l’audit s’est terminé sans heurts." }, mal:{ msg:"Le cabinet a trouvé de vieilles irrégularités et il a fallu les expliquer en public." } },
+    ] },
+
+  "med3_rumor_falso": { titulo:"Une fausse rumeur circule sur le club",
+    contexto:"Un compte anonyme a affirmé que {RUMOR}. Rien de cela n’est vrai, mais ça circule déjà dans les groupes de discussion.",
+    variables:{ RUMOR:["le club vendrait sa vedette pour payer une dette","l’entraîneur démissionnerait cette semaine","la tribune populaire fermerait faute de paiements"] },
+    opciones:[
+      { texto:"Démentir par un communiqué officiel", sub:"Tu coupes la rumeur, mais tu lui donnes du poids", msg:"Le communiqué a freiné la rumeur, même si certains ont dit qu’« il y avait quelque chose »." },
+      { texto:"La laisser s’éteindre toute seule", sub:"Tu économises ton énergie, la rumeur grossit", msg:"Tu t’es tu et la rumeur s’est installée : pendant des jours, on n’a parlé que de ça." },
+      { texto:"Répondre avec humour sur les réseaux", sub:"Peut devenir viral en bien ou en mal", ok:{ msg:"Ta réponse pleine d’humour est devenue virale et la rumeur est tombée dans le ridicule." }, mal:{ msg:"La blague est mal passée et on t’a accusé de prendre le sujet à la légère." } },
+    ] },
+
+  "dep3_carta_documento": { titulo:"Mise en demeure de {JUGADOR}",
+    contexto:"L’avocat de {JUGADOR} ({JPOS}, niveau {JRATING}) a envoyé une mise en demeure réclamant {RECLAMO}.",
+    variables:{ RECLAMO:["des primes en retard","une amélioration de contrat promise","le paiement de droits à l’image"] },
+    opciones:[
+      { texto:"Payer ce qu’il réclame", sub:"L’affaire est close, ça coûte de l’argent", msg:"Tu as payé et {JUGADOR} a retiré sa demande. Le vestiaire l’a bien pris." },
+      { texto:"Négocier un accord", sub:"Prend du temps et crée de la tension", msg:"Vous êtes arrivés à un accord intermédiaire : personne n’est tout à fait satisfait." },
+      { texto:"Aller au procès", sub:"Risque élevé", ok:{ msg:"La justice t’a donné raison et la direction en sort renforcée." }, mal:{ msg:"Tu as perdu le procès : tu as tout payé avec les frais et {JUGADOR} est rancunier." } },
+    ] },
+
+  "dep3_representante": { titulo:"L’agent de {JUGADOR} joue sur deux tableaux",
+    contexto:"L’agent de {JUGADOR} ({JPOS}) assure que {INTERES} le veut, mais personne n’a vu d’offre écrite. {NOTA}.",
+    variables:{ INTERES:["un grand club étranger","un club du championnat voisin","un club richissime du Golfe"], NOTA:["Ça sent le bluff, mais tu n’en es pas sûr","Ce qu’il veut, c’est améliorer son salaire","Le joueur semble mal à l’aise"] },
+    opciones:[
+      { texto:"Augmenter son salaire", sub:"Si c’était un bluff, tu as trop payé", msg:"Tu as augmenté son salaire et {JUGADOR} s’est montré reconnaissant." },
+      { texto:"Demander une offre officielle", sub:"Tu testes le bluff", ok:{ msg:"Il n’y avait pas d’offre : l’agent est resté penaud et personne ne t’a plus pressé." }, mal:{ msg:"L’offre était réelle : {JUGADOR} a envie de partir et le vestiaire en a souffert." } },
+      { texto:"Écouter les offres", sub:"Si c’est réel, de l’argent rentre", msg:"Tu as écouté les offres et conclu la vente de {JUGADOR}." },
+    ] },
+
+  "hin3_donacion": { titulo:"Un membre historique veut faire un don",
+    contexto:"{SOCIO}, membre depuis plus de quarante ans, offre un don au club à une condition : {CONDICION}.",
+    variables:{ SOCIO:["Don Aníbal","Doña Clara","Le vieux Ferrari"], CONDICION:["qu’une tribune porte son nom","qu’on chante l’hymne avant chaque match","que le club ne vende jamais le stade"] },
+    opciones:[
+      { texto:"Accepter la condition", sub:"De l’argent et de l’affection, mais tu te lies les mains", msg:"Tu as accepté. Le don est arrivé et le membre a pleuré d’émotion à l’assemblée." },
+      { texto:"Remercier sans condition", sub:"Tu reçois moins, mais tu restes libre", msg:"Tu as remercié pour sa gentillesse et accepté un don plus modeste, sans condition." },
+      { texto:"Négocier une autre condition", sub:"Peut très bien se terminer", ok:{ msg:"Vous vous êtes mis d’accord sur une autre condition : tout le monde est content." }, mal:{ msg:"Le membre s’est vexé et a retiré son offre." } },
+    ] },
+
+});
+
 /* ===== i18n_it.js ===== */
 I18N.it = {
 "app.titulo": "Diventa Dirigente",
@@ -16273,6 +16549,66 @@ EVENTOS_I18N.it = Object.assign(EVENTOS_I18N.it || {}, {
 
 });
 
+/* ===== ev_it_5.js ===== */
+/* Modelli di eventi di eventos3.js, in italiano. */
+EVENTOS_I18N.it = Object.assign(EVENTOS_I18N.it || {}, {
+
+  "ins3_vice_traidor": { titulo:"Il tuo vicepresidente prepara una lista tutta sua",
+    contexto:"{QUIEN} si incontra con {GRUPO} e nei corridoi si dice che voglia la tua poltrona prima delle prossime elezioni.",
+    variables:{ QUIEN:["Il vicepresidente","Il segretario generale","Il tesoriere"], GRUPO:["i capi dei gruppi di tifosi","un imprenditore della zona","ex presidenti del club"] },
+    opciones:[
+      { texto:"Estrometterlo dal consiglio", sub:"Pugno di ferro, ma fa rumore", msg:"Lo hai tolto dal consiglio. La tua autorità è chiara, e anche un nuovo nemico." },
+      { texto:"Offrirgli una segreteria con più potere", sub:"Lo compri, ma costa caro", msg:"Ha accettato l’incarico e ha abbassato i toni. La tesoreria se n’è accorta." },
+      { texto:"Affrontarlo alla prossima assemblea", sub:"O tutto o niente", ok:{ msg:"Lo hai lasciato senza argomenti davanti a tutti e l’assemblea ti ha applaudito." }, mal:{ msg:"Lo scontro è andato male: sei apparso un presidente insicuro." } },
+    ] },
+
+  "ins3_auditoria": { titulo:"Revisione a sorpresa al club",
+    contexto:"Un ente di controllo ha annunciato una revisione su {AREA}. {CLIMA}.",
+    variables:{ AREA:["i conti dell’ultimo anno","i contratti con gli sponsor","le commissioni sui trasferimenti"], CLIMA:["I dipendenti sono nervosi","La stampa ha già chiesto le carte","I soci aspettano spiegazioni"] },
+    opciones:[
+      { texto:"Consegnare tutto subito", sub:"Trasparenza, costa tempo e denaro", msg:"Hai consegnato tutto nei tempi. La revisione non ha trovato nulla di grave." },
+      { texto:"Chiedere una proroga", sub:"Guadagni tempo, alimenti sospetti", msg:"La proroga ti ha dato respiro, ma la stampa ha parlato di «qualcosa da nascondere»." },
+      { texto:"Assumere uno studio contabile esterno", sub:"Costoso, può salvarti", ok:{ msg:"Lo studio ha messo in ordine le carte e la revisione si è chiusa senza scosse." }, mal:{ msg:"Lo studio ha trovato vecchie irregolarità e c’è voluto spiegarle in pubblico." } },
+    ] },
+
+  "med3_rumor_falso": { titulo:"Gira una voce falsa sul club",
+    contexto:"Un account anonimo ha diffuso che {RUMOR}. Niente di tutto ciò è vero, ma circola già nelle chat di gruppo.",
+    variables:{ RUMOR:["il club venderebbe la sua stella per un debito","l’allenatore si dimetterebbe questa settimana","la tribuna popolare chiude per mancanza di pagamenti"] },
+    opciones:[
+      { texto:"Smentire con un comunicato ufficiale", sub:"Tagli la voce, ma le dai peso", msg:"Il comunicato ha frenato la voce, anche se qualcuno ha detto che «qualcosa c’era»." },
+      { texto:"Lasciare che si spenga da sola", sub:"Risparmi energie, la voce cresce", msg:"Hai taciuto e la voce si è radicata: per giorni non si è parlato d’altro." },
+      { texto:"Rispondere con ironia sui social", sub:"Può diventare virale nel bene o nel male", ok:{ msg:"La tua risposta ironica è diventata virale e la voce è apparsa ridicola." }, mal:{ msg:"La battuta è caduta male e ti hanno accusato di prendere il tema alla leggera." } },
+    ] },
+
+  "dep3_carta_documento": { titulo:"Diffida legale di {JUGADOR}",
+    contexto:"L’avvocato di {JUGADOR} ({JPOS}, livello {JRATING}) ha inviato una diffida legale chiedendo {RECLAMO}.",
+    variables:{ RECLAMO:["premi arretrati","un miglioramento di contratto promesso","il pagamento dei diritti d’immagine"] },
+    opciones:[
+      { texto:"Pagare quanto chiede", sub:"Chiudi la questione, costa denaro", msg:"Hai pagato e {JUGADOR} ha ritirato la richiesta. Lo spogliatoio l’ha presa bene." },
+      { texto:"Negoziare un accordo", sub:"Richiede tempo e tensione", msg:"Avete raggiunto un accordo a metà: nessuno è del tutto soddisfatto." },
+      { texto:"Andare in tribunale", sub:"Rischio alto", ok:{ msg:"Il tribunale ti ha dato ragione e la dirigenza ne esce rafforzata." }, mal:{ msg:"Hai perso la causa: hai pagato tutto più le spese e {JUGADOR} è rancoroso." } },
+    ] },
+
+  "dep3_representante": { titulo:"Il procuratore di {JUGADOR} gioca su due tavoli",
+    contexto:"Il procuratore di {JUGADOR} ({JPOS}) assicura che {INTERES} lo vuole, ma nessuno ha visto un’offerta scritta. {NOTA}.",
+    variables:{ INTERES:["un grande club estero","un club del campionato vicino","una squadra miliardaria del Golfo"], NOTA:["Sa di bluff, ma non ne sei sicuro","Quello che vuole è migliorare l’ingaggio","Il giocatore sembra a disagio"] },
+    opciones:[
+      { texto:"Aumentargli lo stipendio", sub:"Se era un bluff, hai pagato troppo", msg:"Gli hai aumentato lo stipendio e {JUGADOR} si è mostrato riconoscente." },
+      { texto:"Chiedere un’offerta formale", sub:"Metti alla prova il bluff", ok:{ msg:"Non c’era nessuna offerta: il procuratore ha fatto una brutta figura e nessuno ti ha più messo fretta." }, mal:{ msg:"L’offerta era vera: {JUGADOR} ha voglia di andarsene e lo spogliatoio ne ha risentito." } },
+      { texto:"Ascoltare le offerte", sub:"Se è vero, entrano soldi", msg:"Hai ascoltato le offerte e hai concluso la cessione di {JUGADOR}." },
+    ] },
+
+  "hin3_donacion": { titulo:"Un socio storico vuole fare una donazione",
+    contexto:"{SOCIO}, socio da più di quarant’anni, offre una donazione al club a una condizione: {CONDICION}.",
+    variables:{ SOCIO:["Don Aníbal","Doña Clara","Il vecchio Ferrari"], CONDICION:["che una tribuna porti il suo nome","che si canti l’inno prima di ogni partita","che il club non venda mai lo stadio"] },
+    opciones:[
+      { texto:"Accettare la condizione", sub:"Denaro e affetto, ma ti leghi le mani", msg:"Hai accettato. La donazione è arrivata e il socio ha pianto di emozione all’assemblea." },
+      { texto:"Ringraziare senza condizioni", sub:"Ricevi meno, ma resti libero", msg:"Hai ringraziato per la gentilezza e accettato una donazione più piccola, senza condizioni." },
+      { texto:"Negoziare un’altra condizione", sub:"Può andare benissimo", ok:{ msg:"Vi siete accordati su un’altra condizione: entrambi contenti." }, mal:{ msg:"Il socio si è offeso e ha ritirato l’offerta." } },
+    ] },
+
+});
+
 /* ===== i18n_extra.js ===== */
 /* ===================== Textos de las funciones nuevas (v3), en los 5 idiomas ===================== */
 (function(){
@@ -16281,10 +16617,10 @@ const D = {};
 D.es = {
   'tema.titulo':'Tema','tema.oscuro':'Oscuro','tema.claro':'Claro','tema.club':'Colores del club',
   'a11y.dalto':'Modo daltónico (símbolos además de color)','a11y.disl':'Tipografía para dislexia','a11y.simple':'Lectura cómoda (más espacio)',
-  'aj.datos':'Datos y partidas','aj.guardados':'Partidas guardadas','aj.exportar':'Exportar partida a un archivo','aj.importar':'Importar partida desde un archivo','aj.borrar':'Borrar todos mis datos','aj.privacidad':'Privacidad','aj.licencias':'Licencias y créditos','aj.pantalla':'Pantalla completa','aj.stats':'Mis estadísticas','aj.tutorial':'Ver el tutorial','aj.atajos':'Atajos de teclado','aj.version':'Versión {v}',
+  'aj.datos':'Mis datos','aj.borrar':'Borrar todos mis datos','aj.privacidad':'Privacidad','aj.licencias':'Licencias y créditos','aj.pantalla':'Pantalla completa','aj.stats':'Mis estadísticas','aj.tutorial':'Ver el tutorial','aj.atajos':'Atajos de teclado','aj.version':'Versión {v}',
   'priv.titulo':'Privacidad',
   'priv.p1':'Este juego funciona en tu navegador. No tiene cuentas, no usa cookies de seguimiento y no envía tus partidas a ningún servidor.',
-  'priv.p2':'Tu partida, tu historial y tus ajustes se guardan solo en este dispositivo (almacenamiento local del navegador). Podés borrarlos cuando quieras desde Ajustes.',
+  'priv.p2':'Ninguna partida se guarda: al cerrar o recargar la página se pierde, y el juego no tiene base de datos. Solo se recuerdan en este dispositivo tus preferencias (idioma, sonido, accesibilidad y tema). Podés borrarlas cuando quieras desde Ajustes.',
   'priv.p3':'Las banderas (flagcdn.com) se piden a ese servicio mientras jugás con conexión; ese sitio puede ver tu dirección IP, como en cualquier página web. El juego no usa Google Fonts ni otros servicios externos: las tipografías son las de tu sistema.',
   'priv.p4':'Si compartís una tarjeta, la imagen sale de tu dispositivo hacia la app que elijas. El juego no mide ni recopila estadísticas de uso.',
   'lic.titulo':'Licencias y créditos',
@@ -16293,13 +16629,10 @@ D.es = {
   'lic.p3':'Banderas: imágenes de flagcdn.com. Los escudos, camisetas y estadios se dibujan con código propio y no reproducen ningún club real.',
   'lic.p4':'Obra de ficción: los nombres de jugadores, clubes y personas son inventados y cualquier parecido con la realidad es casual. No hay afiliación con ligas, clubes ni federaciones.',
   'lic.p5':'Los eventos son sátira y no promueven apuestas, violencia ni discriminación. Si encontrás algo que no corresponde, avisá en el repositorio.',
-  'borrar.titulo':'Borrar mis datos','borrar.conf':'Se borran tu partida, tus guardados, tu historial y tus ajustes de este dispositivo. No se puede deshacer.','borrar.si':'Sí, borrar todo','borrar.no':'Cancelar','borrar.ok':'Datos borrados',
+  'borrar.titulo':'Borrar mis datos','borrar.conf':'Se borran tus preferencias (idioma, sonido, accesibilidad y tema) de este dispositivo. No se puede deshacer.','borrar.si':'Sí, borrar todo','borrar.no':'Cancelar','borrar.ok':'Datos borrados',
   'atajos.titulo':'Atajos de teclado','atajos.1':'1 a 4 — elegir una opción','atajos.2':'Enter — continuar','atajos.3':'T tabla · P plantel · M mercado','atajos.4':'F formación · C club · H historia','atajos.5':'Esc — volver o cerrar','atajos.6':'? — esta ayuda',
-  'slot.titulo':'Partidas guardadas','slot.auto':'Autoguardado','slot.vacio':'Espacio vacío','slot.guardar':'Guardar acá','slot.cargar':'Cargar','slot.borrar':'Borrar','slot.n':'Espacio {n}','slot.info':'{club} · temp. {temp} · evento {n}/{total}','slot.nada':'No hay una partida en curso para guardar.','slot.ok':'Partida guardada','slot.cargada':'Partida cargada',
-  'exp.ok':'Archivo descargado','exp.nada':'No hay una partida para exportar.','imp.ok':'Partida importada','imp.mal':'Ese archivo no es una partida válida.',
-  'dia.titulo':'Desafío del día','dia.desc':'Mismo club y mismo destino para todos · {fecha}','dia.hecho':'Hoy: {titulo} · {score} pts','dia.mejorar':'Probar de nuevo','dia.club':'Con {club}',
-  'seed.titulo':'Reto con código','seed.ph':'Código de partida','seed.jugar':'Jugar con este código','seed.ayuda':'Quien use el mismo código y el mismo club vive los mismos sucesos.','final.codigo':'Código de esta partida: {n}',
-  'stats.titulo':'Mis estadísticas','stats.vacio':'Todavía no cerraste ninguna temporada.','stats.partidas':'Temporadas jugadas','stats.titulos':'Campeonatos','stats.copas':'Copas','stats.mejor':'Mejor puntaje','stats.promedio':'Puntaje promedio','stats.quiebras':'Quiebras','stats.destituciones':'Destituciones','stats.racha':'Mejor racha de títulos','stats.nivel':'Nivel {n}: {nombre}','stats.xp':'{n} puntos de carrera','stats.prox':'Próximo nivel en {n} puntos',
+      'dia.titulo':'Desafío del día','dia.desc':'Mismo club y mismo destino para todos · {fecha}','dia.hecho':'Hoy: {titulo} · {score} pts','dia.mejorar':'Probar de nuevo','dia.club':'Con {club}',
+  'stats.titulo':'Mis estadísticas','stats.vacio':'Todavía no cerraste ninguna temporada en esta visita. Las estadísticas no se guardan: se pierden al cerrar la página.','stats.partidas':'Temporadas jugadas','stats.titulos':'Campeonatos','stats.copas':'Copas','stats.mejor':'Mejor puntaje','stats.promedio':'Puntaje promedio','stats.quiebras':'Quiebras','stats.destituciones':'Destituciones','stats.racha':'Mejor racha de títulos','stats.nivel':'Nivel {n}: {nombre}','stats.xp':'{n} puntos de carrera','stats.prox':'Próximo nivel en {n} puntos',
   'nivel.0':'Pasante','nivel.1':'Vocal','nivel.2':'Tesorero','nivel.3':'Vicepresidente','nivel.4':'Presidente','nivel.5':'Leyenda del club',
   'hist.titulo':'Tu temporada','hist.curva':'Evolución de los indicadores','hist.linea':'Tus decisiones','hist.vacio':'Todavía no tomaste decisiones.','btn.historia':'📈 Historia',
   'tuto.1.t':'Sos el presidente','tuto.1.b':'Una temporada, trece decisiones. Cada una mueve cinco indicadores: gestión, prensa, resultado, caja y vestuario.',
@@ -16308,7 +16641,7 @@ D.es = {
   'tuto.4.t':'Que no te echen','tuto.4.b':'Si la gestión llega a 0 te echan, si la caja se hunde quebrás y si el vestuario se rompe hay motín. ¡Suerte!',
   'tuto.sig':'Siguiente','tuto.saltar':'Saltar','tuto.listo':'¡A jugar!',
   'btn.deshacer':'↩ Deshacer ({n})','undo.ok':'Decisión deshecha',
-  'pwa.instalar':'Instalá el juego en tu pantalla de inicio','pwa.boton':'Instalar','pwa.no':'Ahora no','pwa.nuevo':'Hay una versión nueva: cerrá y abrí el juego para usarla.','off.msg':'Sin conexión · el juego sigue funcionando',
+  'off.msg':'Sin conexión · no recargues la página o perdés la partida',
   'final.historia':'Descargar para historias (9:16)',
   'escudo.enlace':'Copiar enlace de este diseño','escudo.copiado':'Enlace copiado','escudo.recibido':'Abriste un escudo compartido. Podés editarlo.','escudo.deshacer':'↶ Deshacer','escudo.rehacer':'↷ Rehacer',
   'btn.verpartido':'▶ Ver','pm.titulo':'Partido en vivo','pm.saltar':'Saltar al final','pm.cerrar':'Cerrar','pm.min':'{n}′','pm.tac':'Táctica: {tac}',
@@ -16332,7 +16665,7 @@ D.es = {
   'sec.titulo':'Objetivo secundario','sec.caja':'Terminar con más caja que al empezar','sec.prensa':'Cerrar con prensa de 60 o más','sec.vestuario':'Cerrar con vestuario de 60 o más','sec.cantera':'Subir la cantera al nivel 2','sec.copa':'Llegar a semifinales de copa','sec.goleador':'Que un jugador marque 8 goles','sec.si':'✔ Cumplido','sec.no':'✘ Pendiente',
   'fil.buscar':'Buscar jugador','fil.todas':'Todas','fil.orden.rating':'Mejor nivel','fil.orden.edad':'Más joven','fil.orden.nombre':'Nombre','fil.orden.valor':'Valor',
   'cmp.btn':'Comparar','cmp.titulo':'Comparación','cmp.quitar':'Quitar comparación','cmp.nivel':'Nivel','cmp.edad':'Edad','cmp.valor':'Valor','cmp.pos':'Posición','cmp.contrato':'Contrato',
-  'err.generico':'Algo falló, pero tu partida está a salvo. Si se repite, recargá la página.',
+  'err.generico':'Algo falló. Probá seguir jugando: si recargás la página, la partida se pierde.',
   'app.disclaimer':'Obra de ficción y parodia. Todos los nombres de clubes, jugadores y personas son inventados; cualquier parecido con la realidad es casual. Sin afiliación con clubes, ligas ni federaciones. Los escudos son generados.',
   'aj.terminos':'Términos de uso',
   'terms.titulo':'Términos de uso',
@@ -16348,10 +16681,10 @@ D.en = {
   'logro.palabra.t':'A chairman of his word','logro.palabra.d':'Your promises and deals had consequences, and you faced them.',
   'tema.titulo':'Theme','tema.oscuro':'Dark','tema.claro':'Light','tema.club':'Club colours',
   'a11y.dalto':'Colour-blind mode (symbols as well as colour)','a11y.disl':'Dyslexia-friendly font','a11y.simple':'Comfortable reading (more spacing)',
-  'aj.datos':'Data and saves','aj.guardados':'Saved games','aj.exportar':'Export game to a file','aj.importar':'Import game from a file','aj.borrar':'Delete all my data','aj.privacidad':'Privacy','aj.licencias':'Licences and credits','aj.pantalla':'Full screen','aj.stats':'My statistics','aj.tutorial':'Watch the tutorial','aj.atajos':'Keyboard shortcuts','aj.version':'Version {v}',
+  'aj.datos':'My data','aj.borrar':'Delete all my data','aj.privacidad':'Privacy','aj.licencias':'Licences and credits','aj.pantalla':'Full screen','aj.stats':'My statistics','aj.tutorial':'Watch the tutorial','aj.atajos':'Keyboard shortcuts','aj.version':'Version {v}',
   'priv.titulo':'Privacy',
   'priv.p1':'This game runs in your browser. There are no accounts, no tracking cookies and your games are never sent to a server.',
-  'priv.p2':'Your game, history and settings are stored only on this device (the browser’s local storage). You can delete them any time from Settings.',
+  'priv.p2':'No game is saved: closing or reloading the page loses it, and the game has no database. Only your preferences (language, sound, accessibility and theme) are remembered on this device. You can delete them any time from Settings.',
   'priv.p3':'The flags (flagcdn.com) are requested from that service while you play online; that site can see your IP address, as on any web page. The game uses no Google Fonts or other external services: typefaces are your system’s own.',
   'priv.p4':'If you share a card, the image leaves your device for the app you pick. The game does not measure or collect usage statistics.',
   'lic.titulo':'Licences and credits',
@@ -16360,13 +16693,10 @@ D.en = {
   'lic.p3':'Flags: images from flagcdn.com. Crests, kits and stadiums are drawn with the game’s own code and do not reproduce any real club.',
   'lic.p4':'A work of fiction: the names of players, clubs and people are invented and any resemblance to reality is coincidental. There is no affiliation with leagues, clubs or federations.',
   'lic.p5':'Events are satire and do not promote gambling, violence or discrimination. If you find something that does not belong, tell us in the repository.',
-  'borrar.titulo':'Delete my data','borrar.conf':'Your game, saves, history and settings will be erased from this device. This cannot be undone.','borrar.si':'Yes, delete everything','borrar.no':'Cancel','borrar.ok':'Data deleted',
+  'borrar.titulo':'Delete my data','borrar.conf':'Your preferences (language, sound, accessibility and theme) will be erased from this device. This cannot be undone.','borrar.si':'Yes, delete everything','borrar.no':'Cancel','borrar.ok':'Data deleted',
   'atajos.titulo':'Keyboard shortcuts','atajos.1':'1 to 4 — pick an option','atajos.2':'Enter — continue','atajos.3':'T table · P squad · M market','atajos.4':'F formation · C club · H history','atajos.5':'Esc — go back or close','atajos.6':'? — this help',
-  'slot.titulo':'Saved games','slot.auto':'Autosave','slot.vacio':'Empty slot','slot.guardar':'Save here','slot.cargar':'Load','slot.borrar':'Delete','slot.n':'Slot {n}','slot.info':'{club} · season {temp} · event {n}/{total}','slot.nada':'There is no game in progress to save.','slot.ok':'Game saved','slot.cargada':'Game loaded',
-  'exp.ok':'File downloaded','exp.nada':'There is no game to export.','imp.ok':'Game imported','imp.mal':'That file is not a valid game.',
-  'dia.titulo':'Daily challenge','dia.desc':'Same club and same fate for everyone · {fecha}','dia.hecho':'Today: {titulo} · {score} pts','dia.mejorar':'Try again','dia.club':'With {club}',
-  'seed.titulo':'Challenge by code','seed.ph':'Game code','seed.jugar':'Play with this code','seed.ayuda':'Anyone using the same code and the same club lives through the same events.','final.codigo':'This game’s code: {n}',
-  'stats.titulo':'My statistics','stats.vacio':'You have not finished a season yet.','stats.partidas':'Seasons played','stats.titulos':'Championships','stats.copas':'Cups','stats.mejor':'Best score','stats.promedio':'Average score','stats.quiebras':'Bankruptcies','stats.destituciones':'Sackings','stats.racha':'Best title streak','stats.nivel':'Level {n}: {nombre}','stats.xp':'{n} career points','stats.prox':'Next level in {n} points',
+      'dia.titulo':'Daily challenge','dia.desc':'Same club and same fate for everyone · {fecha}','dia.hecho':'Today: {titulo} · {score} pts','dia.mejorar':'Try again','dia.club':'With {club}',
+  'stats.titulo':'My statistics','stats.vacio':'You have not finished a season in this visit yet. Statistics are not saved: they are lost when you close the page.','stats.partidas':'Seasons played','stats.titulos':'Championships','stats.copas':'Cups','stats.mejor':'Best score','stats.promedio':'Average score','stats.quiebras':'Bankruptcies','stats.destituciones':'Sackings','stats.racha':'Best title streak','stats.nivel':'Level {n}: {nombre}','stats.xp':'{n} career points','stats.prox':'Next level in {n} points',
   'nivel.0':'Intern','nivel.1':'Board member','nivel.2':'Treasurer','nivel.3':'Vice-president','nivel.4':'President','nivel.5':'Club legend',
   'hist.titulo':'Your season','hist.curva':'How your indicators moved','hist.linea':'Your decisions','hist.vacio':'You have not made any decisions yet.','btn.historia':'📈 History',
   'tuto.1.t':'You are the chairman','tuto.1.b':'One season, thirteen decisions. Each one moves five indicators: management, press, results, cash and dressing room.',
@@ -16375,7 +16705,7 @@ D.en = {
   'tuto.4.t':'Don’t get sacked','tuto.4.b':'If management hits 0 you are sacked, if cash collapses the club goes bust and if the dressing room breaks there is a mutiny. Good luck!',
   'tuto.sig':'Next','tuto.saltar':'Skip','tuto.listo':'Let’s play!',
   'btn.deshacer':'↩ Undo ({n})','undo.ok':'Decision undone',
-  'pwa.instalar':'Install the game on your home screen','pwa.boton':'Install','pwa.no':'Not now','pwa.nuevo':'A new version is available: close and reopen the game to use it.','off.msg':'Offline · the game keeps working',
+  'off.msg':'Offline · do not reload the page or you will lose the game',
   'final.historia':'Download for stories (9:16)',
   'escudo.enlace':'Copy link to this design','escudo.copiado':'Link copied','escudo.recibido':'You opened a shared crest. You can edit it.','escudo.deshacer':'↶ Undo','escudo.rehacer':'↷ Redo',
   'btn.verpartido':'▶ Watch','pm.titulo':'Live match','pm.saltar':'Skip to the end','pm.cerrar':'Close','pm.min':'{n}′','pm.tac':'Tactic: {tac}',
@@ -16399,7 +16729,7 @@ D.en = {
   'sec.titulo':'Side objective','sec.caja':'Finish with more cash than you started with','sec.prensa':'Finish with press at 60 or more','sec.vestuario':'Finish with dressing room at 60 or more','sec.cantera':'Raise the youth academy to level 2','sec.copa':'Reach the cup semi-finals','sec.goleador':'Have a player score 8 goals','sec.si':'✔ Done','sec.no':'✘ Pending',
   'fil.buscar':'Search player','fil.todas':'All','fil.orden.rating':'Best rating','fil.orden.edad':'Youngest','fil.orden.nombre':'Name','fil.orden.valor':'Value',
   'cmp.btn':'Compare','cmp.titulo':'Comparison','cmp.quitar':'Clear comparison','cmp.nivel':'Rating','cmp.edad':'Age','cmp.valor':'Value','cmp.pos':'Position','cmp.contrato':'Contract',
-  'err.generico':'Something went wrong, but your game is safe. If it keeps happening, reload the page.',
+  'err.generico':'Something went wrong. Try to keep playing: reloading the page loses the current game.',
   'app.disclaimer':'A work of fiction and parody. All club, player and people names are invented; any resemblance to reality is coincidental. No affiliation with clubs, leagues or federations. Crests are generated.',
   'aj.terminos':'Terms of use',
   'terms.titulo':'Terms of use',
@@ -16415,10 +16745,10 @@ D.pt = {
   'logro.palabra.t':'Dirigente de palavra','logro.palabra.d':'Suas promessas e acordos tiveram consequências, e você as enfrentou.',
   'tema.titulo':'Tema','tema.oscuro':'Escuro','tema.claro':'Claro','tema.club':'Cores do clube',
   'a11y.dalto':'Modo daltônico (símbolos além da cor)','a11y.disl':'Fonte para dislexia','a11y.simple':'Leitura confortável (mais espaço)',
-  'aj.datos':'Dados e partidas','aj.guardados':'Partidas salvas','aj.exportar':'Exportar partida para um arquivo','aj.importar':'Importar partida de um arquivo','aj.borrar':'Apagar todos os meus dados','aj.privacidad':'Privacidade','aj.licencias':'Licenças e créditos','aj.pantalla':'Tela cheia','aj.stats':'Minhas estatísticas','aj.tutorial':'Ver o tutorial','aj.atajos':'Atalhos de teclado','aj.version':'Versão {v}',
+  'aj.datos':'Meus dados','aj.borrar':'Apagar todos os meus dados','aj.privacidad':'Privacidade','aj.licencias':'Licenças e créditos','aj.pantalla':'Tela cheia','aj.stats':'Minhas estatísticas','aj.tutorial':'Ver o tutorial','aj.atajos':'Atalhos de teclado','aj.version':'Versão {v}',
   'priv.titulo':'Privacidade',
   'priv.p1':'Este jogo funciona no seu navegador. Não há contas, nem cookies de rastreamento, e suas partidas nunca são enviadas a um servidor.',
-  'priv.p2':'Sua partida, seu histórico e suas configurações ficam salvos apenas neste dispositivo (armazenamento local do navegador). Você pode apagá-los quando quiser em Ajustes.',
+  'priv.p2':'Nenhuma partida é salva: ao fechar ou recarregar a página ela se perde, e o jogo não tem banco de dados. Apenas suas preferências (idioma, som, acessibilidade e tema) ficam lembradas neste dispositivo. Você pode apagá-las quando quiser em Ajustes.',
   'priv.p3':'As bandeiras (flagcdn.com) são pedidas a esse serviço enquanto você joga online; esse site pode ver seu endereço IP, como em qualquer página. O jogo não usa Google Fonts nem outros serviços externos: as fontes são as do seu sistema.',
   'priv.p4':'Se você compartilhar um cartão, a imagem sai do seu dispositivo para o app que escolher. O jogo não mede nem coleta estatísticas de uso.',
   'lic.titulo':'Licenças e créditos',
@@ -16427,13 +16757,10 @@ D.pt = {
   'lic.p3':'Bandeiras: imagens de flagcdn.com. Escudos, camisas e estádios são desenhados com código próprio e não reproduzem nenhum clube real.',
   'lic.p4':'Obra de ficção: os nomes de jogadores, clubes e pessoas são inventados e qualquer semelhança com a realidade é coincidência. Não há afiliação com ligas, clubes ou federações.',
   'lic.p5':'Os eventos são sátira e não promovem apostas, violência nem discriminação. Se encontrar algo inadequado, avise no repositório.',
-  'borrar.titulo':'Apagar meus dados','borrar.conf':'Sua partida, seus salvamentos, seu histórico e suas configurações serão apagados deste dispositivo. Não dá para desfazer.','borrar.si':'Sim, apagar tudo','borrar.no':'Cancelar','borrar.ok':'Dados apagados',
+  'borrar.titulo':'Apagar meus dados','borrar.conf':'Suas preferências (idioma, som, acessibilidade e tema) serão apagadas deste dispositivo. Isso não pode ser desfeito.','borrar.si':'Sim, apagar tudo','borrar.no':'Cancelar','borrar.ok':'Dados apagados',
   'atajos.titulo':'Atalhos de teclado','atajos.1':'1 a 4 — escolher uma opção','atajos.2':'Enter — continuar','atajos.3':'T tabela · P elenco · M mercado','atajos.4':'F formação · C clube · H histórico','atajos.5':'Esc — voltar ou fechar','atajos.6':'? — esta ajuda',
-  'slot.titulo':'Partidas salvas','slot.auto':'Salvamento automático','slot.vacio':'Espaço vazio','slot.guardar':'Salvar aqui','slot.cargar':'Carregar','slot.borrar':'Apagar','slot.n':'Espaço {n}','slot.info':'{club} · temp. {temp} · evento {n}/{total}','slot.nada':'Não há partida em andamento para salvar.','slot.ok':'Partida salva','slot.cargada':'Partida carregada',
-  'exp.ok':'Arquivo baixado','exp.nada':'Não há partida para exportar.','imp.ok':'Partida importada','imp.mal':'Esse arquivo não é uma partida válida.',
-  'dia.titulo':'Desafio do dia','dia.desc':'Mesmo clube e mesmo destino para todos · {fecha}','dia.hecho':'Hoje: {titulo} · {score} pts','dia.mejorar':'Tentar de novo','dia.club':'Com {club}',
-  'seed.titulo':'Desafio com código','seed.ph':'Código da partida','seed.jugar':'Jogar com este código','seed.ayuda':'Quem usar o mesmo código e o mesmo clube vive os mesmos acontecimentos.','final.codigo':'Código desta partida: {n}',
-  'stats.titulo':'Minhas estatísticas','stats.vacio':'Você ainda não terminou nenhuma temporada.','stats.partidas':'Temporadas jogadas','stats.titulos':'Campeonatos','stats.copas':'Copas','stats.mejor':'Melhor pontuação','stats.promedio':'Pontuação média','stats.quiebras':'Falências','stats.destituciones':'Demissões','stats.racha':'Melhor sequência de títulos','stats.nivel':'Nível {n}: {nombre}','stats.xp':'{n} pontos de carreira','stats.prox':'Próximo nível em {n} pontos',
+      'dia.titulo':'Desafio do dia','dia.desc':'Mesmo clube e mesmo destino para todos · {fecha}','dia.hecho':'Hoje: {titulo} · {score} pts','dia.mejorar':'Tentar de novo','dia.club':'Com {club}',
+  'stats.titulo':'Minhas estatísticas','stats.vacio':'Você ainda não terminou nenhuma temporada nesta visita. As estatísticas não são salvas: somem ao fechar a página.','stats.partidas':'Temporadas jogadas','stats.titulos':'Campeonatos','stats.copas':'Copas','stats.mejor':'Melhor pontuação','stats.promedio':'Pontuação média','stats.quiebras':'Falências','stats.destituciones':'Demissões','stats.racha':'Melhor sequência de títulos','stats.nivel':'Nível {n}: {nombre}','stats.xp':'{n} pontos de carreira','stats.prox':'Próximo nível em {n} pontos',
   'nivel.0':'Estagiário','nivel.1':'Conselheiro','nivel.2':'Tesoureiro','nivel.3':'Vice-presidente','nivel.4':'Presidente','nivel.5':'Lenda do clube',
   'hist.titulo':'Sua temporada','hist.curva':'Evolução dos indicadores','hist.linea':'Suas decisões','hist.vacio':'Você ainda não tomou decisões.','btn.historia':'📈 Histórico',
   'tuto.1.t':'Você é o presidente','tuto.1.b':'Uma temporada, treze decisões. Cada uma move cinco indicadores: gestão, imprensa, resultado, caixa e vestiário.',
@@ -16442,7 +16769,7 @@ D.pt = {
   'tuto.4.t':'Não seja demitido','tuto.4.b':'Se a gestão chegar a 0 você é demitido, se o caixa afundar o clube quebra e se o vestiário rachar há motim. Boa sorte!',
   'tuto.sig':'Próximo','tuto.saltar':'Pular','tuto.listo':'Vamos jogar!',
   'btn.deshacer':'↩ Desfazer ({n})','undo.ok':'Decisão desfeita',
-  'pwa.instalar':'Instale o jogo na tela inicial','pwa.boton':'Instalar','pwa.no':'Agora não','pwa.nuevo':'Há uma versão nova: feche e abra o jogo para usá-la.','off.msg':'Sem conexão · o jogo continua funcionando',
+  'off.msg':'Sem conexão · não recarregue a página ou perderá a partida',
   'final.historia':'Baixar para stories (9:16)',
   'escudo.enlace':'Copiar link deste desenho','escudo.copiado':'Link copiado','escudo.recibido':'Você abriu um escudo compartilhado. Pode editá-lo.','escudo.deshacer':'↶ Desfazer','escudo.rehacer':'↷ Refazer',
   'btn.verpartido':'▶ Ver','pm.titulo':'Jogo ao vivo','pm.saltar':'Pular para o final','pm.cerrar':'Fechar','pm.min':'{n}′','pm.tac':'Tática: {tac}',
@@ -16466,7 +16793,7 @@ D.pt = {
   'sec.titulo':'Objetivo secundário','sec.caja':'Terminar com mais caixa do que no início','sec.prensa':'Fechar com imprensa 60 ou mais','sec.vestuario':'Fechar com vestiário 60 ou mais','sec.cantera':'Subir a base ao nível 2','sec.copa':'Chegar às semifinais da copa','sec.goleador':'Ter um jogador com 8 gols','sec.si':'✔ Cumprido','sec.no':'✘ Pendente',
   'fil.buscar':'Buscar jogador','fil.todas':'Todas','fil.orden.rating':'Melhor nível','fil.orden.edad':'Mais jovem','fil.orden.nombre':'Nome','fil.orden.valor':'Valor',
   'cmp.btn':'Comparar','cmp.titulo':'Comparação','cmp.quitar':'Limpar comparação','cmp.nivel':'Nível','cmp.edad':'Idade','cmp.valor':'Valor','cmp.pos':'Posição','cmp.contrato':'Contrato',
-  'err.generico':'Algo deu errado, mas sua partida está a salvo. Se repetir, recarregue a página.',
+  'err.generico':'Algo deu errado. Tente continuar jogando: recarregar a página faz perder a partida.',
   'app.disclaimer':'Obra de ficção e paródia. Todos os nomes de clubes, jogadores e pessoas são inventados; qualquer semelhança com a realidade é coincidência. Sem afiliação com clubes, ligas ou federações. Os escudos são gerados.',
   'aj.terminos':'Termos de uso',
   'terms.titulo':'Termos de uso',
@@ -16482,10 +16809,10 @@ D.fr = {
   'logro.palabra.t':'Dirigeant de parole','logro.palabra.d':'Tes promesses et accords ont eu des conséquences, et tu les as assumées.',
   'tema.titulo':'Thème','tema.oscuro':'Sombre','tema.claro':'Clair','tema.club':'Couleurs du club',
   'a11y.dalto':'Mode daltonien (symboles en plus de la couleur)','a11y.disl':'Police pour la dyslexie','a11y.simple':'Lecture confortable (plus d’espace)',
-  'aj.datos':'Données et parties','aj.guardados':'Parties sauvegardées','aj.exportar':'Exporter la partie dans un fichier','aj.importar':'Importer une partie depuis un fichier','aj.borrar':'Effacer toutes mes données','aj.privacidad':'Confidentialité','aj.licencias':'Licences et crédits','aj.pantalla':'Plein écran','aj.stats':'Mes statistiques','aj.tutorial':'Voir le tutoriel','aj.atajos':'Raccourcis clavier','aj.version':'Version {v}',
+  'aj.datos':'Mes données','aj.borrar':'Effacer toutes mes données','aj.privacidad':'Confidentialité','aj.licencias':'Licences et crédits','aj.pantalla':'Plein écran','aj.stats':'Mes statistiques','aj.tutorial':'Voir le tutoriel','aj.atajos':'Raccourcis clavier','aj.version':'Version {v}',
   'priv.titulo':'Confidentialité',
   'priv.p1':'Ce jeu fonctionne dans votre navigateur. Pas de compte, pas de cookies de suivi, et vos parties ne sont jamais envoyées à un serveur.',
-  'priv.p2':'Votre partie, votre historique et vos réglages sont enregistrés uniquement sur cet appareil (stockage local du navigateur). Vous pouvez les effacer à tout moment dans les Réglages.',
+  'priv.p2':'Aucune partie n’est sauvegardée : fermer ou recharger la page la fait disparaître, et le jeu n’a pas de base de données. Seules vos préférences (langue, son, accessibilité et thème) sont retenues sur cet appareil. Vous pouvez les effacer à tout moment dans Réglages.',
   'priv.p3':'Les drapeaux (flagcdn.com) sont demandés à ce service quand vous jouez en ligne ; ce site peut voir votre adresse IP, comme sur toute page web. Le jeu n’utilise ni Google Fonts ni d’autres services externes : les polices sont celles de votre système.',
   'priv.p4':'Si vous partagez une carte, l’image quitte votre appareil vers l’appli que vous choisissez. Le jeu ne mesure ni ne collecte de statistiques d’usage.',
   'lic.titulo':'Licences et crédits',
@@ -16494,24 +16821,21 @@ D.fr = {
   'lic.p3':'Drapeaux : images de flagcdn.com. Les écussons, maillots et stades sont dessinés avec du code maison et ne reproduisent aucun club réel.',
   'lic.p4':'Œuvre de fiction : les noms de joueurs, de clubs et de personnes sont inventés et toute ressemblance avec la réalité est fortuite. Aucune affiliation avec des ligues, clubs ou fédérations.',
   'lic.p5':'Les événements sont de la satire et ne font la promotion ni des paris, ni de la violence, ni de la discrimination. Si quelque chose ne va pas, signalez-le dans le dépôt.',
-  'borrar.titulo':'Effacer mes données','borrar.conf':'Votre partie, vos sauvegardes, votre historique et vos réglages seront effacés de cet appareil. Action irréversible.','borrar.si':'Oui, tout effacer','borrar.no':'Annuler','borrar.ok':'Données effacées',
+  'borrar.titulo':'Effacer mes données','borrar.conf':'Vos préférences (langue, son, accessibilité et thème) seront effacées de cet appareil. Cette action est irréversible.','borrar.si':'Oui, tout effacer','borrar.no':'Annuler','borrar.ok':'Données effacées',
   'atajos.titulo':'Raccourcis clavier','atajos.1':'1 à 4 — choisir une option','atajos.2':'Entrée — continuer','atajos.3':'T classement · P effectif · M marché','atajos.4':'F composition · C club · H historique','atajos.5':'Échap — retour ou fermer','atajos.6':'? — cette aide',
-  'slot.titulo':'Parties sauvegardées','slot.auto':'Sauvegarde auto','slot.vacio':'Emplacement vide','slot.guardar':'Sauvegarder ici','slot.cargar':'Charger','slot.borrar':'Effacer','slot.n':'Emplacement {n}','slot.info':'{club} · saison {temp} · événement {n}/{total}','slot.nada':'Aucune partie en cours à sauvegarder.','slot.ok':'Partie sauvegardée','slot.cargada':'Partie chargée',
-  'exp.ok':'Fichier téléchargé','exp.nada':'Aucune partie à exporter.','imp.ok':'Partie importée','imp.mal':'Ce fichier n’est pas une partie valide.',
-  'dia.titulo':'Défi du jour','dia.desc':'Même club et même destin pour tous · {fecha}','dia.hecho':'Aujourd’hui : {titulo} · {score} pts','dia.mejorar':'Réessayer','dia.club':'Avec {club}',
-  'seed.titulo':'Défi par code','seed.ph':'Code de partie','seed.jugar':'Jouer avec ce code','seed.ayuda':'Avec le même code et le même club, on vit les mêmes événements.','final.codigo':'Code de cette partie : {n}',
-  'stats.titulo':'Mes statistiques','stats.vacio':'Vous n’avez pas encore terminé de saison.','stats.partidas':'Saisons jouées','stats.titulos':'Championnats','stats.copas':'Coupes','stats.mejor':'Meilleur score','stats.promedio':'Score moyen','stats.quiebras':'Faillites','stats.destituciones':'Limogeages','stats.racha':'Meilleure série de titres','stats.nivel':'Niveau {n} : {nombre}','stats.xp':'{n} points de carrière','stats.prox':'Niveau suivant dans {n} points',
+      'dia.titulo':'Défi du jour','dia.desc':'Même club et même destin pour tous · {fecha}','dia.hecho':'Aujourd’hui : {titulo} · {score} pts','dia.mejorar':'Réessayer','dia.club':'Avec {club}',
+  'stats.titulo':'Mes statistiques','stats.vacio':'Tu n’as pas encore terminé de saison pendant cette visite. Les statistiques ne sont pas sauvegardées : elles disparaissent à la fermeture de la page.','stats.partidas':'Saisons jouées','stats.titulos':'Championnats','stats.copas':'Coupes','stats.mejor':'Meilleur score','stats.promedio':'Score moyen','stats.quiebras':'Faillites','stats.destituciones':'Limogeages','stats.racha':'Meilleure série de titres','stats.nivel':'Niveau {n} : {nombre}','stats.xp':'{n} points de carrière','stats.prox':'Niveau suivant dans {n} points',
   'nivel.0':'Stagiaire','nivel.1':'Administrateur','nivel.2':'Trésorier','nivel.3':'Vice-président','nivel.4':'Président','nivel.5':'Légende du club',
-  'hist.titulo':'Votre saison','hist.curva':'Évolution des indicateurs','hist.linea':'Vos décisions','hist.vacio':'Vous n’avez pas encore pris de décision.','btn.historia':'📈 Historique',
-  'tuto.1.t':'Vous êtes le président','tuto.1.b':'Une saison, treize décisions. Chacune fait bouger cinq indicateurs : gestion, presse, résultats, caisse et vestiaire.',
-  'tuto.2.t':'Choisissez bien','tuto.2.b':'Touchez une option ou utilisez les touches 1 à 4. Certaines sont risquées : le résultat peut s’inverser.',
-  'tuto.3.t':'Montez votre équipe','tuto.3.b':'Recrutez, vendez, changez la composition et la tactique. De vrais matchs se jouent entre les décisions.',
-  'tuto.4.t':'Ne vous faites pas virer','tuto.4.b':'Si la gestion tombe à 0 vous êtes limogé, si la caisse s’effondre le club fait faillite et si le vestiaire craque, c’est la mutinerie. Bonne chance !',
+  'hist.titulo':'Ta saison','hist.curva':'Évolution des indicateurs','hist.linea':'Tes décisions','hist.vacio':'Tu n’as pas encore pris de décision.','btn.historia':'📈 Historique',
+  'tuto.1.t':'Tu es le président','tuto.1.b':'Une saison, treize décisions. Chacune fait bouger cinq indicateurs : gestion, presse, résultats, caisse et vestiaire.',
+  'tuto.2.t':'Choisis bien','tuto.2.b':'Touche une option ou utilise les touches 1 à 4. Certaines sont risquées : le résultat peut s’inverser.',
+  'tuto.3.t':'Monte ton équipe','tuto.3.b':'Recrute, vends, change la composition et la tactique. De vrais matchs se jouent entre les décisions.',
+  'tuto.4.t':'Ne te fais pas virer','tuto.4.b':'Si la gestion tombe à 0 tu es limogé, si la caisse s’effondre le club fait faillite et si le vestiaire craque, c’est la mutinerie. Bonne chance !',
   'tuto.sig':'Suivant','tuto.saltar':'Passer','tuto.listo':'On joue !',
   'btn.deshacer':'↩ Annuler ({n})','undo.ok':'Décision annulée',
-  'pwa.instalar':'Installez le jeu sur votre écran d’accueil','pwa.boton':'Installer','pwa.no':'Plus tard','pwa.nuevo':'Une nouvelle version est disponible : fermez et rouvrez le jeu pour l’utiliser.','off.msg':'Hors ligne · le jeu continue de fonctionner',
+  'off.msg':'Hors ligne · ne recharge pas la page ou tu perdras la partie',
   'final.historia':'Télécharger pour les stories (9:16)',
-  'escudo.enlace':'Copier le lien de ce design','escudo.copiado':'Lien copié','escudo.recibido':'Vous avez ouvert un écusson partagé. Vous pouvez le modifier.','escudo.deshacer':'↶ Annuler','escudo.rehacer':'↷ Rétablir',
+  'escudo.enlace':'Copier le lien de ce design','escudo.copiado':'Lien copié','escudo.recibido':'Tu as ouvert un écusson partagé. Tu peux le modifier.','escudo.deshacer':'↶ Annuler','escudo.rehacer':'↷ Rétablir',
   'btn.verpartido':'▶ Voir','pm.titulo':'Match en direct','pm.saltar':'Aller à la fin','pm.cerrar':'Fermer','pm.min':'{n}′','pm.tac':'Tactique : {tac}',
   'pm.inicio':'Coup d’envoi : {club} contre {rival}.','pm.clasico':'C’est le derby ! Toute la ville ne parle que de ça.','pm.medio':'Fin de la première mi-temps.','pm.fin':'Fin du match : {club} {gf} - {ga} {rival}.','pm.pen':'Tirs au but : {a}-{b}.',
   'pm.tac.presion':'Pressing haut de {club} : on récupère et on attaque sans arrêt.','pm.tac.contra':'{club} attend derrière et joue la contre-attaque.','pm.tac.pelota':'{club} compte sur les coups de pied arrêtés.','pm.tac.equilibrada':'{club} commence sans prendre de risques.',
@@ -16526,14 +16850,14 @@ D.fr = {
   'pm.lesion.0':'{jugador} est touché ; le médecin entre.','pm.lesion.1':'{jugador} sort en grimaçant. Inquiétant.','pm.lesion.2':'{jugador} se tient la cuisse et demande à sortir.',
   'tac.titulo':'Tactique de l’équipe','tac.equilibrada':'Équilibrée','tac.presion':'Pressing haut','tac.contra':'Contre-attaque','tac.pelota':'Coups de pied arrêtés',
   'tac.equilibrada.d':'Jeu tranquille, sans surprise.','tac.presion.d':'Plus de buts pour et contre, et plus de blessures.','tac.contra.d':'Peu de buts, défense solide et moins de blessures.','tac.pelota.d':'Les défenseurs ont leur chance de marquer.',
-  'tac.nota':'La tactique change la façon de jouer les matchs (buts, buteurs, blessures), pas les points de votre équipe.',
+  'tac.nota':'La tactique change la façon de jouer les matchs (buts, buteurs, blessures), pas les points de ton équipe.',
   'les.nota':'🤕 {jugador} se blesse : absent {n} journées.','les.nota.entra':'🤕 {jugador} se blesse (absent {n} journées). {suplente} entre.','les.badge':'🤕 Blessé · {n}',
   'liga.div.1':'Première division','liga.div.2':'Deuxième division','liga.div.texto':'Division : {div}','zona.ascenso':'⬆ Zone de promotion',
-  'div.sube':'🎉 Vous montez ! Retour en première division.','div.baja':'📉 Relégué en deuxième division : moins de revenus et des rivaux plus faibles.','div.aviso.baja':'À cette place, le club serait relégué.','div.aviso.sube':'À cette place, le club serait promu.',
+  'div.sube':'🎉 Tu montes ! Retour en première division.','div.baja':'📉 Relégué en deuxième division : moins de revenus et des rivaux plus faibles.','div.aviso.baja':'À cette place, le club serait relégué.','div.aviso.sube':'À cette place, le club serait promu.',
   'sec.titulo':'Objectif secondaire','sec.caja':'Finir avec plus de caisse qu’au départ','sec.prensa':'Finir avec la presse à 60 ou plus','sec.vestuario':'Finir avec le vestiaire à 60 ou plus','sec.cantera':'Monter le centre de formation au niveau 2','sec.copa':'Atteindre les demi-finales de la coupe','sec.goleador':'Un joueur qui marque 8 buts','sec.si':'✔ Atteint','sec.no':'✘ En attente',
   'fil.buscar':'Chercher un joueur','fil.todas':'Toutes','fil.orden.rating':'Meilleur niveau','fil.orden.edad':'Plus jeune','fil.orden.nombre':'Nom','fil.orden.valor':'Valeur',
   'cmp.btn':'Comparer','cmp.titulo':'Comparaison','cmp.quitar':'Effacer la comparaison','cmp.nivel':'Niveau','cmp.edad':'Âge','cmp.valor':'Valeur','cmp.pos':'Poste','cmp.contrato':'Contrat',
-  'err.generico':'Un problème est survenu, mais votre partie est en sécurité. Si cela se répète, rechargez la page.',
+  'err.generico':'Un problème est survenu. Essaie de continuer : recharger la page fait perdre la partie.',
   'app.disclaimer':'Œuvre de fiction et parodie. Tous les noms de clubs, joueurs et personnes sont inventés ; toute ressemblance avec la réalité est fortuite. Aucune affiliation avec des clubs, ligues ou fédérations. Les écussons sont générés.',
   'aj.terminos':'Conditions d’utilisation',
   'terms.titulo':'Conditions d’utilisation',
@@ -16549,10 +16873,10 @@ D.it = {
   'logro.palabra.t':'Dirigente di parola','logro.palabra.d':'Le tue promesse e i tuoi accordi hanno avuto conseguenze, e le hai affrontate.',
   'tema.titulo':'Tema','tema.oscuro':'Scuro','tema.claro':'Chiaro','tema.club':'Colori del club',
   'a11y.dalto':'Modalità daltonici (simboli oltre al colore)','a11y.disl':'Font per la dislessia','a11y.simple':'Lettura comoda (più spazio)',
-  'aj.datos':'Dati e partite','aj.guardados':'Partite salvate','aj.exportar':'Esporta la partita in un file','aj.importar':'Importa una partita da un file','aj.borrar':'Cancella tutti i miei dati','aj.privacidad':'Privacy','aj.licencias':'Licenze e crediti','aj.pantalla':'Schermo intero','aj.stats':'Le mie statistiche','aj.tutorial':'Guarda il tutorial','aj.atajos':'Scorciatoie da tastiera','aj.version':'Versione {v}',
+  'aj.datos':'I miei dati','aj.borrar':'Cancella tutti i miei dati','aj.privacidad':'Privacy','aj.licencias':'Licenze e crediti','aj.pantalla':'Schermo intero','aj.stats':'Le mie statistiche','aj.tutorial':'Guarda il tutorial','aj.atajos':'Scorciatoie da tastiera','aj.version':'Versione {v}',
   'priv.titulo':'Privacy',
   'priv.p1':'Questo gioco funziona nel tuo browser. Niente account, niente cookie di tracciamento e le tue partite non vengono mai inviate a un server.',
-  'priv.p2':'La tua partita, la cronologia e le impostazioni sono salvate solo su questo dispositivo (archivio locale del browser). Puoi cancellarle quando vuoi dalle Impostazioni.',
+  'priv.p2':'Nessuna partita viene salvata: chiudendo o ricaricando la pagina si perde, e il gioco non ha un database. Solo le tue preferenze (lingua, audio, accessibilità e tema) restano su questo dispositivo. Puoi cancellarle quando vuoi da Impostazioni.',
   'priv.p3':'Le bandiere (flagcdn.com) vengono richieste a quel servizio mentre giochi online; quel sito può vedere il tuo indirizzo IP, come in qualsiasi pagina web. Il gioco non usa Google Fonts né altri servizi esterni: i caratteri sono quelli del tuo sistema.',
   'priv.p4':'Se condividi una cartolina, l’immagine esce dal tuo dispositivo verso l’app che scegli. Il gioco non misura né raccoglie statistiche d’uso.',
   'lic.titulo':'Licenze e crediti',
@@ -16561,13 +16885,10 @@ D.it = {
   'lic.p3':'Bandiere: immagini da flagcdn.com. Stemmi, maglie e stadi sono disegnati con codice proprio e non riproducono nessun club reale.',
   'lic.p4':'Opera di fantasia: i nomi di giocatori, club e persone sono inventati e ogni somiglianza con la realtà è casuale. Nessuna affiliazione con leghe, club o federazioni.',
   'lic.p5':'Gli eventi sono satira e non promuovono scommesse, violenza né discriminazione. Se trovi qualcosa fuori posto, segnalalo nel repository.',
-  'borrar.titulo':'Cancella i miei dati','borrar.conf':'Partita, salvataggi, cronologia e impostazioni verranno cancellati da questo dispositivo. Non si può annullare.','borrar.si':'Sì, cancella tutto','borrar.no':'Annulla','borrar.ok':'Dati cancellati',
+  'borrar.titulo':'Cancella i miei dati','borrar.conf':'Le tue preferenze (lingua, audio, accessibilità e tema) verranno cancellate da questo dispositivo. L’azione non si può annullare.','borrar.si':'Sì, cancella tutto','borrar.no':'Annulla','borrar.ok':'Dati cancellati',
   'atajos.titulo':'Scorciatoie da tastiera','atajos.1':'Da 1 a 4 — scegli un’opzione','atajos.2':'Invio — continua','atajos.3':'T classifica · P rosa · M mercato','atajos.4':'F formazione · C club · H cronologia','atajos.5':'Esc — indietro o chiudi','atajos.6':'? — questo aiuto',
-  'slot.titulo':'Partite salvate','slot.auto':'Salvataggio automatico','slot.vacio':'Slot vuoto','slot.guardar':'Salva qui','slot.cargar':'Carica','slot.borrar':'Elimina','slot.n':'Slot {n}','slot.info':'{club} · stagione {temp} · evento {n}/{total}','slot.nada':'Nessuna partita in corso da salvare.','slot.ok':'Partita salvata','slot.cargada':'Partita caricata',
-  'exp.ok':'File scaricato','exp.nada':'Nessuna partita da esportare.','imp.ok':'Partita importata','imp.mal':'Quel file non è una partita valida.',
-  'dia.titulo':'Sfida del giorno','dia.desc':'Stesso club e stesso destino per tutti · {fecha}','dia.hecho':'Oggi: {titulo} · {score} pt','dia.mejorar':'Riprova','dia.club':'Con {club}',
-  'seed.titulo':'Sfida con codice','seed.ph':'Codice partita','seed.jugar':'Gioca con questo codice','seed.ayuda':'Chi usa lo stesso codice e lo stesso club vive gli stessi eventi.','final.codigo':'Codice di questa partita: {n}',
-  'stats.titulo':'Le mie statistiche','stats.vacio':'Non hai ancora concluso nessuna stagione.','stats.partidas':'Stagioni giocate','stats.titulos':'Campionati','stats.copas':'Coppe','stats.mejor':'Miglior punteggio','stats.promedio':'Punteggio medio','stats.quiebras':'Fallimenti','stats.destituciones':'Esoneri','stats.racha':'Miglior serie di titoli','stats.nivel':'Livello {n}: {nombre}','stats.xp':'{n} punti carriera','stats.prox':'Prossimo livello tra {n} punti',
+      'dia.titulo':'Sfida del giorno','dia.desc':'Stesso club e stesso destino per tutti · {fecha}','dia.hecho':'Oggi: {titulo} · {score} pt','dia.mejorar':'Riprova','dia.club':'Con {club}',
+  'stats.titulo':'Le mie statistiche','stats.vacio':'Non hai ancora concluso nessuna stagione in questa visita. Le statistiche non vengono salvate: si perdono chiudendo la pagina.','stats.partidas':'Stagioni giocate','stats.titulos':'Campionati','stats.copas':'Coppe','stats.mejor':'Miglior punteggio','stats.promedio':'Punteggio medio','stats.quiebras':'Fallimenti','stats.destituciones':'Esoneri','stats.racha':'Miglior serie di titoli','stats.nivel':'Livello {n}: {nombre}','stats.xp':'{n} punti carriera','stats.prox':'Prossimo livello tra {n} punti',
   'nivel.0':'Stagista','nivel.1':'Consigliere','nivel.2':'Tesoriere','nivel.3':'Vicepresidente','nivel.4':'Presidente','nivel.5':'Leggenda del club',
   'hist.titulo':'La tua stagione','hist.curva':'Andamento degli indicatori','hist.linea':'Le tue decisioni','hist.vacio':'Non hai ancora preso decisioni.','btn.historia':'📈 Cronologia',
   'tuto.1.t':'Sei il presidente','tuto.1.b':'Una stagione, tredici decisioni. Ognuna muove cinque indicatori: gestione, stampa, risultati, cassa e spogliatoio.',
@@ -16576,7 +16897,7 @@ D.it = {
   'tuto.4.t':'Non farti esonerare','tuto.4.b':'Se la gestione arriva a 0 sei esonerato, se la cassa crolla il club fallisce e se lo spogliatoio salta c’è l’ammutinamento. Buona fortuna!',
   'tuto.sig':'Avanti','tuto.saltar':'Salta','tuto.listo':'Si gioca!',
   'btn.deshacer':'↩ Annulla ({n})','undo.ok':'Decisione annullata',
-  'pwa.instalar':'Installa il gioco nella schermata iniziale','pwa.boton':'Installa','pwa.no':'Non ora','pwa.nuevo':'È disponibile una nuova versione: chiudi e riapri il gioco per usarla.','off.msg':'Offline · il gioco continua a funzionare',
+  'off.msg':'Senza connessione · non ricaricare la pagina o perderai la partita',
   'final.historia':'Scarica per le storie (9:16)',
   'escudo.enlace':'Copia il link di questo disegno','escudo.copiado':'Link copiato','escudo.recibido':'Hai aperto uno stemma condiviso. Puoi modificarlo.','escudo.deshacer':'↶ Annulla','escudo.rehacer':'↷ Ripeti',
   'btn.verpartido':'▶ Guarda','pm.titulo':'Partita in diretta','pm.saltar':'Vai alla fine','pm.cerrar':'Chiudi','pm.min':'{n}′','pm.tac':'Tattica: {tac}',
@@ -16600,7 +16921,7 @@ D.it = {
   'sec.titulo':'Obiettivo secondario','sec.caja':'Chiudere con più cassa rispetto all’inizio','sec.prensa':'Chiudere con la stampa a 60 o più','sec.vestuario':'Chiudere con lo spogliatoio a 60 o più','sec.cantera':'Portare il vivaio al livello 2','sec.copa':'Arrivare alle semifinali di coppa','sec.goleador':'Un giocatore con 8 gol','sec.si':'✔ Raggiunto','sec.no':'✘ In sospeso',
   'fil.buscar':'Cerca giocatore','fil.todas':'Tutti','fil.orden.rating':'Miglior livello','fil.orden.edad':'Più giovane','fil.orden.nombre':'Nome','fil.orden.valor':'Valore',
   'cmp.btn':'Confronta','cmp.titulo':'Confronto','cmp.quitar':'Cancella confronto','cmp.nivel':'Livello','cmp.edad':'Età','cmp.valor':'Valore','cmp.pos':'Ruolo','cmp.contrato':'Contratto',
-  'err.generico':'Qualcosa è andato storto, ma la tua partita è al sicuro. Se si ripete, ricarica la pagina.',
+  'err.generico':'Qualcosa è andato storto. Prova a continuare: ricaricando la pagina la partita si perde.',
   'app.disclaimer':'Opera di fantasia e parodia. Tutti i nomi di club, giocatori e persone sono inventati; ogni somiglianza con la realtà è casuale. Nessuna affiliazione con club, leghe o federazioni. Gli stemmi sono generati.',
   'aj.terminos':'Termini di utilizzo',
   'terms.titulo':'Termini di utilizzo',
@@ -16750,6 +17071,7 @@ function iniciarPartida(clubData, seed){
   };
   state.club.crest = { ...clubData.crest, nombre: clubData.crest.nombre || null };
   insertarClasicos();
+  if(typeof alIniciarPartida === 'function') alIniciarPartida();
   ui.mercado = []; ui.slotAbierto = null; ui.sponsors = null; ui.sugerencias = null;
   ui.dts = generarDTs(state.rng, state.club);
   ui.screen = 'dt';
@@ -16836,6 +17158,7 @@ function aplicarOpcion(op, ev, ctx){
     if(d.gestion < 0) d.gestion = Math.round(d.gestion * 1.25);
     if(d.prensa < 0) d.prensa = Math.round(d.prensa * 1.25);
   }
+  if(typeof ajusteReglas === 'function') ajusteReglas(d);
   if(d.vestuario == null) d.vestuario = derivarVestuario(d, ev, op, r, ctx);
   if(ev.cat === 'deportivo'){
     if(state.stats.vestuario < 15){ d.resultado -= 4; notas.push(t('nota.vestLlamas')); }
@@ -16888,6 +17211,8 @@ function aplicarOpcion(op, ev, ctx){
   const ing = ingresoPorEvento();
   d.caja += ing; notas.push(t('nota.socios', { n: fmtCaja(ing) }));
   if(dt){ d.caja -= dt.sueldo; notas.push(t('nota.sueldo', { n: fmtCaja(dt.sueldo) })); }
+  const inte = typeof interesDeuda === 'function' ? interesDeuda() : 0;
+  if(inte){ d.caja -= inte; notas.push(t('nota.interes', { n: fmtCaja(inte) })); }
   const cuota = state.estadio.cuota;
   if(cuota === 'premium' && state.stats.resultado + d.resultado < 6){ d.gestion -= 1; notas.push(t('nota.cuotaPremium')); }
   if(cuota === 'popular' && state.idx % 2 === 1 && state.stats.resultado + d.resultado >= 0){ d.gestion += 1; notas.push(t('nota.cuotaPopular')); }
@@ -16940,10 +17265,11 @@ function elegirOpcion(i){
     const a = autos.find(([f, cond]) => cond && !state.flags[f]);
     if(a){ state.flags[a[0]] = true; insertarEncadenado(a[0]); }
   }
-  if(state.stats.gestion <= 0) state.fin = 'destituido';
+  if(typeof alElegirOpcion === 'function') alElegirOpcion(ev, res);
+  if(state.reto === 'relajado'){ /* sin destitucion ni quiebra */ }
+  else if(state.stats.gestion <= 0) state.fin = 'destituido';
   else if(state.stats.caja <= -250) state.fin = 'quiebra';
   else if(state.stats.vestuario <= 0) state.fin = 'motin';
-  if(state.fin) borrarGuardado();
   ui.screen = 'resultado';
 }
 function insertarEncadenado(flag){
@@ -16964,7 +17290,6 @@ function entrarHook(h){
 function terminarHook(){
   const h = proximoHook();
   if(h){ entrarHook(h); return; }
-  guardarPartida();
   ui.screen = 'evento';
 }
 function siguienteEvento(){
@@ -16972,10 +17297,9 @@ function siguienteEvento(){
   state.idx++;
   state.ctx = null;
   state.resultado = null;
-  if(state.fin || state.idx >= state.eventos.length){ borrarGuardado(); cerrarTemporada(); ui.screen = 'diario'; return; }
+  if(state.fin || state.idx >= state.eventos.length){ cerrarTemporada(); ui.screen = 'diario'; return; }
   const h = proximoHook();
   if(h){ entrarHook(h); return; }
-  guardarPartida();
   ui.screen = 'evento';
 }
 
@@ -17006,6 +17330,7 @@ function veredicto(){
   let sc = calcularScore();
   const ob = objetivo();
   sc += ob.cumplido ? 6 : -4;
+  if(typeof ajusteScore === 'function') sc += ajusteScore();
   if(state.club.dif === 'dificil') sc += 12; else if(state.club.dif === 'medio') sc += 2; else sc -= 8;
   const vi = VEREDICTOS.findIndex(x => sc >= x.min);
   const idx = vi < 0 ? VEREDICTOS.length - 1 : vi;
@@ -17019,6 +17344,7 @@ function veredicto(){
     extra = (extra ? extra + ' ' : '') + (ob.cumplido ? t('ver.extra.objok') : t('ver.extra.objno'));
     extra += ' ' + t('ver.extra.cerraste', { pos: ordinal(pos), n: LIGA_N }) + (zonaLiga(pos) === 'descenso' ? t('ver.extra.desciende') : zonaLiga(pos) === 'campeon' ? t('ver.extra.campeon') : t('ver.extra.punto'));
   }
+  if(typeof textoReto === 'function'){ const tr = textoReto(); if(tr) extra = (extra ? extra + ' ' : '') + tr; }
   let titulo = state.fin ? t('ver.interrumpido') : t('ver.' + idx + '.t');
   let texto = t('ver.' + idx + '.' + dif);
   const esp = finalEspecial(pos);
@@ -17110,18 +17436,19 @@ function logros(){
   if(!fin && state.encadenados >= 2 && Object.keys(state.flags).length >= 3) add('🤝', 'palabra');
   if(state.encadenados >= 3) add('🎲', 'domino');
   if(state.temporada >= 3 && !fin) add('📆', 'carrera');
+  if(typeof logrosIdeas === 'function') logrosIdeas(L, add, fin, pos);
   return L;
 }
-const HIST_KEY = 'vd_hist_v1';
-function leerHist(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); }catch(e){ return []; } }
+/* Nada de la partida se guarda: el historial vive solo en memoria mientras la pagina esta abierta. */
+const SESION = { hist: [], diario: {} };
+function leerHist(){ return SESION.hist; }
 function guardarHist(){
   if(!state || state.guardado) return;
   state.guardado = true;
   const v = veredicto();
-  const h = leerHist();
-  h.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, pos: state.fin ? 0 : miPuesto(), copa: state.copa.estado, div: state.division || 1, dia: state.diario || null, f: Date.now() });
+  SESION.hist.unshift({ club: state.club.nombre, dif: state.club.dif, titulo: v.titulo, score: v.score, fin: state.fin || null, pos: state.fin ? 0 : miPuesto(), copa: state.copa.estado, div: state.division || 1, dia: state.diario || null, f: Date.now() });
+  SESION.hist.length = Math.min(SESION.hist.length, 30);
   if(state.diario && typeof registrarDiario === 'function') registrarDiario(state.diario, { score: v.score, titulo: v.titulo });
-  try{ localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); }catch(e){}
 }
 const SFX = { on: (() => { try{ return localStorage.getItem('vd_mute') !== '1'; }catch(e){ return true; } })(), ctx: null };
 function toggleSonido(){ SFX.on = !SFX.on; try{ localStorage.setItem('vd_mute', SFX.on ? '0' : '1'); }catch(e){} }
@@ -17140,38 +17467,253 @@ function feedback(bueno){
   }catch(e){}
 }
 
-/* ---------- migraciones de guardado ---------- */
-function migrarEstado(s){
-  if(!s.division) s.division = 1;
-  if(!s.tactica) s.tactica = 'equilibrada';
-  if(!s.curva) s.curva = [];
-  if(!s.notasLesion) s.notasLesion = [];
-  if(!s.usosDeshacer) s.usosDeshacer = 0;
-  return s;
+
+
+/* ===== ideas.js ===== */
+/* ===================== Ideas v4 — motor (sin DOM) =====================
+   Retos y reglas, banco, elecciones e inflacion, rachas, clima y estadisticas de partido,
+   logros nuevos, textos en 5 idiomas. Nada de esto se guarda: vive en memoria. */
+
+const IDEAS_T = {
+  es: {
+    'reto.titulo':'Reto de la partida', 'reto.activo':'Reto: {nombre}',
+    'reto.ninguno':'Sin reto', 'reto.sin_vender':'Sin vender', 'reto.sin_escandalos':'Sin escándalos', 'reto.caja_cero':'Caja cero', 'reto.relajado':'Relajado', 'reto.duro':'Modo duro',
+    'reto.ninguno.d':'Las reglas de siempre.',
+    'reto.sin_vender.d':'Terminá la temporada sin vender a ningún jugador.',
+    'reto.sin_escandalos.d':'Ninguna decisión puede hundir tu prensa 5 puntos o más de un golpe.',
+    'reto.caja_cero.d':'Arrancás sin un peso y tenés que cerrar con la caja en positivo y sin deudas.',
+    'reto.relajado.d':'Los golpes duelen la mitad y no te pueden destituir. Tu puntaje final baja 8 puntos.',
+    'reto.duro.d':'Todo lo malo pega un 30% más y no hay deshacer. Tu puntaje sube 4 puntos, y 8 más si cumplís el objetivo.',
+    'reto.ok':'Reto cumplido ({nombre}): +8 puntos.', 'reto.no':'Reto fallado ({nombre}).',
+    'banco.btn':'Banco', 'banco.titulo':'Banco del club', 'banco.caja':'Caja: {n}', 'banco.deuda':'Deuda: {n} (interés del {pct}% por decisión)',
+    'banco.pedir':'Pedir {n}', 'banco.pagar':'Pagar {n}', 'banco.todo':'Pagar toda la deuda',
+    'banco.tope':'El banco no te presta más: el tope de deuda es {n}.', 'banco.sinplata':'La caja no alcanza para pagar eso.', 'banco.sinDeuda':'No tenés deudas.',
+    'banco.pedido':'Préstamo aprobado', 'banco.pagado':'Deuda pagada', 'nota.interes':'Intereses del banco: −{n}',
+    'elec.gana':'Elecciones de socios: ganaste con el {n}% de los votos y tu gestión sale reforzada.',
+    'elec.pierde':'Elecciones de socios: sacaste el {n}% y la oposición te marca la cancha.',
+    'infl.nota':'La inflación sube los sueldos un {n}%.',
+    'rachas.titulo':'Rachas de la temporada', 'rachas.invicto':'Mejor racha sin perder: {n}', 'rachas.victorias':'Más victorias seguidas: {n}', 'rachas.goleada':'Mayor goleada: {gf}-{ga} a {rival}', 'rachas.vacio':'Todavía no se jugaron partidos.',
+    'caja.grafico':'Evolución de la caja',
+    'pm.clima.sol':'Día soleado y cancha en perfectas condiciones.', 'pm.clima.lluvia':'Llueve y la pelota viaja rápido en una cancha pesada.', 'pm.clima.viento':'Hay mucho viento: cuesta controlar los pases largos.', 'pm.clima.calor':'Un calor sofocante: se espera un segundo tiempo de piernas pesadas.', 'pm.clima.niebla':'Niebla espesa: casi no se ve de un arco al otro.',
+    'est.titulo':'Estadísticas del partido', 'est.posesion':'Posesión', 'est.remates':'Remates', 'est.arco':'Al arco',
+    'trofeos.btn':'Sala de trofeos', 'trofeos.titulo':'Sala de trofeos', 'trofeos.vacio':'Todavía no ganaste nada en esta visita.', 'trofeos.liga':'Campeón de liga', 'trofeos.copa':'Campeón de copa', 'trofeos.nota':'La sala se vacía al cerrar la página: no se guarda nada.',
+    'tema.retro':'Retro', 'tema.diario':'Diario', 'tema.tv':'TV', 'a11y.touch':'Botones grandes',
+    'voz.leer':'Leer en voz alta', 'voz.parar':'Parar la lectura',
+    'sec.invicto3':'Encadenar 3 partidos sin perder', 'sec.sinDeuda':'Cerrar la temporada sin deudas', 'sec.sinVentas':'No vender a ningún jugador', 'sec.socios':'Llenar el estadio al 70% o más',
+    'logro.reto.t':'Palabra cumplida', 'logro.reto.d':'Cumpliste el reto que te pusiste.',
+    'logro.banquero.t':'Banquero', 'logro.banquero.d':'Pediste plata al banco y la devolviste entera.',
+    'logro.espartano.t':'Espartano (secreto)', 'logro.espartano.d':'Campeón sin comprar ni vender a nadie.',
+  },
+  en: {
+    'reto.titulo':'Game challenge', 'reto.activo':'Challenge: {nombre}',
+    'reto.ninguno':'No challenge', 'reto.sin_vender':'No selling', 'reto.sin_escandalos':'No scandals', 'reto.caja_cero':'Zero cash', 'reto.relajado':'Relaxed', 'reto.duro':'Hard mode',
+    'reto.ninguno.d':'The usual rules.',
+    'reto.sin_vender.d':'Finish the season without selling a single player.',
+    'reto.sin_escandalos.d':'No decision may sink your press rating by 5 points or more in one go.',
+    'reto.caja_cero.d':'You start with no cash and must finish with positive cash and no debt.',
+    'reto.relajado.d':'Setbacks hurt half as much and you cannot be sacked. Your final score drops 8 points.',
+    'reto.duro.d':'Everything bad hits 30% harder and there is no undo. Your score rises 4 points, plus 8 if you meet the objective.',
+    'reto.ok':'Challenge completed ({nombre}): +8 points.', 'reto.no':'Challenge failed ({nombre}).',
+    'banco.btn':'Bank', 'banco.titulo':'Club bank', 'banco.caja':'Cash: {n}', 'banco.deuda':'Debt: {n} ({pct}% interest per decision)',
+    'banco.pedir':'Borrow {n}', 'banco.pagar':'Repay {n}', 'banco.todo':'Repay all the debt',
+    'banco.tope':'The bank will not lend you more: the debt limit is {n}.', 'banco.sinplata':'You do not have enough cash to repay that.', 'banco.sinDeuda':'You have no debt.',
+    'banco.pedido':'Loan approved', 'banco.pagado':'Debt repaid', 'nota.interes':'Bank interest: −{n}',
+    'elec.gana':'Members’ election: you won with {n}% of the vote and your leadership is strengthened.',
+    'elec.pierde':'Members’ election: you got {n}% and the opposition is circling.',
+    'infl.nota':'Inflation pushes wages up by {n}%.',
+    'rachas.titulo':'Season streaks', 'rachas.invicto':'Longest unbeaten run: {n}', 'rachas.victorias':'Most wins in a row: {n}', 'rachas.goleada':'Biggest win: {gf}-{ga} against {rival}', 'rachas.vacio':'No matches have been played yet.',
+    'caja.grafico':'Cash over time',
+    'pm.clima.sol':'A sunny day and the pitch is in perfect condition.', 'pm.clima.lluvia':'It is raining and the ball runs fast on a heavy pitch.', 'pm.clima.viento':'It is very windy: long passes are hard to control.', 'pm.clima.calor':'Stifling heat: expect a second half on heavy legs.', 'pm.clima.niebla':'Thick fog: you can hardly see from one goal to the other.',
+    'est.titulo':'Match statistics', 'est.posesion':'Possession', 'est.remates':'Shots', 'est.arco':'On target',
+    'trofeos.btn':'Trophy room', 'trofeos.titulo':'Trophy room', 'trofeos.vacio':'You have not won anything in this visit yet.', 'trofeos.liga':'League champion', 'trofeos.copa':'Cup champion', 'trofeos.nota':'The room empties when you close the page: nothing is saved.',
+    'tema.retro':'Retro', 'tema.diario':'Newspaper', 'tema.tv':'TV', 'a11y.touch':'Large buttons',
+    'voz.leer':'Read aloud', 'voz.parar':'Stop reading',
+    'sec.invicto3':'Go 3 matches unbeaten', 'sec.sinDeuda':'Finish the season debt-free', 'sec.sinVentas':'Do not sell any player', 'sec.socios':'Fill the stadium to 70% or more',
+    'logro.reto.t':'Word kept', 'logro.reto.d':'You completed the challenge you set yourself.',
+    'logro.banquero.t':'Banker', 'logro.banquero.d':'You borrowed from the bank and paid it all back.',
+    'logro.espartano.t':'Spartan (secret)', 'logro.espartano.d':'Champions without buying or selling anyone.',
+  },
+  pt: {
+    'reto.titulo':'Desafio da partida', 'reto.activo':'Desafio: {nombre}',
+    'reto.ninguno':'Sem desafio', 'reto.sin_vender':'Sem vender', 'reto.sin_escandalos':'Sem escândalos', 'reto.caja_cero':'Caixa zero', 'reto.relajado':'Relaxado', 'reto.duro':'Modo difícil',
+    'reto.ninguno.d':'As regras de sempre.',
+    'reto.sin_vender.d':'Termine a temporada sem vender nenhum jogador.',
+    'reto.sin_escandalos.d':'Nenhuma decisão pode derrubar sua imprensa 5 pontos ou mais de uma vez.',
+    'reto.caja_cero.d':'Você começa sem um centavo e precisa fechar com o caixa positivo e sem dívidas.',
+    'reto.relajado.d':'Os golpes doem pela metade e você não pode ser demitido. Sua pontuação final cai 8 pontos.',
+    'reto.duro.d':'Tudo o que é ruim pega 30% mais forte e não há desfazer. Sua pontuação sobe 4 pontos, e mais 8 se cumprir o objetivo.',
+    'reto.ok':'Desafio cumprido ({nombre}): +8 pontos.', 'reto.no':'Desafio falhado ({nombre}).',
+    'banco.btn':'Banco', 'banco.titulo':'Banco do clube', 'banco.caja':'Caixa: {n}', 'banco.deuda':'Dívida: {n} (juros de {pct}% por decisão)',
+    'banco.pedir':'Pedir {n}', 'banco.pagar':'Pagar {n}', 'banco.todo':'Pagar toda a dívida',
+    'banco.tope':'O banco não empresta mais: o limite de dívida é {n}.', 'banco.sinplata':'O caixa não dá para pagar isso.', 'banco.sinDeuda':'Você não tem dívidas.',
+    'banco.pedido':'Empréstimo aprovado', 'banco.pagado':'Dívida paga', 'nota.interes':'Juros do banco: −{n}',
+    'elec.gana':'Eleição de sócios: você ganhou com {n}% dos votos e sua gestão sai reforçada.',
+    'elec.pierde':'Eleição de sócios: você teve {n}% e a oposição já está de olho.',
+    'infl.nota':'A inflação sobe os salários em {n}%.',
+    'rachas.titulo':'Sequências da temporada', 'rachas.invicto':'Maior sequência sem perder: {n}', 'rachas.victorias':'Mais vitórias seguidas: {n}', 'rachas.goleada':'Maior goleada: {gf}-{ga} contra {rival}', 'rachas.vacio':'Ainda não houve jogos.',
+    'caja.grafico':'Evolução do caixa',
+    'pm.clima.sol':'Dia de sol e gramado em perfeitas condições.', 'pm.clima.lluvia':'Chove e a bola corre rápido num gramado pesado.', 'pm.clima.viento':'Venta muito: os passes longos são difíceis de controlar.', 'pm.clima.calor':'Calor sufocante: espere um segundo tempo de pernas pesadas.', 'pm.clima.niebla':'Neblina espessa: mal se vê de um gol ao outro.',
+    'est.titulo':'Estatísticas da partida', 'est.posesion':'Posse de bola', 'est.remates':'Finalizações', 'est.arco':'No gol',
+    'trofeos.btn':'Sala de troféus', 'trofeos.titulo':'Sala de troféus', 'trofeos.vacio':'Você ainda não ganhou nada nesta visita.', 'trofeos.liga':'Campeão da liga', 'trofeos.copa':'Campeão da copa', 'trofeos.nota':'A sala se esvazia ao fechar a página: nada é salvo.',
+    'tema.retro':'Retrô', 'tema.diario':'Jornal', 'tema.tv':'TV', 'a11y.touch':'Botões grandes',
+    'voz.leer':'Ler em voz alta', 'voz.parar':'Parar a leitura',
+    'sec.invicto3':'Emendar 3 jogos sem perder', 'sec.sinDeuda':'Fechar a temporada sem dívidas', 'sec.sinVentas':'Não vender nenhum jogador', 'sec.socios':'Encher o estádio a 70% ou mais',
+    'logro.reto.t':'Palavra cumprida', 'logro.reto.d':'Você cumpriu o desafio que se impôs.',
+    'logro.banquero.t':'Banqueiro', 'logro.banquero.d':'Pediu dinheiro ao banco e devolveu tudo.',
+    'logro.espartano.t':'Espartano (secreto)', 'logro.espartano.d':'Campeão sem comprar nem vender ninguém.',
+  },
+  fr: {
+    'reto.titulo':'Défi de la partie', 'reto.activo':'Défi : {nombre}',
+    'reto.ninguno':'Aucun défi', 'reto.sin_vender':'Sans vendre', 'reto.sin_escandalos':'Sans scandale', 'reto.caja_cero':'Caisse zéro', 'reto.relajado':'Détendu', 'reto.duro':'Mode difficile',
+    'reto.ninguno.d':'Les règles habituelles.',
+    'reto.sin_vender.d':'Terminez la saison sans vendre aucun joueur.',
+    'reto.sin_escandalos.d':'Aucune décision ne doit faire chuter ta presse de 5 points ou plus d’un coup.',
+    'reto.caja_cero.d':'Tu pars sans un sou et tu dois finir avec une caisse positive et sans dette.',
+    'reto.relajado.d':'Les coups font deux fois moins mal et tu ne peux pas être renvoyé. Ton score final baisse de 8 points.',
+    'reto.duro.d':'Tout ce qui est mauvais frappe 30 % plus fort et il n’y a pas d’annulation. Ton score monte de 4 points, plus 8 si tu atteins l’objectif.',
+    'reto.ok':'Défi réussi ({nombre}) : +8 points.', 'reto.no':'Défi raté ({nombre}).',
+    'banco.btn':'Banque', 'banco.titulo':'Banque du club', 'banco.caja':'Caisse : {n}', 'banco.deuda':'Dette : {n} (intérêt de {pct} % par décision)',
+    'banco.pedir':'Emprunter {n}', 'banco.pagar':'Rembourser {n}', 'banco.todo':'Rembourser toute la dette',
+    'banco.tope':'La banque ne te prête plus : le plafond de dette est {n}.', 'banco.sinplata':'La caisse ne suffit pas pour rembourser cela.', 'banco.sinDeuda':'Tu n’as pas de dette.',
+    'banco.pedido':'Prêt accordé', 'banco.pagado':'Dette remboursée', 'nota.interes':'Intérêts de la banque : −{n}',
+    'elec.gana':'Élections des membres : tu gagnes avec {n} % des voix et ta gestion sort renforcée.',
+    'elec.pierde':'Élections des membres : tu fais {n} % et l’opposition te guette.',
+    'infl.nota':'L’inflation fait grimper les salaires de {n} %.',
+    'rachas.titulo':'Séries de la saison', 'rachas.invicto':'Plus longue série sans défaite : {n}', 'rachas.victorias':'Plus de victoires d’affilée : {n}', 'rachas.goleada':'Plus grosse victoire : {gf}-{ga} contre {rival}', 'rachas.vacio':'Aucun match n’a encore été joué.',
+    'caja.grafico':'Évolution de la caisse',
+    'pm.clima.sol':'Journée ensoleillée et pelouse en parfait état.', 'pm.clima.lluvia':'Il pleut et le ballon file sur une pelouse lourde.', 'pm.clima.viento':'Il y a beaucoup de vent : les longues passes sont difficiles à maîtriser.', 'pm.clima.calor':'Chaleur étouffante : attends-toi à une seconde période aux jambes lourdes.', 'pm.clima.niebla':'Brouillard épais : on voit à peine d’un but à l’autre.',
+    'est.titulo':'Statistiques du match', 'est.posesion':'Possession', 'est.remates':'Tirs', 'est.arco':'Cadrés',
+    'trofeos.btn':'Salle des trophées', 'trofeos.titulo':'Salle des trophées', 'trofeos.vacio':'Tu n’as encore rien gagné pendant cette visite.', 'trofeos.liga':'Champion de ligue', 'trofeos.copa':'Vainqueur de coupe', 'trofeos.nota':'La salle se vide à la fermeture de la page : rien n’est sauvegardé.',
+    'tema.retro':'Rétro', 'tema.diario':'Journal', 'tema.tv':'TV', 'a11y.touch':'Gros boutons',
+    'voz.leer':'Lire à voix haute', 'voz.parar':'Arrêter la lecture',
+    'sec.invicto3':'Enchaîner 3 matchs sans défaite', 'sec.sinDeuda':'Finir la saison sans dette', 'sec.sinVentas':'Ne vendre aucun joueur', 'sec.socios':'Remplir le stade à 70 % ou plus',
+    'logro.reto.t':'Parole tenue', 'logro.reto.d':'Tu as réussi le défi que tu t’étais fixé.',
+    'logro.banquero.t':'Banquier', 'logro.banquero.d':'Tu as emprunté à la banque et tout remboursé.',
+    'logro.espartano.t':'Spartiate (secret)', 'logro.espartano.d':'Champion sans acheter ni vendre personne.',
+  },
+  it: {
+    'reto.titulo':'Sfida della partita', 'reto.activo':'Sfida: {nombre}',
+    'reto.ninguno':'Nessuna sfida', 'reto.sin_vender':'Senza vendere', 'reto.sin_escandalos':'Senza scandali', 'reto.caja_cero':'Cassa zero', 'reto.relajado':'Rilassato', 'reto.duro':'Modalità dura',
+    'reto.ninguno.d':'Le regole di sempre.',
+    'reto.sin_vender.d':'Chiudi la stagione senza vendere nessun giocatore.',
+    'reto.sin_escandalos.d':'Nessuna decisione può far crollare la stampa di 5 punti o più in un colpo solo.',
+    'reto.caja_cero.d':'Parti senza un soldo e devi chiudere con la cassa in positivo e senza debiti.',
+    'reto.relajado.d':'I colpi fanno male la metà e non ti possono esonerare. Il punteggio finale cala di 8 punti.',
+    'reto.duro.d':'Tutto ciò che è negativo colpisce il 30% più forte e non c’è annulla. Il punteggio sale di 4 punti, più 8 se raggiungi l’obiettivo.',
+    'reto.ok':'Sfida riuscita ({nombre}): +8 punti.', 'reto.no':'Sfida fallita ({nombre}).',
+    'banco.btn':'Banca', 'banco.titulo':'Banca del club', 'banco.caja':'Cassa: {n}', 'banco.deuda':'Debito: {n} (interessi del {pct}% a decisione)',
+    'banco.pedir':'Prendi {n}', 'banco.pagar':'Restituisci {n}', 'banco.todo':'Estingui tutto il debito',
+    'banco.tope':'La banca non ti presta di più: il limite di debito è {n}.', 'banco.sinplata':'La cassa non basta per pagare questo.', 'banco.sinDeuda':'Non hai debiti.',
+    'banco.pedido':'Prestito approvato', 'banco.pagado':'Debito pagato', 'nota.interes':'Interessi della banca: −{n}',
+    'elec.gana':'Elezioni dei soci: hai vinto con il {n}% dei voti e la tua gestione ne esce rafforzata.',
+    'elec.pierde':'Elezioni dei soci: hai preso il {n}% e l’opposizione ti sta addosso.',
+    'infl.nota':'L’inflazione fa salire gli stipendi del {n}%.',
+    'rachas.titulo':'Serie della stagione', 'rachas.invicto':'Serie più lunga senza sconfitte: {n}', 'rachas.victorias':'Più vittorie di fila: {n}', 'rachas.goleada':'Vittoria più larga: {gf}-{ga} contro {rival}', 'rachas.vacio':'Non si è ancora giocata nessuna partita.',
+    'caja.grafico':'Andamento della cassa',
+    'pm.clima.sol':'Giornata di sole e campo in condizioni perfette.', 'pm.clima.lluvia':'Piove e il pallone corre veloce su un campo pesante.', 'pm.clima.viento':'C’è molto vento: i lanci lunghi sono difficili da controllare.', 'pm.clima.calor':'Caldo soffocante: aspettati un secondo tempo a gambe pesanti.', 'pm.clima.niebla':'Nebbia fitta: si vede a stento da una porta all’altra.',
+    'est.titulo':'Statistiche della partita', 'est.posesion':'Possesso', 'est.remates':'Tiri', 'est.arco':'In porta',
+    'trofeos.btn':'Sala dei trofei', 'trofeos.titulo':'Sala dei trofei', 'trofeos.vacio':'Non hai ancora vinto nulla in questa visita.', 'trofeos.liga':'Campione di lega', 'trofeos.copa':'Campione di coppa', 'trofeos.nota':'La sala si svuota chiudendo la pagina: non viene salvato nulla.',
+    'tema.retro':'Retrò', 'tema.diario':'Giornale', 'tema.tv':'TV', 'a11y.touch':'Pulsanti grandi',
+    'voz.leer':'Leggi ad alta voce', 'voz.parar':'Ferma la lettura',
+    'sec.invicto3':'Fare 3 partite senza perdere', 'sec.sinDeuda':'Chiudere la stagione senza debiti', 'sec.sinVentas':'Non vendere nessun giocatore', 'sec.socios':'Riempire lo stadio al 70% o più',
+    'logro.reto.t':'Parola mantenuta', 'logro.reto.d':'Hai superato la sfida che ti eri dato.',
+    'logro.banquero.t':'Banchiere', 'logro.banquero.d':'Hai chiesto soldi alla banca e li hai restituiti tutti.',
+    'logro.espartano.t':'Spartano (segreto)', 'logro.espartano.d':'Campione senza comprare né vendere nessuno.',
+  },
+};
+Object.keys(IDEAS_T).forEach(l => { I18N[l] = Object.assign(I18N[l] || {}, IDEAS_T[l]); });
+
+function avisoIdeas(msg){ try{ if(typeof toast === 'function') toast(msg); }catch(e){} }
+
+/* ---------- retos y reglas de la partida ---------- */
+const RETOS = ['ninguno', 'sin_vender', 'sin_escandalos', 'caja_cero', 'relajado', 'duro'];
+const BANCO_TOPE = 500, BANCO_TASA = 5;
+function retoActual(){ return state && state.reto ? state.reto : null; }
+function alIniciarPartida(){
+  state.reto = RETOS.indexOf(ui.reto) > 0 ? ui.reto : null;
+  state.deuda = 0; state.escandalos = 0; state.prestamos = 0;
+  if(state.reto === 'caja_cero'){ state.stats.caja = 0; state.cajaInicial = 0; }
+}
+function ajusteReglas(d){
+  const r = retoActual(), f = r === 'relajado' ? 0.5 : r === 'duro' ? 1.3 : 1;
+  if(f === 1) return;
+  ['gestion', 'prensa', 'resultado', 'caja'].forEach(k => { if(d[k] < 0) d[k] = Math.round(d[k] * f); });
+}
+function alElegirOpcion(ev, res){ if(res && res.d && res.d.prensa <= -5) state.escandalos = (state.escandalos || 0) + 1; }
+function estadoReto(){
+  const r = retoActual(); if(!r) return null;
+  const ok = { sin_vender: () => state.ventas === 0, sin_escandalos: () => !(state.escandalos > 0), caja_cero: () => state.stats.caja >= 0 && !state.deuda,
+    duro: () => !state.fin && objetivo().cumplido, relajado: () => null }[r]();
+  return { id: r, ok };
+}
+function ajusteScore(){
+  const r = estadoReto(); let a = 0;
+  if(r){ if(r.ok === true) a += 8; if(r.id === 'duro') a += 4; if(r.id === 'relajado') a -= 8; }
+  a -= Math.min(7, (state.deuda || 0) / 80);
+  return a;
+}
+function textoReto(){
+  const r = estadoReto();
+  if(!r || r.ok === null) return '';
+  return t(r.ok ? 'reto.ok' : 'reto.no', { nombre: t('reto.' + r.id) });
 }
 
-/* ---------- partida guardada (entre evento y evento) ---------- */
-const SAVE_KEY = 'vd_save_v2';
-function guardarPartida(){
-  if(!state || state.fin) return;
-  try{
-    const s = Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), ctx: null, resultado: null });
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 2, f: Date.now(), state: s }));
-  }catch(e){}
+/* ---------- banco ---------- */
+function interesDeuda(){ return Math.round((state.deuda || 0) * BANCO_TASA / 100); }
+function pedirPrestamo(n){
+  n = Number(n);
+  if((state.deuda || 0) + n > BANCO_TOPE){ avisoIdeas(t('banco.tope', { n: fmtCaja(BANCO_TOPE) })); return false; }
+  state.deuda = (state.deuda || 0) + n; state.stats.caja += n; state.prestamos = (state.prestamos || 0) + 1;
+  avisoIdeas(t('banco.pedido')); return true;
 }
-function hayGuardado(){
-  try{ const g = JSON.parse(localStorage.getItem(SAVE_KEY)); return g && g.v === 2 && g.state && g.state.club ? g : null; }catch(e){ return null; }
+function pagarDeuda(n){
+  const deuda = state.deuda || 0;
+  n = n === 'todo' ? deuda : Math.min(Number(n), deuda);
+  if(n <= 0){ avisoIdeas(t('banco.sinDeuda')); return false; }
+  if(state.stats.caja < n){ avisoIdeas(t('banco.sinplata')); return false; }
+  state.stats.caja -= n; state.deuda = deuda - n;
+  avisoIdeas(t('banco.pagado')); return true;
 }
-function borrarGuardado(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
-function cargarPartida(){
-  const g = hayGuardado();
-  if(!g) return false;
-  const s = g.state;
-  migrarEstado(s);
-  s.rng = mulberry32(s.rng); s.rngEv = mulberry32(s.rngEv);
-  state = s; ui.mercado = []; ui.slotAbierto = null; ui.screen = 'evento'; ui.volverA = 'evento';
-  reidiomarPartida();
-  return true;
+
+/* ---------- elecciones de socios e inflacion (al cerrar cada mandato) ---------- */
+function votosElecciones(st, pos){
+  return Math.round(clamp(22 + st.gestion * 0.45 + st.resultado * 0.9 + (st.prensa - 50) * 0.15 + (st.vestuario - 50) * 0.1 + (pos <= 3 ? 4 : pos >= LIGA_N - 1 ? -6 : 0), 8, 92));
+}
+function alCerrarMandato(s, pos){
+  const st = s.stats, pct = votosElecciones(st, pos), gana = pct >= 50;
+  st.gestion = clamp(st.gestion + (gana ? 4 : -8), 0, 100);
+  const infl = 6;
+  if(s.dt) s.dt.sueldo = Math.round(s.dt.sueldo * (1 + infl / 100));
+  s.escandalos = 0; s.eleccion = { pct, gana };
+  if(typeof setTimeout === 'function') setTimeout(() => avisoIdeas(t(gana ? 'elec.gana' : 'elec.pierde', { n: pct }) + ' ' + t('infl.nota', { n: infl })), 700);
+}
+
+/* ---------- rachas, clima y estadisticas de partido ---------- */
+function rachas(){
+  const ps = (state && state.partidos) || [];
+  let sinPerder = 0, mejorSinPerder = 0, gana = 0, mejorGana = 0, goleada = null;
+  ps.forEach(p => {
+    if(p.gf >= p.ga){ sinPerder++; mejorSinPerder = Math.max(mejorSinPerder, sinPerder); } else sinPerder = 0;
+    if(p.gf > p.ga){ gana++; mejorGana = Math.max(mejorGana, gana); if(!goleada || p.gf - p.ga > goleada.gf - goleada.ga) goleada = p; } else gana = 0;
+  });
+  return { n: ps.length, sinPerder: mejorSinPerder, victorias: mejorGana, goleada };
+}
+function climaPartido(p){ return ['sol', 'sol', 'lluvia', 'viento', 'calor', 'niebla'][(hashStr('clima' + state.seed + ':' + (p.f || 'c' + p.ronda)) >>> 0) % 6]; }
+function estadPartido(p){
+  const rng = mulberry32((hashStr('est' + state.seed + ':' + (p.f || 'c' + p.ronda)) >>> 0) || 1);
+  const mod = { presion: 4, pelota: 6, contra: -6, equilibrada: 0 }[p.tac || 'equilibrada'] || 0;
+  const pos = Math.round(clamp(50 + (p.gf - p.ga) * 4 + mod + (rng() - 0.5) * 10, 28, 72));
+  const rem = [p.gf * 3 + 3 + Math.floor(rng() * 5), p.ga * 3 + 3 + Math.floor(rng() * 5)];
+  const arco = [Math.min(rem[0], p.gf + 1 + Math.floor(rng() * 4)), Math.min(rem[1], p.ga + 1 + Math.floor(rng() * 4))];
+  return { posesion: [pos, 100 - pos], remates: rem, arco };
+}
+
+/* ---------- logros nuevos ---------- */
+function logrosIdeas(L, add, fin, pos){
+  const r = estadoReto();
+  if(!fin && r && r.ok === true && r.id !== 'duro') add('🎖', 'reto');
+  if(!fin && (state.prestamos || 0) > 0 && !state.deuda) add('🏦', 'banquero');
+  if(!fin && pos === 1 && state.fichajes === 0 && state.ventas === 0) L.push(['🤫', t('logro.espartano.t'), t('logro.espartano.d')]);
 }
 
 /* ===== ui2.js ===== */
@@ -17342,7 +17884,7 @@ function onActExtra(act, v, el){
 }
 
 /* ===== extras.js ===== */
-/* ===================== Extras v3: guardados, desafio diario, partido en vivo, historia, tutorial, PWA ===================== */
+/* ===================== Extras v3: desafio diario, partido en vivo, historia, tutorial (sin guardado de partidas, sin instalacion) ===================== */
 
 const VERSION = '3.0.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } };
@@ -17364,64 +17906,15 @@ function dbg(){ if(DEBUG) console.log.apply(console, ['[VD]'].concat([].slice.ca
   window.addEventListener('unhandledrejection', aviso);
 })();
 
-/* ---------- partidas guardadas (3 espacios + autoguardado) ---------- */
-const SLOT_N = 3;
-function serializarPartida(){
-  if(!state || state.fin) return null;
-  return { v: 2, f: Date.now(), state: Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), ctx: null, resultado: null }) };
-}
-function leerSlot(n){
-  try{ const g = JSON.parse(localStorage.getItem('vd_slot_' + n)); return g && g.v === 2 && g.state && g.state.club ? g : null; }catch(e){ return null; }
-}
-function guardarSlot(n){
-  const p = serializarPartida();
-  if(!p){ toast(t('slot.nada')); return false; }
-  lsSet('vd_slot_' + n, JSON.stringify(p)); toast(t('slot.ok')); return true;
-}
-function cargarSlot(n){
-  const g = leerSlot(n); if(!g) return false;
-  lsSet(SAVE_KEY, JSON.stringify(g));
-  const ok = cargarPartida(); if(ok) toast(t('slot.cargada'));
-  return ok;
-}
-function infoPartida(g){
-  const s = g.state;
-  return t('slot.info', { club: s.club.nombre, temp: s.temporada || 1, n: Math.min(s.idx + 1, s.eventos.length), total: s.eventos.length });
-}
-function exportarPartida(){
-  const p = serializarPartida() || hayGuardado();
-  if(!p){ toast(t('exp.nada')); return; }
-  const data = { app: 'volvete-dirigente', version: VERSION, exportado: new Date().toISOString(), partida: p, historial: leerHist() };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-  const a = document.createElement('a'); a.href = url; a.download = 'volvete-dirigente-partida.json';
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 3000);
-  toast(t('exp.ok'));
-}
-function importarTexto(txt){
-  try{
-    const d = JSON.parse(txt), p = d && d.partida, s = p && p.state;
-    if(!d || d.app !== 'volvete-dirigente' || !p || p.v !== 2 || !s || !s.club || typeof s.club.nombre !== 'string' || !Array.isArray(s.plantel) || !Array.isArray(s.eventos) || !s.stats) throw new Error('formato');
-    lsSet(SAVE_KEY, JSON.stringify(p));
-    if(Array.isArray(d.historial) && d.historial.length && !leerHist().length) lsSet(HIST_KEY, JSON.stringify(d.historial.slice(0, 30)));
-    if(cargarPartida()){ toast(t('imp.ok')); render(); return true; }
-  }catch(e){ dbg('import', e); }
-  toast(t('imp.mal')); return false;
-}
-function elegirArchivoImportar(){
-  let inp = document.getElementById('fileImp');
-  if(!inp){
-    inp = document.createElement('input'); inp.type = 'file'; inp.id = 'fileImp'; inp.accept = 'application/json,.json'; inp.hidden = true;
-    inp.addEventListener('change', () => {
-      const f = inp.files && inp.files[0]; if(!f) return;
-      const r = new FileReader(); r.onload = () => importarTexto(String(r.result)); r.readAsText(f); inp.value = '';
-    });
-    document.body.appendChild(inp);
-  }
-  inp.click();
+function limpiarInstalacionVieja(){
+  /* versiones anteriores registraban un service worker y guardaban partidas: se limpian */
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); }catch(e){}
+  try{ if(window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); }catch(e){}
+  try{ ['vd_save_v2', 'vd_slot_1', 'vd_slot_2', 'vd_slot_3', 'vd_hist_v1', 'vd_diario', 'vd_pwa_no'].forEach(k => localStorage.removeItem(k)); }catch(e){}
 }
 function borrarTodo(){
   try{ Object.keys(localStorage).filter(k => k.indexOf('vd_') === 0).forEach(k => localStorage.removeItem(k)); }catch(e){}
-  try{ if(window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))); }catch(e){}
+  limpiarInstalacionVieja();
   toast(t('borrar.ok'));
   setTimeout(() => location.reload(), 700);
 }
@@ -17449,43 +17942,30 @@ function clubDelDia(k){
   const rng = mulberry32(semillaDia(k)), lista = CLUBES.filter(c => c.dif === 'medio');
   return lista[Math.floor(rng() * lista.length)];
 }
-function leerDiario(){ try{ return JSON.parse(lsGet('vd_diario', '{}')) || {}; }catch(e){ return {}; } }
-function registrarDiario(k, v){
-  const d = leerDiario();
-  if(!d[k] || v.score > d[k].score) d[k] = { score: v.score, titulo: v.titulo };
-  const claves = Object.keys(d).sort().slice(-30), out = {}; claves.forEach(c => { out[c] = d[c]; });
-  lsSet('vd_diario', JSON.stringify(out));
-}
+function leerDiario(){ return SESION.diario; }
+function registrarDiario(k, v){ if(!SESION.diario[k] || v.score > SESION.diario[k].score) SESION.diario[k] = { score: v.score, titulo: v.titulo }; }
 function desafioDiarioHtml(){
   const k = claveHoy(), c = clubDelDia(k), hecho = leerDiario()[k];
   return `<button class="diario-card" data-act="jugarDiario"><span class="em" aria-hidden="true">🗓</span><span><b>${esc(t('dia.titulo'))}</b>
     <small class="mut">${esc(hecho ? t('dia.hecho', hecho) : t('dia.desc', { fecha: k }))}</small><br><small class="mut">${esc(t('dia.club', { club: c.nombre }))}${hecho ? ' · ' + esc(t('dia.mejorar')) : ''}</small></span></button>`;
 }
-function menuExtraHtml(){
-  return `<div class="row" style="align-items:stretch"><input class="in" data-in="seedcode" inputmode="numeric" maxlength="10" placeholder="${esc(t('seed.ph'))}" aria-label="${esc(t('seed.titulo'))}" value="${esc(ui.seedTxt || '')}">
-    <button class="btn" data-act="jugarSeed" aria-describedby="seedAyuda">${esc(t('seed.jugar'))}</button></div><div class="mut" id="seedAyuda">${esc(t('seed.ayuda'))}</div>`;
-}
 function piePortadaHtml(){
   const st = estadisticasJugador();
   const pills = st.n ? `<div class="chip-fila"><span class="pill">${esc(t('stats.nivel', { n: st.nivel + 1, nombre: t('nivel.' + st.nivel) }))}</span><span class="pill">🏆 ${st.titulos}</span><span class="pill">⭐ ${st.mejor}</span></div>` : '';
-  const inst = ui.instalable && lsGet('vd_pwa_no', '0') !== '1' ? `<div class="instalar" role="region" aria-label="${esc(t('pwa.boton'))}"><span>${esc(t('pwa.instalar'))}</span><button class="btn sm primary" data-act="instalarPwa">${esc(t('pwa.boton'))}</button><button class="btn sm ghost" data-act="pwaNo">${esc(t('pwa.no'))}</button></div>` : '';
   return `${pills}
-    <div class="enlaces"><button data-act="abrirDialogo" data-v="guardados">${esc(t('aj.guardados'))}</button><button data-act="abrirDialogo" data-v="stats">${esc(t('aj.stats'))}</button><button data-act="abrirDialogo" data-v="privacidad">${esc(t('aj.privacidad'))}</button><button data-act="abrirDialogo" data-v="terminos">${esc(t('aj.terminos'))}</button><button data-act="abrirDialogo" data-v="licencias">${esc(t('aj.licencias'))}</button></div>
-    <div class="version">v${VERSION}</div>${inst}`;
+    <div class="enlaces"><button data-act="abrirDialogo" data-v="stats">${esc(t('aj.stats'))}</button><button data-act="abrirDialogo" data-v="trofeos">${esc(t('trofeos.btn'))}</button><button data-act="abrirDialogo" data-v="privacidad">${esc(t('aj.privacidad'))}</button><button data-act="abrirDialogo" data-v="terminos">${esc(t('aj.terminos'))}</button><button data-act="abrirDialogo" data-v="licencias">${esc(t('aj.licencias'))}</button></div>
+    <div class="version">v${VERSION}</div>`;
 }
 
 /* ---------- ajustes ---------- */
 function panelExtraHtml(){
   const sw = (act, on, label) => `<button class="switch ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" data-act="${act}"><span>${esc(label)}</span><b>${esc(on ? t('a11y.on') : t('a11y.off'))}</b></button>`;
-  const temas = [['oscuro', t('tema.oscuro')], ['claro', t('tema.claro')], ['club', t('tema.club')]];
+  const temas = [['oscuro', t('tema.oscuro')], ['claro', t('tema.claro')], ['club', t('tema.club')], ['retro', t('tema.retro')], ['diario', t('tema.diario')], ['tv', t('tema.tv')]];
   const btn = (v, txt) => `<button class="btn ghost" data-act="abrirDialogo" data-v="${v}">${esc(txt)}</button>`;
   return `<div class="label">${esc(t('tema.titulo'))}</div>
     <div class="tabs sm">${temas.map(([v, l]) => `<button class="tab ${A11Y.tema === v ? 'on' : ''}" data-act="tema" data-v="${v}" aria-pressed="${A11Y.tema === v}">${esc(l)}</button>`).join('')}</div>
-    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}
+    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}${sw('toggleTouch', A11Y.touch, t('a11y.touch'))}
     <div class="label">${esc(t('aj.datos'))}</div>
-    ${btn('guardados', t('aj.guardados'))}
-    <button class="btn ghost" data-act="exportar">${esc(t('aj.exportar'))}</button>
-    <button class="btn ghost" data-act="importar">${esc(t('aj.importar'))}</button>
     ${btn('stats', t('aj.stats'))}${btn('tutorial', t('aj.tutorial'))}${btn('atajos', t('aj.atajos'))}
     ${document.fullscreenEnabled ? `<button class="btn ghost" data-act="pantallaCompleta">${esc(t('aj.pantalla'))}</button>` : ''}
     ${btn('privacidad', t('aj.privacidad'))}${btn('terminos', t('aj.terminos'))}${btn('licencias', t('aj.licencias'))}
@@ -17501,14 +17981,6 @@ const DIALOGOS = {
   atajos: () => `<h2 id="dlgTit2" tabindex="-1">${esc(t('atajos.titulo'))}</h2><div class="legal">${[1,2,3,4,5,6].map(i => `<p>${esc(t('atajos.' + i))}</p>`).join('')}</div>${cerrarBtn()}`,
   borrar: () => `<h2 id="dlgTit2" tabindex="-1">${esc(t('borrar.titulo'))}</h2><p>${esc(t('borrar.conf'))}</p>
     <button class="btn primary" style="background:var(--bad);color:#fff" data-act="borrarTodo">${esc(t('borrar.si'))}</button><button class="btn" data-act="cerrarDialogo">${esc(t('borrar.no'))}</button>`,
-  guardados: () => {
-    const auto = hayGuardado();
-    const fila = (titulo, g, n) => `<div class="slotsave"><div class="grow"><b>${esc(titulo)}</b><br><span class="mut">${g ? esc(infoPartida(g)) : esc(t('slot.vacio'))}</span></div>
-      ${n ? `<button class="btn sm" data-act="slotGuardar" data-v="${n}">${esc(t('slot.guardar'))}</button>` : ''}
-      ${g ? `<button class="btn sm primary" data-act="${n ? 'slotCargar' : 'cargarAuto'}" data-v="${n}">${esc(t('slot.cargar'))}</button>` : ''}
-      ${g && n ? `<button class="btn sm ghost" data-act="slotBorrar" data-v="${n}" aria-label="${esc(t('slot.borrar'))}">🗑</button>` : ''}</div>`;
-    return `<h2 id="dlgTit2" tabindex="-1">${esc(t('slot.titulo'))}</h2>${fila(t('slot.auto'), auto, 0)}${[1, 2, 3].map(n => fila(t('slot.n', { n }), leerSlot(n), n)).join('')}${cerrarBtn()}`;
-  },
   stats: () => {
     const s = estadisticasJugador();
     if(!s.n) return `<h2 id="dlgTit2" tabindex="-1">${esc(t('stats.titulo'))}</h2><p class="mut">${esc(t('stats.vacio'))}</p>${cerrarBtn()}`;
@@ -17550,9 +18022,9 @@ function curvaSvg(){
     <div class="leyenda">${SERIES.map(([, n, col]) => `<span><i style="background:${col}"></i>${esc(t('hud.' + n))}</span>`).join('')}</div></div>`;
 }
 function objetivoSecundario(){
-  const ids = ['caja', 'prensa', 'vestuario', 'cantera', 'copa', 'goleador'];
+  const ids = ['caja', 'prensa', 'vestuario', 'cantera', 'copa', 'goleador', 'invicto3', 'sinDeuda', 'sinVentas', 'socios'];
   const id = ids[(state.seed >>> 0) % ids.length], s = state.stats, g = goleadorDelEquipo();
-  const ok = { caja: s.caja > state.cajaInicial, prensa: s.prensa >= 60, vestuario: s.vestuario >= 60, cantera: state.cantera >= 2, copa: state.copa.estado === 'campeon' || state.copa.ronda >= 2, goleador: !!g && g.goles >= 8 }[id];
+  const ok = { caja: s.caja > state.cajaInicial, prensa: s.prensa >= 60, vestuario: s.vestuario >= 60, cantera: state.cantera >= 2, copa: state.copa.estado === 'campeon' || state.copa.ronda >= 2, goleador: !!g && g.goles >= 8, invicto3: rachas().sinPerder >= 3, sinDeuda: !state.deuda, sinVentas: state.ventas === 0, socios: state.estadio.socios >= state.estadio.aforo * 0.7 }[id];
   return { id, ok };
 }
 function objetivoSecundarioHtml(){
@@ -17566,17 +18038,17 @@ function pantallaHistoria(){
     return `<div class="it ${tot > 1 ? 'pos' : tot < -1 ? 'neg' : ''}"><b>${esc(x.titulo)}</b><small>${esc(x.opcion)}</small><div class="chips">${chipDelta('gestion', x.d.gestion)}${chipDelta('prensa', x.d.prensa)}${chipDelta('resultado', x.d.resultado)}${chipDelta('caja', x.d.caja)}${chipDelta('vestuario', x.d.vestuario)}</div></div>`;
   }).join('');
   return `<div class="screen">${hud()}<div class="top"><button class="btn ghost sm" data-act="volver">${esc(t('btn.volver'))}</button><h2 tabindex="-1">${esc(t('hist.titulo'))}</h2></div>
-    <h3 class="sub">${esc(t('hist.curva'))}</h3>${curvaSvg()}
-    ${objetivoSecundarioHtml()}
+    <h3 class="sub">${esc(t('hist.curva'))}</h3>${curvaSvg()}${cajaSvg()}
+    ${objetivoSecundarioHtml()}${rachasHtml()}
     <h3 class="sub">${esc(t('hist.linea'))}</h3>
     ${items ? `<div class="linea">${items}</div>` : `<p class="mut center">${esc(t('hist.vacio'))}</p>`}</div>`;
 }
-function botonesEventoExtra(){ return `<button class="btn ghost sm" data-act="irHistoria">${esc(t('btn.historia'))}</button>`; }
+function botonesEventoExtra(){ return `<button class="btn ghost sm" data-act="irHistoria">${esc(t('btn.historia'))}</button>` + (typeof botonesIdeasHtml === 'function' ? botonesIdeasHtml() : ''); }
 
 /* ---------- deshacer (solo en dificultad facil) ---------- */
 function preOpcion(){
   ui.undo = null;
-  if(!state || state.club.dif !== 'facil' || (state.usosDeshacer || 0) >= 3) return;
+  if(!state || state.club.dif !== 'facil' || state.reto === 'duro' || (state.usosDeshacer || 0) >= 3) return;
   try{ ui.undo = JSON.stringify(Object.assign({}, state, { rng: state.rng.estado(), rngEv: state.rngEv.estado(), resultado: null })); }catch(e){ ui.undo = null; }
 }
 function deshacerDecision(){
@@ -17584,7 +18056,7 @@ function deshacerDecision(){
   const usos = (state.usosDeshacer || 0) + 1, s = JSON.parse(ui.undo);
   s.rng = mulberry32(s.rng); s.rngEv = mulberry32(s.rngEv); s.usosDeshacer = usos;
   if(s.ctx && s.ctx.jugador && !s.ctx.esNuevo){ const j = jugadorPorNombre(s.plantel, s.ctx.jugador.nombreCompleto); if(j) s.ctx.jugador = j; }
-  state = s; ui.undo = null; ui.screen = 'evento'; guardarPartida(); toast(t('undo.ok'));
+  state = s; ui.undo = null; ui.screen = 'evento'; toast(t('undo.ok'));
   return true;
 }
 function botonesResultadoExtra(){
@@ -17615,7 +18087,6 @@ function botonesFinalExtra(){
 function extraFinalHtml(){
   if(!state) return '';
   let h = objetivoSecundarioHtml();
-  h += `<div class="nota">${esc(t('final.codigo', { n: state.seed }))}</div>`;
   const pos = miPuesto();
   if(!state.fin){
     if((state.division || 1) === 1 && pos >= LIGA_N - 1) h += `<div class="aviso show">${esc(t('div.aviso.baja'))}</div>`;
@@ -17696,6 +18167,7 @@ function lineasPartido(p){
   const out = [{ min: 0, tipo: 'inicio', texto: t('pm.inicio', { club, rival }) }];
   if(p.clasico) out.push({ min: 0, tipo: 'inicio', texto: t('pm.clasico') });
   out.push({ min: 0, tipo: 'tac', texto: t('pm.tac.' + (p.tac || 'equilibrada'), { club }) });
+  out.push({ min: 0, tipo: 'inicio', texto: t('pm.clima.' + climaPartido(p)) });
   let medio = false;
   ev.forEach(e => { if(!medio && e.min > 45){ out.push({ min: 45, tipo: 'medio', texto: t('pm.medio') }); medio = true; } out.push(e); });
   if(!medio) out.push({ min: 45, tipo: 'medio', texto: t('pm.medio') });
@@ -17719,6 +18191,7 @@ function cuerpoPartidoVivo(){
   return `<div class="marcador"><div class="eq"><span aria-hidden="true">🛡</span>${esc(state.club.nombre)}</div><div class="goles" aria-live="off">${a} - ${b}</div><div class="eq"><span aria-hidden="true">⚔</span>${esc(pv.p.rival)}</div></div>
     <div class="minuto">${ult.min ? esc(t('pm.min', { n: ult.min })) : '—'}${pv.p.tac ? ' · ' + esc(t('pm.tac', { tac: t('tac.' + pv.p.tac) })) : ''}</div>
     <div class="relato" role="log" aria-live="polite">${ls.slice().reverse().map(l => `<div class="l ${l.tipo === 'gol' ? 'gol' : l.tipo === 'golrival' ? 'gol-rival' : l.tipo}"><b>${l.min ? l.min + '′' : '·'}</b>${esc(l.texto)}</div>`).join('')}</div>
+    ${fin ? estadPartidoHtml(pv.p) : ''}
     ${fin ? `<button class="btn primary" data-act="pvCerrar">${esc(t('pm.cerrar'))}</button>` : `<button class="btn" data-act="pvSaltar">${esc(t('pm.saltar'))}</button>`}`;
 }
 function pantallaPartidoVivo(){
@@ -17755,27 +18228,15 @@ function onActMas(act, v, el){
     case 'cerrarDialogo': ui.dialogo = null; break;
     case 'tutoSig': ui.tuto = Math.min(4, (ui.tuto || 1) + 1); break;
     case 'tutoFin': lsSet('vd_tuto', '1'); ui.dialogo = null; break;
-    case 'slotGuardar': guardarSlot(Number(v)); break;
-    case 'slotCargar': if(cargarSlot(Number(v))) ui.dialogo = null; break;
-    case 'cargarAuto': if(cargarPartida()) ui.dialogo = null; break;
-    case 'slotBorrar': try{ localStorage.removeItem('vd_slot_' + v); }catch(e){} break;
-    case 'exportar': exportarPartida(); return true;
-    case 'importar': elegirArchivoImportar(); return true;
     case 'borrarTodo': borrarTodo(); return true;
     case 'pantallaCompleta': try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} return true;
     case 'jugarDiario': {
       const k = claveHoy(), c = clubDelDia(k);
       iniciarPartida({ nombre: c.nombre, ciudad: '', paisCode: c.paisCode, dif: c.dif, stats: c.stats, crest: c.crest }, semillaDia(k));
       state.diario = k; break; }
-    case 'jugarSeed': {
-      const n = Number(String(ui.seedTxt || '').replace(/\D/g, ''));
-      if(!n){ toast(t('seed.ph')); return true; }
-      ui.seed = n; ui.screen = 'elegir'; break; }
     case 'irHistoria': ui.volverA = ui.screen; ui.screen = 'historia'; break;
     case 'deshacer': if(!deshacerDecision()) return true; break;
     case 'descargarHistoria': descargarHistoria(); return true;
-    case 'instalarPwa': { const e = ui.instalable; if(e){ e.prompt(); e.userChoice.finally(() => { ui.instalable = null; render(); }); } return true; }
-    case 'pwaNo': lsSet('vd_pwa_no', '1'); break;
     case 'verPartido': abrirPartido(v); break;
     case 'pvSaltar': ui.pv.n = ui.pv.lineas.length; break;
     case 'pvCerrar': ui.screen = ui.pvVolver || 'partidos'; ui.pv = null; break;
@@ -17785,7 +18246,7 @@ function onActMas(act, v, el){
     case 'deshacerCrest': { const h = ui.crestUndo || []; if(!h.length) return true; (ui.crestRedo = ui.crestRedo || []).push(JSON.stringify(ui.cfg.crest)); ui.cfg.crest = JSON.parse(h.pop()); ui.cfg.aviso = false; break; }
     case 'rehacerCrest': { const h = ui.crestRedo || []; if(!h.length) return true; (ui.crestUndo = ui.crestUndo || []).push(JSON.stringify(ui.cfg.crest)); ui.cfg.crest = JSON.parse(h.pop()); ui.cfg.aviso = false; break; }
     case 'copiarEnlaceEscudo': copiarEnlaceEscudo(); return true;
-    default: return false;
+    default: return typeof onActIdeas === 'function' ? onActIdeas(act, v, el) : false;
   }
   render();
   return true;
@@ -17797,21 +18258,12 @@ function alArrancar(){
   if(m){
     try{ const c = decodificarEscudo(m[1]); ui.cfg = nuevoCfg(); ui.cfg.crest = Object.assign(ui.cfg.crest, c); normalizarTinturas(ui.cfg.crest); ui.cfg.aviso = false; ui.screen = 'crear'; setTimeout(() => toast(t('escudo.recibido')), 400); history.replaceState(null, '', location.pathname + location.search); }catch(e){ dbg('hash', e); }
   }
-  const sp = /[?&]seed=(\d+)/.exec(location.search || ''); if(sp) ui.seed = Number(sp[1]);
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').then(reg => {
-        reg.addEventListener('updatefound', () => { const w = reg.installing; if(w) w.addEventListener('statechange', () => { if(w.state === 'installed' && navigator.serviceWorker.controller) toast(t('pwa.nuevo')); }); });
-      }).catch(e => dbg('sw', e));
-    });
-  }
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ui.instalable = e; if(ui.screen === 'inicio') render(); });
+  limpiarInstalacionVieja();
   const bar = () => { let b = document.getElementById('offline'); if(!navigator.onLine && !b){ b = document.createElement('div'); b.id = 'offline'; b.className = 'bajoconexion'; b.textContent = t('off.msg'); document.body.appendChild(b); } else if(navigator.onLine && b) b.remove(); };
   window.addEventListener('online', bar); window.addEventListener('offline', bar); bar();
 }
 document.addEventListener('input', e => {
   const el = e.target;
-  if(el.dataset && el.dataset.in === 'seedcode'){ ui.seedTxt = el.value; return; }
   if(el.dataset && el.dataset.fil){
     (ui.fil = ui.fil || { q: '', pos: '', ord: 'rating' })[el.dataset.fil] = el.value;
     const c = document.getElementById('listaJug');
@@ -17838,6 +18290,113 @@ document.addEventListener('keydown', e => {
   } else if(e.key === 'Escape'){ clic('volver') || clic('pvCerrar'); }
 });
 
+/* ===== ideas_ui.js ===== */
+/* ===================== Ideas v4 — interfaz =====================
+   Se carga despues de extras.js. Nada se guarda: todo vive en memoria mientras la pagina esta abierta. */
+
+/* ---------- avatares dibujados (sin fotos de personas reales) ---------- */
+const AV_PIEL = ['#f6dfc8', '#f2d3b5', '#e5b894', '#c68c5f', '#a56a3f', '#7a4a2a'];
+const AV_PELO = ['#1a110a', '#3b2412', '#6b4423', '#b07a2f', '#d8b66a', '#8d8d8d', '#a8321f'];
+function avatarSvg(semilla){
+  const h = hashStr('av' + semilla) >>> 0, b = n => (h >>> n) & 7;
+  const piel = AV_PIEL[b(0) % AV_PIEL.length], pelo = AV_PELO[b(3) % AV_PELO.length], estilo = b(6) % 4;
+  const boca = b(9) % 3 === 0 ? 'M14 27 Q20 31 26 27' : b(9) % 3 === 1 ? 'M15 28 H25' : 'M14 28 Q20 26 26 28';
+  const peloSvg = estilo === 0 ? `<path d="M8 19 Q8 5 20 5 Q32 5 32 19 Q28 11 20 11 Q12 11 8 19Z" fill="${pelo}"/>`
+    : estilo === 1 ? `<path d="M7 22 Q6 4 20 4 Q34 4 33 22 L30 14 Q20 9 10 14Z" fill="${pelo}"/>`
+    : estilo === 2 ? `<path d="M9 16 Q12 6 20 6 Q28 6 31 16 Q20 10 9 16Z" fill="${pelo}"/>` : '';
+  const barba = b(12) % 4 === 0 ? `<path d="M11 24 Q20 38 29 24 Q29 33 20 35 Q11 33 11 24Z" fill="${pelo}" opacity=".85"/>` : '';
+  const lentes = b(15) % 5 === 0 ? `<g fill="none" stroke="#222" stroke-width="1.3"><circle cx="15" cy="20" r="3.4"/><circle cx="25" cy="20" r="3.4"/><path d="M18.4 20 H21.6"/></g>` : '';
+  return `<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="20" fill="#2a3552"/><rect x="9" y="30" width="22" height="12" rx="6" fill="var(--gold)"/><circle cx="20" cy="19" r="11" fill="${piel}"/>${barba}${peloSvg}<circle cx="15.5" cy="20" r="1.5" fill="#222"/><circle cx="24.5" cy="20" r="1.5" fill="#222"/>${lentes}<path d="${boca}" stroke="#7a3a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+/* ---------- retos en la portada ---------- */
+function menuExtraHtml(){
+  const r = ui.reto && RETOS.indexOf(ui.reto) > 0 ? ui.reto : 'ninguno';
+  return `<div class="reto-bloque"><div class="label">${esc(t('reto.titulo'))}</div>
+    <div class="tabs sm reto-tabs" role="group" aria-label="${esc(t('reto.titulo'))}">${RETOS.map(x => `<button class="tab ${r === x ? 'on' : ''}" data-act="reto" data-v="${x}" aria-pressed="${r === x}">${esc(t('reto.' + x))}</button>`).join('')}</div>
+    <p class="mut">${esc(t('reto.' + r + '.d'))}</p></div>`;
+}
+
+/* ---------- botones de la pantalla de eventos ---------- */
+function botonesIdeasHtml(){
+  const voz = typeof window !== 'undefined' && 'speechSynthesis' in window ? `<button class="btn ghost sm" data-act="leerVoz">🔊 ${esc(t('voz.leer'))}</button>` : '';
+  return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="banco">🏦 ${esc(t('banco.btn'))}</button>${voz}`;
+}
+
+/* ---------- dialogos: banco y sala de trofeos ---------- */
+DIALOGOS.banco = () => {
+  if(!state) return '';
+  const deuda = state.deuda || 0, tope = BANCO_TOPE;
+  const pedir = [100, 250].map(n => `<button class="btn sm" data-act="prestamo" data-v="${n}" ${deuda + n > tope ? 'disabled' : ''}>${esc(t('banco.pedir', { n: fmtCaja(n) }))}</button>`).join('');
+  const pagar = deuda ? [100, 250].filter(n => n < deuda).map(n => `<button class="btn sm" data-act="pagarDeuda" data-v="${n}" ${state.stats.caja < n ? 'disabled' : ''}>${esc(t('banco.pagar', { n: fmtCaja(n) }))}</button>`).join('')
+    + `<button class="btn sm primary" data-act="pagarDeuda" data-v="todo" ${state.stats.caja < deuda ? 'disabled' : ''}>${esc(t('banco.todo'))}</button>` : '';
+  return `<h2 id="dlgTit2" tabindex="-1">${esc(t('banco.titulo'))}</h2>
+    <div class="hist"><div class="hrow"><span>${esc(t('banco.caja', { n: fmtCaja(state.stats.caja) }))}</span></div>
+    <div class="hrow"><span>${esc(deuda ? t('banco.deuda', { n: fmtCaja(deuda), pct: BANCO_TASA }) : t('banco.sinDeuda'))}</span></div></div>
+    <div class="rowbtn">${pedir}</div>${pagar ? `<div class="rowbtn">${pagar}</div>` : ''}${cerrarBtn()}`;
+};
+DIALOGOS.trofeos = () => {
+  const h = leerHist().filter(x => x.pos === 1 || x.copa === 'campeon');
+  const filas = h.map(x => `<div class="hrow"><span>🏆 ${esc(x.club)}</span><span class="mut">${[x.pos === 1 ? esc(t('trofeos.liga')) : '', x.copa === 'campeon' ? esc(t('trofeos.copa')) : ''].filter(Boolean).join(' · ')}</span></div>`).join('');
+  return `<h2 id="dlgTit2" tabindex="-1">${esc(t('trofeos.titulo'))}</h2>${filas ? `<div class="hist">${filas}</div>` : `<p class="mut">${esc(t('trofeos.vacio'))}</p>`}<p class="mut">${esc(t('trofeos.nota'))}</p>${cerrarBtn()}`;
+};
+
+/* ---------- voz ---------- */
+const VOZ_LANG = { es: 'es-ES', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', it: 'it-IT' };
+function leerEventoEnVoz(){
+  if(!('speechSynthesis' in window)) return;
+  if(speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
+  const ev = eventoActual(), ctx = state.ctx; if(!ev || !ctx) return;
+  const txt = sustituirTexto(ev.titulo, ctx) + '. ' + sustituirTexto(ev.contexto, ctx) + ' ' + ev.opciones.map((o, i) => (i + 1) + '. ' + sustituirTexto(o.texto, ctx)).join('. ');
+  const u = new SpeechSynthesisUtterance(txt); u.lang = VOZ_LANG[LANG] || 'es-ES';
+  speechSynthesis.speak(u);
+}
+
+/* ---------- historia: rachas y grafico de caja ---------- */
+function rachasHtml(){
+  const r = rachas();
+  if(!r.n) return `<h3 class="sub">${esc(t('rachas.titulo'))}</h3><p class="mut center">${esc(t('rachas.vacio'))}</p>`;
+  const fila = txt => `<div class="hrow"><span>${esc(txt)}</span></div>`;
+  return `<h3 class="sub">${esc(t('rachas.titulo'))}</h3><div class="hist">${fila(t('rachas.invicto', { n: r.sinPerder }))}${fila(t('rachas.victorias', { n: r.victorias }))}${r.goleada ? fila(t('rachas.goleada', { gf: r.goleada.gf, ga: r.goleada.ga, rival: r.goleada.rival })) : ''}</div>`;
+}
+function cajaSvg(){
+  const c = (state.curva || []).map(p => p.c);
+  if(c.length < 2) return '';
+  const W = 320, H = 110, px = 34, py = 10, w = W - px - 8, h = H - py * 2;
+  const mn = Math.min(0, ...c), mx = Math.max(...c, mn + 10), y = v => py + h - ((v - mn) / (mx - mn)) * h, x = i => px + (w * i) / (c.length - 1);
+  const cero = `<line x1="${px}" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 3"/><text x="${px - 4}" y="${y(0) + 3}" text-anchor="end" font-size="8" fill="currentColor" opacity=".6">0</text><text x="${px - 4}" y="${y(mx) + 8}" text-anchor="end" font-size="8" fill="currentColor" opacity=".6">${Math.round(mx)}</text>`;
+  const linea = `<polyline fill="none" stroke="#35d98c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${c.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/>`;
+  return `<h3 class="sub">${esc(t('caja.grafico'))}</h3><div class="graf"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('caja.grafico') + ': ' + fmtCaja(c[0]) + ' → ' + fmtCaja(c[c.length - 1]))}">${cero}${linea}</svg></div>`;
+}
+
+/* ---------- partido: clima y estadisticas ---------- */
+function estadPartidoHtml(p){
+  const e = estadPartido(p);
+  const fila = (k, a, b, suf) => { const tot = (a + b) || 1; return `<div class="estrow"><b>${a}${suf || ''}</b><div class="estbar" role="img" aria-label="${esc(t('est.' + k) + ': ' + a + ' - ' + b)}"><i style="width:${Math.round(a / tot * 100)}%"></i></div><b>${b}${suf || ''}</b><span class="mut">${esc(t('est.' + k))}</span></div>`; };
+  return `<div class="nota estad"><b>${esc(t('est.titulo'))}</b>${fila('posesion', e.posesion[0], e.posesion[1], '%')}${fila('remates', e.remates[0], e.remates[1])}${fila('arco', e.arco[0], e.arco[1])}</div>`;
+}
+
+/* ---------- acciones ---------- */
+function onActIdeas(act, v){
+  switch(act){
+    case 'reto': ui.reto = RETOS.indexOf(v) > 0 ? v : null; render(); return true;
+    case 'prestamo': pedirPrestamo(Number(v)); render(); return true;
+    case 'pagarDeuda': pagarDeuda(v); render(); return true;
+    case 'leerVoz': leerEventoEnVoz(); return true;
+    case 'toggleTouch': A11Y.touch = !A11Y.touch; aplicarA11y(); render(); return true;
+    default: return false;
+  }
+}
+
+/* ---------- panel de depuracion visible (solo con ?debug=1) ---------- */
+function ideasPostRender(){
+  if(!DEBUG) return;
+  let d = document.getElementById('debugPanel');
+  if(!d){ d = document.createElement('pre'); d.id = 'debugPanel'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); }
+  const s = typeof state !== 'undefined' && state;
+  d.textContent = s ? `screen ${ui.screen}\nseed ${s.seed}\nevento ${s.idx + 1}/${s.eventos.length}\nreto ${s.reto || '-'}\ndeuda ${s.deuda || 0}\nstats ${JSON.stringify(s.stats)}` : 'screen ' + ui.screen;
+}
+
 /* ===== ui.js ===== */
 /* ===================== Interfaz ===================== */
 
@@ -17846,7 +18405,7 @@ function crestSvg(c, cls){ return `<div class="crest ${cls || ''}" role="img" ar
 function camisetaSvg(c, cls, nombre){ return `<div class="camiseta ${cls || ''}" role="img" aria-label="${esc(t('a11y.camiseta', { desc: descripcionCamiseta(c) }))}">${buildCamisetaSVG(c, { nombre })}</div>`; }
 
 /* ---------- ajustes de accesibilidad ---------- */
-const A11Y = { fs: 0, hc: false, rm: false, tema: 'oscuro', dalto: false, disl: false, simple: false };
+const A11Y = { fs: 0, hc: false, rm: false, tema: 'oscuro', dalto: false, disl: false, simple: false, touch: false };
 (function cargarA11y(){
   try{ Object.assign(A11Y, JSON.parse(localStorage.getItem('vd_a11y') || '{}')); }catch(e){}
   try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('vd_a11y') === null) A11Y.rm = true; }catch(e){}
@@ -17887,7 +18446,7 @@ function chipDelta(k, v){
 function playerChip(j, extra){
   if(!j) return '';
   const q = j.cualidad ? `<span class="badge">${CUALIDADES[j.cualidad].icon} ${esc(t('q.' + j.cualidad))}</span>` : '';
-  return `<div class="player-chip"><div class="player-avatar" aria-hidden="true">${j.dorsal !== null && j.dorsal !== undefined ? j.dorsal : '★'}</div>
+  return `<div class="player-chip"><div class="player-avatar av" aria-hidden="true">${typeof avatarSvg === 'function' ? avatarSvg(j.nombreCompleto) : ''}<i>${j.dorsal !== null && j.dorsal !== undefined ? j.dorsal : '★'}</i></div>
     <div><b>${esc(j.nombreCompleto)}</b><div class="mut">${esc(t('pos.' + j.pos))} · ${t('jugador.edad', { n: j.edad })} · ⭐ ${j.rating} ${q}</div></div>${extra || ''}</div>`;
 }
 function disclaimer(){ return `<div class="foot">${esc(t('app.disclaimer'))}</div>`; }
@@ -17900,12 +18459,6 @@ function selectHtml(k, opts, val, label){
 function difLabel(d){ return t('dif.' + d); }
 
 /* ---------- inicio / elegir ---------- */
-function continuarHtml(){
-  const g = hayGuardado();
-  if(!g) return '';
-  const s = g.state;
-  return `<button class="btn primary" data-act="continuar">${esc(t('inicio.continuar', { club: s.club.nombre, temp: s.temporada || 1, n: s.idx + 1, total: s.eventos.length }))}</button>`;
-}
 function idiomasHtml(){
   return `<div class="langs" role="group" aria-label="${esc(t('a11y.idioma'))}">${LANGS.map(l => `<button class="lang ${LANG === l.code ? 'on' : ''}" data-act="idioma" data-v="${l.code}" lang="${l.code}" aria-pressed="${LANG === l.code}">${l.label}</button>`).join('')}</div>`;
 }
@@ -17923,7 +18476,6 @@ function pantallaInicio(){
     <h1 tabindex="-1">${esc(t('app.titulo'))}</h1>
     <p class="lema">${esc(t('app.lema'))}</p>
     <div class="menu">
-    ${continuarHtml()}
     ${typeof desafioDiarioHtml === 'function' ? desafioDiarioHtml() : ''}
     <button class="btn primary" data-act="irCrear"><span class="ic" aria-hidden="true">🛡</span>${esc(t('inicio.crear'))}</button>
     <button class="btn" data-act="irElegir"><span class="ic" aria-hidden="true">🏟</span>${esc(t('inicio.elegir'))}</button>
@@ -18043,7 +18595,7 @@ function pantallaCrear(){
 
 /* ---------- director técnico ---------- */
 function dtCard(d, act, idx, etiqueta){
-  return `<div class="club-card static dtcard"><div class="player-avatar" aria-hidden="true">🧢</div><div class="grow"><b>${esc(d.nombre)}</b>
+  return `<div class="club-card static dtcard"><div class="player-avatar av" aria-hidden="true">${typeof avatarSvg === 'function' ? avatarSvg('dt' + d.nombre) : '🧢'}</div><div class="grow"><b>${esc(d.nombre)}</b>
     <div class="mut">${esc(t('dt.estilo.' + d.estilo))} · ${esc(t('dt.nivel', { n: d.rating }))} · ${esc(t('dt.sueldo', { n: fmtCaja(d.sueldo) }))}</div>
     <div class="mut">${esc(t('dt.estilo.' + d.estilo + '.d'))}</div></div>
     <button class="btn sm primary" data-act="${act}" data-v="${idx}">${esc(etiqueta)}</button></div>`;
@@ -18460,8 +19012,7 @@ function onAct(act, v, el){
       ui.mercado.splice(Number(v), 1);
       break; }
     case 'actualizarMercado': ui.mercado = generarCandidatosMercado(state.rng, state.club, 6); break;
-    case 'arrancar': guardarPartida(); ui.screen = 'evento'; ui.volverA = 'evento'; break;
-    case 'continuar': cargarPartida(); break;
+    case 'arrancar': ui.screen = 'evento'; ui.volverA = 'evento'; break;
     case 'opcion': elegirOpcion(Number(v)); { const r = state.resultado.d; feedback((r.gestion + r.prensa + r.resultado + r.vestuario) >= 0); } break;
     case 'siguiente': siguienteEvento(); break;
     case 'irFinal': guardarHist(); ui.screen = 'final'; break;
@@ -18472,11 +19023,7 @@ function onAct(act, v, el){
   }
   render();
 }
-function leerSeed(){
-  const n = Number(String(ui.seed || '').replace(/\D/g, ''));
-  ui.seed = null;
-  return n > 0 ? n : Math.floor(Math.random() * 1e9);
-}
+function leerSeed(){ return Math.floor(Math.random() * 1e9); }
 /* atajos de teclado: 1-4 eligen opción; Enter avanza */
 document.addEventListener('keydown', e => {
   if(e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || ui.dialogo || ui.panel) return;

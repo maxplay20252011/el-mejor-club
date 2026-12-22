@@ -1,5 +1,48 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Volvete Dirigente</title>
-<meta http-equiv="refresh" content="0; url=volvete-dirigente.html">
-</head><body><a href="volvete-dirigente.html">Jugar Volvete Dirigente</a></body></html>
+<meta name="description" content="Una temporada al frente de un club de fútbol, trece decisiones. Sin cuentas, sin guardado, sin instalación.">
+<meta name="theme-color" content="#060910">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 50% -10%,#1b2a52 0,#060910 60%);color:#f1f4fb;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:520px;text-align:center}
+  h1{margin:0 0 8px;font-size:clamp(2rem,8vw,3rem);letter-spacing:-.02em;color:#f5c542}
+  p{margin:8px 0;color:#b7c0d6}
+  .go{display:inline-block;margin:20px 0 10px;padding:14px 28px;border-radius:14px;background:#f5c542;color:#241a00;font-weight:800;text-decoration:none;font-size:1.1rem}
+  .go:focus-visible,.langs a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .langs a{padding:6px 12px;border-radius:999px;border:1px solid #2c3a63;color:#dfe5f5;text-decoration:none;font-size:.9rem}
+  small{display:block;margin-top:22px;color:#7f8aa8}
+</style></head><body><main>
+  <h1>Volvete Dirigente</h1>
+  <p id="d">Una temporada al frente de un club de fútbol, trece decisiones. Sin cuentas, sin guardado, sin instalación.</p>
+  <a class="go" id="g" href="volvete-dirigente.html">Jugar</a>
+  <nav class="langs" aria-label="Idioma / Language">
+    <a href="#es" data-l="es">Español</a><a href="#en" data-l="en">English</a><a href="#pt" data-l="pt">Português</a><a href="#fr" data-l="fr">Français</a><a href="#it" data-l="it">Italiano</a>
+  </nav>
+  <small id="s">Clubes y personajes ficticios. Obra satírica sin vínculo con clubes, ligas ni personas reales.</small>
+</main>
+<script>
+  var T = {
+    es: ['Una temporada al frente de un club de fútbol, trece decisiones. Sin cuentas, sin guardado, sin instalación.', 'Jugar', 'Clubes y personajes ficticios. Obra satírica sin vínculo con clubes, ligas ni personas reales.'],
+    en: ['One season running a football club, thirteen decisions. No accounts, no saving, no install.', 'Play', 'Fictional clubs and characters. A satire with no link to real clubs, leagues or people.'],
+    pt: ['Uma temporada à frente de um clube de futebol, treze decisões. Sem contas, sem salvar, sem instalar.', 'Jogar', 'Clubes e personagens fictícios. Obra satírica sem ligação com clubes, ligas ou pessoas reais.'],
+    fr: ['Une saison à la tête d’un club de football, treize décisions. Sans compte, sans sauvegarde, sans installation.', 'Jouer', 'Clubs et personnages fictifs. Œuvre satirique sans lien avec des clubs, ligues ou personnes réels.'],
+    it: ['Una stagione alla guida di un club di calcio, tredici decisioni. Senza account, senza salvataggi, senza installazione.', 'Gioca', 'Club e personaggi fittizi. Opera satirica senza legami con club, leghe o persone reali.']
+  };
+  function ponerIdioma(l){
+    if(!T[l]) l = 'es';
+    document.documentElement.lang = l;
+    document.getElementById('d').textContent = T[l][0];
+    document.getElementById('g').textContent = T[l][1];
+    document.getElementById('s').textContent = T[l][2];
+    try{ localStorage.setItem('vd_lang', l); }catch(e){}
+  }
+  var h = (location.hash || '').slice(1), n = (navigator.language || 'es').slice(0, 2);
+  ponerIdioma(T[h] ? h : T[n] ? n : 'es');
+  Array.prototype.forEach.call(document.querySelectorAll('.langs a'), function(a){ a.addEventListener('click', function(){ ponerIdioma(a.getAttribute('data-l')); }); });
+</script>
+</body></html>

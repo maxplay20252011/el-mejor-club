@@ -9,7 +9,7 @@ jobs:
         with: { node-version: 20 }
       - run: python3 src/build.py
       - name: Lo versionado debe coincidir con src/
-        run: git diff --exit-code volvete-dirigente.html sw.js
+        run: git diff --exit-code volvete-dirigente.html
       - name: Pruebas del motor
         run: node tools/test.js
       - name: Traducciones completas

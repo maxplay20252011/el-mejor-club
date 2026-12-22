@@ -5,7 +5,7 @@ function crestSvg(c, cls){ return `<div class="crest ${cls || ''}" role="img" ar
 function camisetaSvg(c, cls, nombre){ return `<div class="camiseta ${cls || ''}" role="img" aria-label="${esc(t('a11y.camiseta', { desc: descripcionCamiseta(c) }))}">${buildCamisetaSVG(c, { nombre })}</div>`; }
 
 /* ---------- ajustes de accesibilidad ---------- */
-const A11Y = { fs: 0, hc: false, rm: false, tema: 'oscuro', dalto: false, disl: false, simple: false };
+const A11Y = { fs: 0, hc: false, rm: false, tema: 'oscuro', dalto: false, disl: false, simple: false, touch: false };
 (function cargarA11y(){
   try{ Object.assign(A11Y, JSON.parse(localStorage.getItem('vd_a11y') || '{}')); }catch(e){}
   try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('vd_a11y') === null) A11Y.rm = true; }catch(e){}
@@ -46,7 +46,7 @@ function chipDelta(k, v){
 function playerChip(j, extra){
   if(!j) return '';
   const q = j.cualidad ? `<span class="badge">${CUALIDADES[j.cualidad].icon} ${esc(t('q.' + j.cualidad))}</span>` : '';
-  return `<div class="player-chip"><div class="player-avatar" aria-hidden="true">${j.dorsal !== null && j.dorsal !== undefined ? j.dorsal : '★'}</div>
+  return `<div class="player-chip"><div class="player-avatar av" aria-hidden="true">${typeof avatarSvg === 'function' ? avatarSvg(j.nombreCompleto) : ''}<i>${j.dorsal !== null && j.dorsal !== undefined ? j.dorsal : '★'}</i></div>
     <div><b>${esc(j.nombreCompleto)}</b><div class="mut">${esc(t('pos.' + j.pos))} · ${t('jugador.edad', { n: j.edad })} · ⭐ ${j.rating} ${q}</div></div>${extra || ''}</div>`;
 }
 function disclaimer(){ return `<div class="foot">${esc(t('app.disclaimer'))}</div>`; }
@@ -59,12 +59,6 @@ function selectHtml(k, opts, val, label){
 function difLabel(d){ return t('dif.' + d); }
 
 /* ---------- inicio / elegir ---------- */
-function continuarHtml(){
-  const g = hayGuardado();
-  if(!g) return '';
-  const s = g.state;
-  return `<button class="btn primary" data-act="continuar">${esc(t('inicio.continuar', { club: s.club.nombre, temp: s.temporada || 1, n: s.idx + 1, total: s.eventos.length }))}</button>`;
-}
 function idiomasHtml(){
   return `<div class="langs" role="group" aria-label="${esc(t('a11y.idioma'))}">${LANGS.map(l => `<button class="lang ${LANG === l.code ? 'on' : ''}" data-act="idioma" data-v="${l.code}" lang="${l.code}" aria-pressed="${LANG === l.code}">${l.label}</button>`).join('')}</div>`;
 }
@@ -82,7 +76,6 @@ function pantallaInicio(){
     <h1 tabindex="-1">${esc(t('app.titulo'))}</h1>
     <p class="lema">${esc(t('app.lema'))}</p>
     <div class="menu">
-    ${continuarHtml()}
     ${typeof desafioDiarioHtml === 'function' ? desafioDiarioHtml() : ''}
     <button class="btn primary" data-act="irCrear"><span class="ic" aria-hidden="true">🛡</span>${esc(t('inicio.crear'))}</button>
     <button class="btn" data-act="irElegir"><span class="ic" aria-hidden="true">🏟</span>${esc(t('inicio.elegir'))}</button>
@@ -202,7 +195,7 @@ function pantallaCrear(){
 
 /* ---------- director técnico ---------- */
 function dtCard(d, act, idx, etiqueta){
-  return `<div class="club-card static dtcard"><div class="player-avatar" aria-hidden="true">🧢</div><div class="grow"><b>${esc(d.nombre)}</b>
+  return `<div class="club-card static dtcard"><div class="player-avatar av" aria-hidden="true">${typeof avatarSvg === 'function' ? avatarSvg('dt' + d.nombre) : '🧢'}</div><div class="grow"><b>${esc(d.nombre)}</b>
     <div class="mut">${esc(t('dt.estilo.' + d.estilo))} · ${esc(t('dt.nivel', { n: d.rating }))} · ${esc(t('dt.sueldo', { n: fmtCaja(d.sueldo) }))}</div>
     <div class="mut">${esc(t('dt.estilo.' + d.estilo + '.d'))}</div></div>
     <button class="btn sm primary" data-act="${act}" data-v="${idx}">${esc(etiqueta)}</button></div>`;
@@ -619,8 +612,7 @@ function onAct(act, v, el){
       ui.mercado.splice(Number(v), 1);
       break; }
     case 'actualizarMercado': ui.mercado = generarCandidatosMercado(state.rng, state.club, 6); break;
-    case 'arrancar': guardarPartida(); ui.screen = 'evento'; ui.volverA = 'evento'; break;
-    case 'continuar': cargarPartida(); break;
+    case 'arrancar': ui.screen = 'evento'; ui.volverA = 'evento'; break;
     case 'opcion': elegirOpcion(Number(v)); { const r = state.resultado.d; feedback((r.gestion + r.prensa + r.resultado + r.vestuario) >= 0); } break;
     case 'siguiente': siguienteEvento(); break;
     case 'irFinal': guardarHist(); ui.screen = 'final'; break;
@@ -631,11 +623,7 @@ function onAct(act, v, el){
   }
   render();
 }
-function leerSeed(){
-  const n = Number(String(ui.seed || '').replace(/\D/g, ''));
-  ui.seed = null;
-  return n > 0 ? n : Math.floor(Math.random() * 1e9);
-}
+function leerSeed(){ return Math.floor(Math.random() * 1e9); }
 /* atajos de teclado: 1-4 eligen opción; Enter avanza */
 document.addEventListener('keydown', e => {
   if(e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || ui.dialogo || ui.panel) return;

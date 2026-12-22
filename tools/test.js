@@ -1,12 +1,12 @@
 // Pruebas del motor del juego (sin navegador). Uso: node tools/test.js
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const dir = path.join(__dirname, '..', 'src');
-const orden = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'i18n.js', 'i18n_es.js', 'crest.js', 'clubes.js', 'jugadores.js', 'liga.js', 'temporada.js', 'camiseta.js', 'i18n_extra.js', 'juego.js'];
+const orden = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'eventos3.js', 'i18n.js', 'i18n_es.js', 'crest.js', 'clubes.js', 'jugadores.js', 'liga.js', 'temporada.js', 'camiseta.js', 'i18n_extra.js', 'juego.js', 'ideas.js'];
 const almacen = {};
 const ctx = { console, Math, Date, Intl, JSON, window: {}, navigator: { language: 'es' }, localStorage: { getItem: k => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: k => { delete almacen[k]; } }, document: { documentElement: {}, title: '', getElementById(){ return null; } } };
 vm.createContext(ctx);
 vm.runInContext(orden.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') +
-  '\n;this.__x={get state(){return state;},set state(v){state=v;},iniciarPartida,inicializarPool,eventoActual,ctxParaEvento,elegirOpcion,siguienteEvento,terminarHook,veredicto,miPuesto,CLUBES,ui,mulberry32,fijarIdioma,construirDiccionarioEs,crearLiga,tablaLiga,zonaLiga,jugarFechasHasta,guardarPartida,cargarPartida,hayGuardado,proximaTemporada,cerrarTemporada,LIGA_N,FECHAS,t,I18N,hashStr};', ctx);
+  '\n;this.__x={get state(){return state;},set state(v){state=v;},iniciarPartida,inicializarPool,eventoActual,ctxParaEvento,elegirOpcion,siguienteEvento,terminarHook,veredicto,miPuesto,CLUBES,ui,mulberry32,fijarIdioma,construirDiccionarioEs,crearLiga,tablaLiga,zonaLiga,jugarFechasHasta,proximaTemporada,cerrarTemporada,pedirPrestamo,pagarDeuda,estadoReto,alCerrarMandato,votosElecciones,rachas,estadPartido,climaPartido,interesDeuda,RETOS,LIGA_N,FECHAS,t,I18N,hashStr};', ctx);
 const X = ctx.__x;
 X.fijarIdioma('es'); X.construirDiccionarioEs(); X.inicializarPool();
 
@@ -83,19 +83,48 @@ prueba('descenso: terminar último pasa a segunda; ascenso: top 2 vuelve a prime
   ctx.miPuesto = () => 1; X.proximaTemporada(); assert.strictEqual(X.state.division, 1); assert.strictEqual(X.state.avisoDiv, 'sube');
   ctx.miPuesto = sup;
 });
-prueba('guardar y cargar conserva el estado y el generador', () => {
+prueba('la partida no se guarda en ningun lado', () => {
+  Object.keys(almacen).forEach(k => delete almacen[k]);
   empezar('medio', 818); const ev = X.eventoActual(); X.state.ctx = X.ctxParaEvento(ev); X.elegirOpcion(0); X.siguienteEvento();
-  X.guardarPartida(); const antes = JSON.stringify(X.state.stats), idx = X.state.idx;
-  assert.ok(X.hayGuardado());
-  X.cargarPartida(); assert.strictEqual(JSON.stringify(X.state.stats), antes); assert.strictEqual(X.state.idx, idx);
-  assert.strictEqual(typeof X.state.rng(), 'number');
+  assert.deepStrictEqual(Object.keys(almacen).filter(k => /save|slot|hist|diario/.test(k)), [], 'no debe haber claves de partida');
+  assert.strictEqual(typeof X.guardarPartida, 'undefined'); assert.strictEqual(typeof X.hayGuardado, 'undefined');
 });
-prueba('una partida guardada vieja (sin curva ni táctica) se migra al cargar', () => {
-  empezar('medio', 3); X.guardarPartida();
-  const g = JSON.parse(almacen['vd_save_v2']); delete g.state.curva; delete g.state.tactica; delete g.state.division; delete g.state.notasLesion;
-  almacen['vd_save_v2'] = JSON.stringify(g);
-  X.cargarPartida();
-  assert.strictEqual(X.state.division, 1); assert.strictEqual(X.state.tactica, 'equilibrada'); assert.ok(Array.isArray(X.state.curva)); assert.ok(Array.isArray(X.state.notasLesion));
+
+prueba('no quedan restos de codigo de partida, guardado ni instalacion en el juego armado', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'volvete-dirigente.html'), 'utf8');
+  ['final.codigo', 'jugarSeed', 'beforeinstallprompt', 'serviceWorker.register', 'rel="manifest"', 'guardarPartida('].forEach(x => assert.ok(!html.includes(x), 'sobra: ' + x));
+});
+
+console.log('Ideas v4');
+prueba('reto caja_cero arranca sin plata', () => {
+  X.ui.reto = 'caja_cero'; empezar('medio', 901); X.ui.reto = null;
+  assert.strictEqual(X.state.reto, 'caja_cero'); assert.strictEqual(X.state.stats.caja, 0);
+});
+prueba('banco: prestamo suma caja y deuda, tope, pago total', () => {
+  X.ui.reto = null; empezar('medio', 902); const c0 = X.state.stats.caja;
+  X.pedirPrestamo(250); assert.strictEqual(X.state.stats.caja, c0 + 250); assert.strictEqual(X.state.deuda, 250);
+  X.pedirPrestamo(250); X.pedirPrestamo(250); assert.ok(X.state.deuda <= 500, 'respeta el tope');
+  assert.ok(X.interesDeuda() > 0, 'hay interes si hay deuda');
+  X.state.stats.caja = 1000; X.pagarDeuda('todo'); assert.strictEqual(X.state.deuda, 0); assert.strictEqual(X.interesDeuda(), 0);
+});
+prueba('reto sin_vender se cumple solo si no se vende a nadie', () => {
+  X.ui.reto = 'sin_vender'; empezar('medio', 903); X.ui.reto = null;
+  assert.strictEqual(X.estadoReto().ok, true); X.state.ventas = 1; assert.strictEqual(X.estadoReto().ok, false);
+});
+prueba('elecciones de socios e inflacion al cerrar mandato', () => {
+  X.ui.reto = null; empezar('medio', 904); X.state.dt = { nombre: 'DT', sueldo: 100 };
+  const pct = X.votosElecciones(X.state.stats, 1); assert.ok(pct >= 0 && pct <= 100);
+  X.alCerrarMandato(X.state, 1); assert.strictEqual(X.state.dt.sueldo, 106); assert.ok(X.state.eleccion);
+});
+prueba('estadisticas y clima de partido son deterministas', () => {
+  empezar('medio', 905); const p = { f: 3, rival: 'Rival', gf: 2, ga: 1, pts: 3, tac: 'equilibrada' };
+  const a = JSON.stringify(X.estadPartido(p)), b = JSON.stringify(X.estadPartido(p));
+  assert.strictEqual(a, b); assert.strictEqual(X.climaPartido(p), X.climaPartido(p));
+  assert.ok(['sol', 'lluvia', 'viento', 'calor', 'niebla'].indexOf(X.climaPartido(p)) >= 0);
+});
+prueba('rachas devuelve conteos coherentes', () => {
+  empezar('medio', 906); X.state.partidos = [{ f: 1, rival: 'A', gf: 2, ga: 0, pts: 3 }, { f: 2, rival: 'B', gf: 1, ga: 1, pts: 1 }, { f: 3, rival: 'C', gf: 3, ga: 0, pts: 3 }];
+  const r = X.rachas(); assert.strictEqual(r.n, 3); assert.strictEqual(r.sinPerder, 3); assert.ok(r.victorias >= 1);
 });
 
 console.log('Textos');
