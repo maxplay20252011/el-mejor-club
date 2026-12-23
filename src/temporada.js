@@ -162,13 +162,16 @@ function nuevaCopa(){ return { ronda: 0, estado: 'activa', partidos: [] }; }
 function copaPendiente(){
   return state.copa.estado === 'activa' && COPA_IDX[state.copa.ronda] === state.idx;
 }
-function jugarCopa(){
-  const c = state.copa, r = c.ronda, rng = state.rng;
+function fuerzaCopa(rng){
+  const r = state.copa.ronda;
   const propia = ratingTitulares(state.plantel, state.titulares) + (state.stats.vestuario - 50) / 10 + (state.dt ? (state.dt.rating - 65) / 12 : 0);
   const rival = 58 + rng() * 18 + r * 4;
   const p = clamp(0.5 + (propia - rival) / 50, 0.1, 0.9);
   const rivales = state.liga.rivales;
-  const nombreRival = rivales[Math.floor(rng() * rivales.length)].nombre;
+  return { p, nombre: rivales[Math.floor(rng() * rivales.length)].nombre };
+}
+function jugarCopa(){
+  const r = state.copa.ronda, rng = state.rng, { p, nombre: nombreRival } = fuerzaCopa(rng);
   let gf, ga, pen = null, gano;
   const x = rng();
   if(x < 0.14){                                    // empate y penales
@@ -179,12 +182,17 @@ function jugarCopa(){
     gano = rng() < p;
     if(gano){ gf = 1 + Math.floor(rng() * 3); ga = Math.floor(rng() * gf); } else { ga = 1 + Math.floor(rng() * 3); gf = Math.floor(rng() * ga); }
   }
+  return cerrarCopa({ ronda: r, rival: nombreRival, gf, ga, pen, gano });
+}
+/* premio, animo y avance de ronda: lo usan la copa simulada y la copa en vivo */
+function cerrarCopa(m){
+  const c = state.copa, r = m.ronda, gano = m.gano;
   const premio = gano ? 25 * (r + 1) + (r === 3 ? 150 : 0) : 0;
   const d = gano ? { gestion: r === 3 ? 8 : 2, prensa: r === 3 ? 6 : 0, caja: premio } : { gestion: -2, prensa: 0, caja: 0 };
   state.stats.gestion = clamp(state.stats.gestion + d.gestion, 0, 100);
   state.stats.prensa = clamp(state.stats.prensa + d.prensa, 0, 100);
   state.stats.caja += d.caja;
-  const m = { ronda: r, rival: nombreRival, gf, ga, pen, gano, premio };
+  m.premio = premio;
   c.partidos.push(m);
   if(gano){ c.ronda++; if(c.ronda >= 4) c.estado = 'campeon'; } else c.estado = 'eliminado';
   state.copaUltima = m;
@@ -229,6 +237,7 @@ function proximoHook(){
   if(state.idx === IDX_RENOV && !state.hooks.renov){ state.hooks.renov = true; if(vencenContrato().length) return 'renov'; }
   if(copaPendiente() && !state.hooks['copa' + state.copa.ronda]){ state.hooks['copa' + state.copa.ronda] = true; return 'copa'; }
   if(state.idx === IDX_INVIERNO && !state.hooks.invierno){ state.hooks.invierno = true; state.invierno = { ofertas: generarOfertasInvierno(state.rng), juveniles: generarJuveniles(state.rng), dts: null, vendidos: [] }; return 'invierno'; }
+  if(typeof hookDiversion === 'function') return hookDiversion();
   return null;
 }
 

@@ -1,6 +1,6 @@
 /* ===================== Extras v3: desafio diario, partido en vivo, historia, tutorial (sin guardado de partidas, sin instalacion) ===================== */
 
-const VERSION = '3.0.0';
+const VERSION = '5.0.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
 const DEBUG = /[?&]debug=1/.test(typeof location !== 'undefined' ? location.search : '') || lsGet('vd_debug', '0') === '1';
@@ -78,7 +78,7 @@ function panelExtraHtml(){
   const btn = (v, txt) => `<button class="btn ghost" data-act="abrirDialogo" data-v="${v}">${esc(txt)}</button>`;
   return `<div class="label">${esc(t('tema.titulo'))}</div>
     <div class="tabs sm">${temas.map(([v, l]) => `<button class="tab ${A11Y.tema === v ? 'on' : ''}" data-act="tema" data-v="${v}" aria-pressed="${A11Y.tema === v}">${esc(l)}</button>`).join('')}</div>
-    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}${sw('toggleTouch', A11Y.touch, t('a11y.touch'))}
+    ${sw('toggleDalto', A11Y.dalto, t('a11y.dalto'))}${sw('toggleDisl', A11Y.disl, t('a11y.disl'))}${sw('toggleSimple', A11Y.simple, t('a11y.simple'))}${sw('toggleTouch', A11Y.touch, t('a11y.touch'))}${sw('toggleJuegos', A11Y.juegos !== false, t('a11y.juegos'))}
     <div class="label">${esc(t('aj.datos'))}</div>
     ${btn('stats', t('aj.stats'))}${btn('tutorial', t('aj.tutorial'))}${btn('atajos', t('aj.atajos'))}
     ${document.fullscreenEnabled ? `<button class="btn ghost" data-act="pantallaCompleta">${esc(t('aj.pantalla'))}</button>` : ''}
@@ -196,7 +196,7 @@ function descargarHistoria(){
   tarjetaVertical(cv => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'volvete-dirigente-historia.png'; document.body.appendChild(a); a.click(); a.remove(); });
 }
 function botonesFinalExtra(){
-  return `<button class="btn" data-act="descargarHistoria">${esc(t('final.historia'))}</button><button class="btn ghost" data-act="irHistoria">${esc(t('btn.historia'))}</button>`;
+  return `<button class="btn" data-act="irPelicula">🎬 ${esc(t('peli.otra'))}</button><button class="btn" data-act="descargarHistoria">${esc(t('final.historia'))}</button><button class="btn ghost" data-act="irHistoria">${esc(t('btn.historia'))}</button>`;
 }
 function extraFinalHtml(){
   if(!state) return '';

@@ -345,7 +345,10 @@ function insertarEncadenado(flag){
 
 /* pantallas intermedias: renovaciones, copa, mercado de invierno */
 function entrarHook(h){
-  if(h === 'copa') jugarCopa();
+  if(h === 'copa'){
+    if(typeof diversionActiva === 'function' && diversionActiva()){ iniciarCopaVivo(); ui.screen = 'copaVivo'; return; }
+    jugarCopa();
+  }
   ui.screen = h;
 }
 function terminarHook(){
@@ -498,6 +501,7 @@ function logros(){
   if(state.encadenados >= 3) add('🎲', 'domino');
   if(state.temporada >= 3 && !fin) add('📆', 'carrera');
   if(typeof logrosIdeas === 'function') logrosIdeas(L, add, fin, pos);
+  if(typeof logrosDiversion === 'function') logrosDiversion(add);
   return L;
 }
 /* Nada de la partida se guarda: el historial vive solo en memoria mientras la pagina esta abierta. */

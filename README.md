@@ -45,6 +45,15 @@ Rediseño visual (temas oscuro, claro y colores del club; modo daltónico, tipog
 ## Novedades v4
 Retos de reglas (sin vender, sin escándalos, caja en cero, relajado, duro), banco y préstamos con interés, elecciones de socios e inflación al cerrar cada mandato, 6 eventos nuevos (vicepresidente traidor, auditoría, rumor falso, carta documento, representante, donación), clima y estadísticas en cada partido, rachas y gráfico de caja, sala de trofeos de la sesión, avatares dibujados, temas retro/diario/TV, botones grandes, lectura en voz alta y panel `?debug=1`.
 
+## Novedades v5
+- **Minijuegos** entre decisiones: penal del presidente, regateo, conferencia de prensa, orden del día y asado del plantel. Cuatro por temporada, siempre se pueden saltar.
+- **Celular del presidente**: llegan mensajes y cada respuesta tiene consecuencias.
+- **Rueda del destino**: dos giros por temporada, con la opción de desafiar al destino.
+- **Copa en vivo**: leés la jugada, levantás a la tribuna y le gritás al técnico; acertar mejora las chances.
+- **Película final** de la temporada, que se puede volver a ver.
+
+Los minijuegos y la copa en vivo se apagan desde ⚙.
+
 ## Pruebas
 - `node tools/test.js` — pruebas del motor (determinismo, que nada se guarde, retos, banco, lesiones, descenso…).
 - `node tools/i18n_check.js` — las 5 lenguas tienen todas las claves y el código no usa claves inexistentes.

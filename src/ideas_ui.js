@@ -27,7 +27,7 @@ function menuExtraHtml(){
 /* ---------- botones de la pantalla de eventos ---------- */
 function botonesIdeasHtml(){
   const voz = typeof window !== 'undefined' && 'speechSynthesis' in window ? `<button class="btn ghost sm" data-act="leerVoz">🔊 ${esc(t('voz.leer'))}</button>` : '';
-  return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="banco">🏦 ${esc(t('banco.btn'))}</button>${voz}`;
+  return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="banco">🏦 ${esc(t('banco.btn'))}</button>${typeof botonesDivHtml === 'function' ? botonesDivHtml() : ''}${voz}`;
 }
 
 /* ---------- dialogos: banco y sala de trofeos ---------- */
@@ -91,7 +91,7 @@ function onActIdeas(act, v){
     case 'pagarDeuda': pagarDeuda(v); render(); return true;
     case 'leerVoz': leerEventoEnVoz(); return true;
     case 'toggleTouch': A11Y.touch = !A11Y.touch; aplicarA11y(); render(); return true;
-    default: return false;
+    default: return typeof onActDiversion === 'function' ? onActDiversion(act, v) : false;
   }
 }
 

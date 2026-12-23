@@ -21,6 +21,10 @@ for (const lang of ['es', 'en', 'pt', 'fr', 'it']) {
         else if (s === 'evento') go('opcion', 0);
         else if (s === 'resultado') go('siguiente') || go('irFinal');
         else if (s === 'invierno') go('invListo');
+        else if (s === 'minijuego') go('miniSeguir');
+        else if (s === 'copaVivo') go('cvSeguir') || go('cvAuto');
+        else if (s === 'diario') go('irFinal');
+        else if (s === 'pelicula') go('peliFin');
         else { const skip = ['idioma', 'abrirAjustes', 'toggleSonido', 'irMercado', 'irPlantel', 'irTabla', 'irFormacion', 'verPartido', 'noop', 'tutoSig', 'tutoFin', 'abrirDialogo', 'invVender', 'invDT']; const b = [...document.querySelectorAll('#app [data-act]')].find(e => !skip.includes(e.dataset.act)); if (b) b.click(); }
       });
     }

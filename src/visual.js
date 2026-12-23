@@ -112,6 +112,7 @@ function postRender(pantalla){
   h.dir = (typeof LANG !== 'undefined' && LANG === 'ar') ? 'rtl' : 'ltr';
   if(typeof gestionarTimerPartido === 'function') gestionarTimerPartido();
   if(typeof ideasPostRender === 'function') ideasPostRender(pantalla);
+  if(typeof divPostRender === 'function') divPostRender(pantalla);
   if(typeof state !== 'undefined' && state && state.avisoDiv && pantalla !== 'inicio'){ const k = state.avisoDiv; state.avisoDiv = null; setTimeout(() => toast(t(k === 'sube' ? 'div.sube' : 'div.baja')), 500); }
   if(pantalla === 'evento' && !ui.dialogo && typeof mostrarTutorial === 'function' && lsGet('vd_tuto', '0') !== '1'){ mostrarTutorial(false); render(); return; }
   if(pantalla === 'final' && state && !state.fin && !state._confeti){

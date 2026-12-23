@@ -312,6 +312,7 @@ function pantallaEvento(){
   return `<div class="screen">${hud()}
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${state.eventos.length}" aria-valuenow="${state.idx}"><div style="width:${(state.idx / state.eventos.length) * 100}%"></div></div>
     <div class="evmeta"><span class="cat" data-cat="${esc(ev.cat)}">${esc(t('cat.' + ev.cat))}</span><span>${esc(t('evento.n', { n: state.idx + 1, total: state.eventos.length }))}</span><span>🎯 ${esc(objetivo().cumplido ? t('evento.objok') : t('evento.objmal'))}</span><span>📊 ${ordinal(miPuesto())}</span></div>
+    ${typeof avisoCelularHtml === 'function' ? avisoCelularHtml() : ''}
     <div class="evcard" data-cat="${esc(ev.cat)}"><h2 tabindex="-1">${esc(sustituirTexto(ev.titulo, ctx))}</h2>
     ${playerChip(ctx.jugador)}
     <p class="ctx">${esc(sustituirTexto(ev.contexto, ctx))}</p></div>
