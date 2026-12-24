@@ -1,6 +1,6 @@
 /* ===================== Extras v3: desafio diario, partido en vivo, historia, tutorial (sin guardado de partidas, sin instalacion) ===================== */
 
-const VERSION = '5.0.0';
+const VERSION = '6.0.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
 const DEBUG = /[?&]debug=1/.test(typeof location !== 'undefined' ? location.search : '') || lsGet('vd_debug', '0') === '1';
@@ -338,7 +338,7 @@ function onActMas(act, v, el){
     case 'toggleDalto': A11Y.dalto = !A11Y.dalto; aplicarA11y(); break;
     case 'toggleDisl': A11Y.disl = !A11Y.disl; aplicarA11y(); break;
     case 'toggleSimple': A11Y.simple = !A11Y.simple; aplicarA11y(); break;
-    case 'abrirDialogo': ui.panel = false; ui.dialogo = v; if(v === 'tutorial') ui.tuto = 1; break;
+    case 'abrirDialogo': ui.panel = false; ui.dialogo = v; ui.dlgRes = null; if(v === 'tutorial') ui.tuto = 1; break;
     case 'cerrarDialogo': ui.dialogo = null; break;
     case 'tutoSig': ui.tuto = Math.min(4, (ui.tuto || 1) + 1); break;
     case 'tutoFin': lsSet('vd_tuto', '1'); ui.dialogo = null; break;

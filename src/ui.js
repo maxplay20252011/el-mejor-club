@@ -308,7 +308,7 @@ function tagsOpcion(o){
 function pantallaEvento(){
   const ev = eventoActual();
   if(!state.ctx) state.ctx = ctxParaEvento(ev);
-  const ctx = state.ctx;
+  const ctx = state.ctx, ciego = typeof cosasCiego === 'function' && cosasCiego();
   return `<div class="screen">${hud()}
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${state.eventos.length}" aria-valuenow="${state.idx}"><div style="width:${(state.idx / state.eventos.length) * 100}%"></div></div>
     <div class="evmeta"><span class="cat" data-cat="${esc(ev.cat)}">${esc(t('cat.' + ev.cat))}</span><span>${esc(t('evento.n', { n: state.idx + 1, total: state.eventos.length }))}</span><span>🎯 ${esc(objetivo().cumplido ? t('evento.objok') : t('evento.objmal'))}</span><span>📊 ${ordinal(miPuesto())}</span></div>
@@ -316,7 +316,7 @@ function pantallaEvento(){
     <div class="evcard" data-cat="${esc(ev.cat)}"><h2 tabindex="-1">${esc(sustituirTexto(ev.titulo, ctx))}</h2>
     ${playerChip(ctx.jugador)}
     <p class="ctx">${esc(sustituirTexto(ev.contexto, ctx))}</p></div>
-    <div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><i class="key" aria-hidden="true">${i + 1}</i><b>${esc(sustituirTexto(o.texto, ctx))}</b><span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span></button>`).join('')}</div>
+    <div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><i class="key" aria-hidden="true">${i + 1}</i><b>${esc(sustituirTexto(o.texto, ctx))}</b>${ciego ? '' : `<span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span>`}</button>`).join('')}</div>${ciego ? `<p class="mut center">🙈 ${esc(t('cosas.ciego'))}</p>` : ''}
     <div class="rowbtn"><button class="btn ghost sm" data-act="irPlantel">${esc(t('btn.plantel'))}</button><button class="btn ghost sm" data-act="irMercado">${esc(t('btn.mercado'))}</button><button class="btn ghost sm" data-act="irFormacion">${esc(t('btn.formacion'))}</button><button class="btn ghost sm" data-act="irTabla">${esc(t('btn.tabla'))}</button><button class="btn ghost sm" data-act="irClub">${esc(t('btn.club'))}</button>${typeof botonesEventoExtra === 'function' ? botonesEventoExtra() : ''}</div>
   </div>`;
 }
@@ -330,7 +330,7 @@ function pantallaResultado(){
     <div class="reac"><div><span aria-hidden="true">${hinchada[0]}</span><small>${esc(hinchada[1])}</small></div><div><span aria-hidden="true">${prensa[0]}</span><small>${esc(prensa[1])}</small></div></div>
     <p class="ctx" tabindex="-1" id="resMsg">${esc(r.msg)}</p>
     <div class="chips">${chipDelta('gestion', d.gestion)}${chipDelta('prensa', d.prensa)}${chipDelta('resultado', d.resultado)}${chipDelta('caja', d.caja)}${chipDelta('vestuario', d.vestuario)}</div>
-    ${r.notas.map(n => `<div class="nota">${esc(n)}</div>`).join('')}${warn}${fin}
+    ${r.notas.map(n => `<div class="nota">${esc(n)}</div>`).join('')}${warn}${fin}${typeof cosasResultadoHtml === 'function' ? cosasResultadoHtml() : ''}
     <button class="btn primary" data-act="siguiente">${esc(state.fin || state.idx + 1 >= state.eventos.length ? t('res.cierre') : t('res.siguiente'))}</button>
     ${typeof botonesResultadoExtra === 'function' ? botonesResultadoExtra() : ''}
   </div>`;

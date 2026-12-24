@@ -327,6 +327,7 @@ function elegirOpcion(i){
     if(a){ state.flags[a[0]] = true; insertarEncadenado(a[0]); }
   }
   if(typeof alElegirOpcion === 'function') alElegirOpcion(ev, res);
+  if(typeof cosasTrasDecision === 'function') cosasTrasDecision(i);
   if(state.reto === 'relajado'){ /* sin destitucion ni quiebra */ }
   else if(state.stats.gestion <= 0) state.fin = 'destituido';
   else if(state.stats.caja <= -250) state.fin = 'quiebra';

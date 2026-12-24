@@ -1,12 +1,12 @@
 // Pruebas del motor del juego (sin navegador). Uso: node tools/test.js
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const dir = path.join(__dirname, '..', 'src');
-const orden = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'eventos3.js', 'i18n.js', 'i18n_es.js', 'crest.js', 'clubes.js', 'jugadores.js', 'liga.js', 'temporada.js', 'camiseta.js', 'i18n_extra.js', 'juego.js', 'ideas.js', 'diversion_t.js', 'diversion.js'];
+const orden = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'eventos3.js', 'i18n.js', 'i18n_es.js', 'crest.js', 'clubes.js', 'jugadores.js', 'liga.js', 'temporada.js', 'camiseta.js', 'i18n_extra.js', 'juego.js', 'ideas.js', 'diversion_t.js', 'diversion.js', 'cosas_es.js', 'cosas_en.js', 'cosas_pt.js', 'cosas_fr.js', 'cosas_it.js', 'cosas.js'];
 const almacen = {};
 const ctx = { console, Math, Date, Intl, JSON, window: {}, navigator: { language: 'es' }, localStorage: { getItem: k => (k in almacen ? almacen[k] : null), setItem: (k, v) => { almacen[k] = String(v); }, removeItem: k => { delete almacen[k]; } }, document: { documentElement: {}, title: '', getElementById(){ return null; } } };
 vm.createContext(ctx);
 vm.runInContext(orden.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') +
-  '\n;this.__x={dv,aplicarDiv,terminarMini,responderMensaje,actualizarCelular,sinResponder,MENSAJES,girarRueda,dobleONada,iniciarCopaVivo,alentarCopa,gritarCopa,ESCENAS_COPA,guionPelicula,estiloDirigente,logros,get state(){return state;},set state(v){state=v;},iniciarPartida,inicializarPool,eventoActual,ctxParaEvento,elegirOpcion,siguienteEvento,terminarHook,veredicto,miPuesto,CLUBES,ui,mulberry32,fijarIdioma,construirDiccionarioEs,crearLiga,tablaLiga,zonaLiga,jugarFechasHasta,proximaTemporada,cerrarTemporada,pedirPrestamo,pagarDeuda,estadoReto,alCerrarMandato,votosElecciones,rachas,estadPartido,climaPartido,interesDeuda,RETOS,LIGA_N,FECHAS,t,I18N,hashStr};', ctx);
+  '\n;this.__x={COSAS_T,OBJETOS,SORPRESAS,PERSONALIDADES,CARTAS,OFICINA,MISION_OK,cuantasCosas,cz,revisarMisiones,usarObjeto,resolverSorpresa,elegirCarta,elegirPersonalidad,cartasEnMesa,cosasCiego,tocarOficina,puedeExcusarse,excusasDeHoy,ponerExcusa,premiosAbsurdos,dv,aplicarDiv,terminarMini,responderMensaje,actualizarCelular,sinResponder,MENSAJES,girarRueda,dobleONada,iniciarCopaVivo,alentarCopa,gritarCopa,ESCENAS_COPA,guionPelicula,estiloDirigente,logros,get state(){return state;},set state(v){state=v;},iniciarPartida,inicializarPool,eventoActual,ctxParaEvento,elegirOpcion,siguienteEvento,terminarHook,veredicto,miPuesto,CLUBES,ui,mulberry32,fijarIdioma,construirDiccionarioEs,crearLiga,tablaLiga,zonaLiga,jugarFechasHasta,proximaTemporada,cerrarTemporada,pedirPrestamo,pagarDeuda,estadoReto,alCerrarMandato,votosElecciones,rachas,estadPartido,climaPartido,interesDeuda,RETOS,LIGA_N,FECHAS,t,I18N,hashStr};', ctx);
 const X = ctx.__x;
 X.fijarIdioma('es'); X.construirDiccionarioEs(); X.inicializarPool();
 
@@ -131,16 +131,19 @@ console.log('Diversión v5');
 /* juega una temporada con todo prendido: minijuegos, celular, rueda y copa en vivo */
 function temporadaDivertida(seed, dif){
   X.ui.reto = null; X.ui.vivo = true; empezar(dif || 'medio', seed); const vistas = [];
+  X.elegirPersonalidad(X.cz().pers[seed % 4]); X.elegirCarta(seed % 3);
   let g = 0;
   while(X.ui.screen !== 'diario' && g++ < 40){
     const ev = X.eventoActual(); if(!ev) break;
+    X.revisarMisiones(); if(g % 2) X.usarObjeto(0); X.tocarOficina(g); if(X.puedeExcusarse()) X.ponerExcusa(X.excusasDeHoy()[g % 3]);
     X.actualizarCelular().forEach((m, i) => { if(m.r === null) X.responderMensaje(i, seed % 2); });
     if(g === 3 || g === 9){ X.girarRueda(); if(seed % 3) X.dobleONada(); }
     X.state.ctx = X.ctxParaEvento(ev); X.elegirOpcion(g % ev.opciones.length); X.siguienteEvento();
     let h = 0;
-    while(['renov', 'copa', 'invierno', 'copaVivo', 'minijuego'].includes(X.ui.screen) && h++ < 12){
+    while(['renov', 'copa', 'invierno', 'copaVivo', 'minijuego', 'sorpresa'].includes(X.ui.screen) && h++ < 12){
       vistas.push(X.ui.screen);
       if(X.ui.screen === 'copaVivo'){ while(!X.state.copaVivo.fin){ X.alentarCopa(); X.gritarCopa(X.ESCENAS_COPA[X.state.copaVivo.esc[X.state.copaVivo.seg]].ok); } }
+      if(X.ui.screen === 'sorpresa') X.resolverSorpresa(seed % 2);
       if(X.ui.screen === 'minijuego') X.terminarMini(X.state.miniActual, (seed + h) % 4);
       X.terminarHook();
     }
@@ -199,10 +202,64 @@ prueba('los textos con lista tienen la misma cantidad en cada idioma y los mensa
 prueba('el juego armado tiene exactamente los mismos datos que src/ (la compactación no cambia nada)', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'volvete-dirigente.html'), 'utf8');
   const p = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>')).split(/\/\* ===== (\S+\.js) ===== \*\/\n/), arm = {}, ord = [];
-  for(let i = 1; i < p.length; i += 2){ arm[p[i]] = p[i + 1]; if(!/^(ui|ui2|extras|ideas_ui|diversion_ui|visual)\.js$/.test(p[i])) ord.push(p[i]); }
+  for(let i = 1; i < p.length; i += 2){ arm[p[i]] = p[i + 1]; if(!/^(ui|ui2|extras|ideas_ui|diversion_ui|cosas_ui|visual)\.js$/.test(p[i])) ord.push(p[i]); }
   const datos = leer => { const c = { console, Math, Date, Intl, JSON, window: {}, navigator: { language: 'es' }, localStorage: { getItem(){ return null; }, setItem(){} }, document: { documentElement: {}, getElementById(){ return null; } } }; vm.createContext(c);
-    vm.runInContext(ord.map(leer).join('\n') + '\n;construirDiccionarioEs();this.o=JSON.stringify([I18N,SIMBOLOS_I18N,PAISES_I18N,PAISES,CLUBES,LANGS.map(l=>expandirPlantillas(PLANTILLAS_EVENTOS,l.code)),PAISES.map(p=>[listaNombres(p.code),listaApellidos(p.code)])])', c); return c.o; };
+    vm.runInContext(ord.map(leer).join('\n') + '\n;construirDiccionarioEs();this.o=JSON.stringify([I18N,COSAS_T,SIMBOLOS_I18N,PAISES_I18N,PAISES,CLUBES,LANGS.map(l=>expandirPlantillas(PLANTILLAS_EVENTOS,l.code)),PAISES.map(p=>[listaNombres(p.code),listaApellidos(p.code)])])', c); return c.o; };
   assert.ok(datos(f => fs.readFileSync(path.join(dir, f), 'utf8')) === datos(f => arm[f]), 'los datos no coinciden: correr python src/build.py');
+});
+
+console.log('Las 300 (v6)');
+const IDIOMAS = ['es', 'en', 'pt', 'fr', 'it'];
+function conTodo(seed, dif){ X.ui.reto = null; X.ui.vivo = true; empezar(dif || 'medio', seed); return X.cz(); }
+prueba('son exactamente 300 y cada lista tiene lo mismo en los 5 idiomas', () => {
+  const T = X.COSAS_T; assert.strictEqual(X.cuantasCosas(), 300);
+  IDIOMAS.forEach(l => Object.keys(T.es).forEach(k => {
+    if(Array.isArray(T.es[k])){ assert.strictEqual(T[l][k].length, T.es[k].length, l + k); T[l][k].forEach((x, i) => { assert.strictEqual(x.split('|').length, T.es[k][i].split('|').length, l + k + i); assert.ok(x.split('|').every(p => p.trim()), l + k + i); assert.deepStrictEqual(x.match(/\{\w+\}/g), T.es[k][i].match(/\{\w+\}/g), l + k + i); }); assert.strictEqual(new Set(T[l][k]).size, T[l][k].length, 'repetido en ' + l + ' ' + k); }
+    else assert.deepStrictEqual(Object.keys(T[l][k]).sort(), Object.keys(T.es[k]).sort(), l + k); }));
+  [['obj', X.OBJETOS], ['sor', X.SORPRESAS], ['per', X.PERSONALIDADES], ['car', X.CARTAS], ['ofi', X.OFICINA], ['mis', X.MISION_OK]].forEach(([k, a]) => assert.strictEqual(a.length, T.es[k].length, k));
+});
+prueba('todos los objetos, sorpresas, cartas y personalidades hacen algo y dejan los indicadores en rango', () => {
+  const sano = () => ['gestion', 'prensa', 'vestuario'].forEach(k => assert.ok(X.state.stats[k] >= 1 && X.state.stats[k] <= 100, k));
+  const algo = r => assert.ok(Object.keys(r.d).length || r.x.length);
+  X.OBJETOS.forEach((o, i) => { const c = conTodo(100 + i); X.revisarMisiones(); c.objs = [i]; const r = X.usarObjeto(0); algo(r); sano(); assert.strictEqual(c.usados, 1); assert.strictEqual(X.usarObjeto(99), null); });
+  X.SORPRESAS.forEach((o, i) => [0, 1].forEach(r => { const c = conTodo(200 + i); c.sorAct = { i, r: null }; algo(X.resolverSorpresa(r)); assert.strictEqual(X.resolverSorpresa(r), null, 'no se cobra dos veces'); sano(); }));
+  X.CARTAS.forEach((o, i) => { const c = conTodo(300 + i); c.cartas = [i, 1, 2]; const r = X.elegirCarta(0); assert.ok(Object.keys(r.d).length || r.x.length || o.f || o.cada, 'carta ' + i); assert.strictEqual(X.elegirCarta(1), null); sano(); });
+  X.PERSONALIDADES.forEach((o, i) => { const c = conTodo(400 + i); c.pers = [i]; assert.ok(X.elegirPersonalidad(i)); assert.ok(o.ini || o.cada || o.f); sano(); });
+  X.ui.vivo = false;
+});
+prueba('las reglas especiales de las cartas se cumplen', () => {
+  let c = conTodo(51); const fichas = X.dv().fichas; c.cartas = [1, 2, 3]; X.elegirCarta(0); assert.strictEqual(X.dv().fichas, fichas + 2);
+  c = conTodo(52); c.cartas = [2, 1, 3]; X.elegirCarta(0); assert.strictEqual(c.objs.length, 2);
+  c = conTodo(53); const a = X.terminarMini('memo', 1).gestion; c = conTodo(53); c.carta = 3; assert.strictEqual(X.terminarMini('memo', 1).gestion, a * 2);
+  c = conTodo(54); assert.strictEqual(X.cosasCiego(), false); c.carta = 5; assert.strictEqual(X.cosasCiego(), true);
+  c = conTodo(55); const p = X.iniciarCopaVivo().p; c = conTodo(55); c.carta = 6; const v = X.iniciarCopaVivo(); assert.ok(v.p > p || v.p === 0.9); assert.strictEqual(v.aliento, 70);
+  X.ui.vivo = false;
+});
+prueba('cada misión se puede cumplir y da un objeto; las imposibles se cambian solas', () => {
+  const p = (gf, ga) => ({ gf, ga, pts: gf > ga ? 3 : gf === ga ? 1 : 0 });
+  X.MISION_OK.forEach((f, i) => {
+    const c = conTodo(600 + i), d = X.dv(), s = X.state; c.minG = 10; s.stats = { gestion: 80, prensa: 80, vestuario: 80, resultado: 9, caja: 99999 };
+    s.partidos = [p(4, 0), p(3, 0), p(5, 0), p(2, 1)]; s.copa.partidos = [{ gano: true }]; d.jugados = [{ e: 3 }, { e: 2 }]; d.msgs = Array.from({ length: 8 }, () => ({ r: 0 })); d.giros = 1; d.gritosOk = 3;
+    Object.assign(c, { desafio: true, usados: 3, ofi: X.OFICINA.map((x, k) => k), excN: 2, elegidas: [1, 1, 1, 0, 1, 2], sorHechas: 2 });
+    if(i !== 27) assert.ok(f(), 'misión ' + i); assert.strictEqual(typeof f(), 'boolean', 'misión ' + i);
+  });
+  const c = conTodo(700); X.revisarMisiones(); assert.strictEqual(c.mis.length, 2); c.mis = [20, 18]; c.usados = 1; X.state.copa.estado = 'eliminado';
+  assert.deepStrictEqual([...X.revisarMisiones()], [20]); assert.strictEqual(c.objs.length, 1); assert.ok(!c.mis.includes(18) && !c.mis.includes(20)); assert.strictEqual(c.mis.length, 2);
+  X.ui.vivo = false;
+});
+prueba('la oficina esconde un solo tesoro y las excusas se dan una vez por derrota', () => {
+  const c = conTodo(800); let n = 0; X.OFICINA.forEach((x, i) => { if(X.tocarOficina(i).obj !== null) n++; assert.strictEqual(X.tocarOficina(i).nuevo, false); }); assert.strictEqual(n, 1);
+  X.state.partidos = [{ gf: 1, ga: 0, pts: 3 }]; assert.strictEqual(X.puedeExcusarse(), false); X.state.partidos.push({ gf: 0, ga: 2, pts: 0 }); assert.ok(X.puedeExcusarse());
+  const e = X.excusasDeHoy(); assert.strictEqual(new Set(e).size, 3); assert.ok(X.ponerExcusa(e[0])); assert.strictEqual(X.ponerExcusa(e[1]), null); X.ui.vivo = false;
+});
+prueba('sin los extras prendidos nada de las 300 toca la partida', () => {
+  X.ui.vivo = false; empezar('medio', 901); jugarTemporada(); assert.ok(!X.state.div || !X.state.div.cz || !X.state.div.cz.elegidas.length); assert.ok(!Object.keys(X.state.hooks).some(k => /^(sor|mini)/.test(k)));
+});
+prueba('en una temporada hay 4 sorpresas distintas, y los premios se leen en los 5 idiomas', () => {
+  let vistas = 0;
+  for(let s = 0; s < 20; s++){ const v = temporadaDivertida(3000 + s); if(X.state.historial.length >= 13){ vistas++; assert.strictEqual(v.filter(x => x === 'sorpresa').length, 4); }
+    X.cz().excUlt = s; IDIOMAS.forEach(l => { X.fijarIdioma(l); X.premiosAbsurdos().forEach(p => assert.ok(p.t && !/[{}]|undefined/.test(p.t), p.t)); }); X.fijarIdioma('es'); }
+  assert.ok(vistas >= 8, 'temporadas completas: ' + vistas);
 });
 
 console.log('Textos');

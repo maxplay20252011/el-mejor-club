@@ -445,6 +445,20 @@ html.light .key{color:color-mix(in srgb,var(--gold) 65%,#000);}
 @keyframes vuela{40%{transform:none}to{transform:translate(120px,-150px) scale(.4)}} @keyframes micro{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
 .tramos{display:flex;gap:4px;} .tramos i{flex:1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden;} .tramos b{display:block;height:100%;background:var(--gold);}
 @media (min-width:1000px){#app[data-screen=minijuego],#app[data-screen=copaVivo],#app[data-screen=pelicula]{--w:680px;}}
+/* ===================== Las 300 (v6) ===================== */
+.opt.per{padding-left:66px;} .opt.per .ico{position:absolute;left:14px;top:14px;font-size:2rem;line-height:1.2;} .opt.per .chips{justify-content:flex-start;gap:6px;align-items:center;margin-top:4px;} .opt.per .chip{padding:3px 8px;font-size:.78rem;}
+.naipes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;} .naipe{font:inherit;color:var(--text);aspect-ratio:5/7;border-radius:14px;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;text-align:center;cursor:pointer;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--gold) 26%,var(--panel)) 0 8px,var(--panel) 8px 16px);transition:transform .2s var(--ease);} .naipe span{font-size:2.4rem;} .naipe b{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere;}
+@media (hover:hover){button.naipe:hover{transform:translateY(-6px) rotate(-1deg);}} .naipe.abierta{cursor:default;background:var(--panel);border-color:var(--line2);opacity:.6;animation:voltea .45s var(--ease) both;} .naipe.mia{border-color:var(--gold);opacity:1;box-shadow:var(--glow);} @keyframes voltea{from{transform:rotateY(90deg)}}
+.evcard .ctx+.chips{margin-top:12px;justify-content:center;}
+.mochila .hrow{align-items:center;gap:10px;} .mochila .ico{font-size:1.7rem;} .mochila .grow{flex:1;min-width:0;} .mochila b,.mochila small{display:block;overflow-wrap:anywhere;} .mochila small{color:var(--mut);} .mochila .btn{width:auto;flex:none;}
+.oficina,.grupo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;} .grupo{grid-template-columns:repeat(4,1fr);} .oficina button,.grupo button,.perrera button,.puertas button{font:inherit;font-size:1.6rem;line-height:1;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:12px;min-height:48px;cursor:pointer;padding:6px 0;} .oficina .vista{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--panel2));} .ofi-txt{min-height:84px;display:flex;align-items:center;}
+.perrera{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:repeating-linear-gradient(90deg,#2b8a4d 0 40px,#267c45 40px 80px);padding:8px;border-radius:16px;touch-action:manipulation;} .perrera button{min-height:78px;font-size:2.6rem;background:#0002;border-color:#fff5;}
+.puertas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;} .puertas button{min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;} .puertas span{font-size:3rem;} .puertas b{font-size:1rem;} .puertas .on{border:3px solid var(--gold);box-shadow:var(--glow);}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;} .tres .btn{padding-left:4px;padding-right:4px;min-width:0;}
+.ticker{display:flex;flex-direction:column;gap:3px;border:1px dashed var(--line2);border-radius:12px;padding:9px 12px;font-size:.9rem;} .ticker b{font-size:.76rem;color:var(--mut);} .ticker span{font-style:italic;}
+.nota.cada .chips{display:inline-flex;margin-left:6px;} .nota.cada .chip{padding:3px 8px;font-size:.8rem;}
+/* numeros de los efectos y contadores: legibles (4.5:1) en los 6 temas */
+html .chip.pos{color:color-mix(in srgb,var(--ok) 50%,var(--text));} html .chip.neg{color:color-mix(in srgb,var(--bad) 50%,var(--text));} html #mPerro{color:color-mix(in srgb,var(--gold) 55%,var(--text));}
 
 </style>
 </head>
@@ -16029,6 +16043,7 @@ const a = autos.find(([f, cond]) => cond && !state.flags[f]);
 if(a){ state.flags[a[0]] = true; insertarEncadenado(a[0]); }
 }
 if(typeof alElegirOpcion === 'function') alElegirOpcion(ev, res);
+if(typeof cosasTrasDecision === 'function') cosasTrasDecision(i);
 if(state.reto === 'relajado'){ /* sin destitucion ni quiebra */ }
 else if(state.stats.gestion <= 0) state.fin = 'destituido';
 else if(state.stats.caja <= -250) state.fin = 'quiebra';
@@ -16417,6 +16432,7 @@ function ajusteScore(){
 const r = estadoReto(); let a = 0;
 if(r){ if(r.ok === true) a += 8; if(r.id === 'duro') a += 4; if(r.id === 'relajado') a -= 8; }
 a -= Math.min(7, (state.deuda || 0) / 80);
+if(typeof diversionActiva === 'function' && diversionActiva()) a -= 6;   // con objetos, sorpresas y minijuegos hay mas ayuda: los socios exigen mas
 return a;
 }
 function textoReto(){
@@ -16752,7 +16768,7 @@ function plataDiv(n){ return Math.round(n * (MULT_DIF[state.club.dif] || 1)); }
 function hookDiversion(){
 if(!diversionActiva()) return null;
 const n = MINI_IDX.indexOf(state.idx);
-if(n < 0 || state.hooks['mini' + n]) return null;
+if(n < 0 || state.hooks['mini' + n]) return typeof hookCosas === 'function' ? hookCosas() : null;
 state.hooks['mini' + n] = true;
 state.miniActual = dv().minis[n % MINIS.length];
 return 'minijuego';
@@ -16760,12 +16776,15 @@ return 'minijuego';
 function premioMini(id, estrellas){
 const e = clamp(estrellas, 0, 3);
 return { penal: { gestion: [-1, 1, 3, 5][e] }, regateo: { caja: plataDiv([0, 10, 25, 45][e]) }, conferencia: { prensa: [-2, 1, 3, 5][e] },
-memo: { gestion: [0, 1, 2, 4][e] }, asado: { vestuario: [-2, 1, 4, 6][e] } }[id];
+memo: { gestion: [0, 1, 2, 4][e] }, asado: { vestuario: [-2, 1, 4, 6][e] } }[id] || premioMiniNuevo(id, e);
 }
 function terminarMini(id, estrellas, premio){
 const d = dv();
 d.jugados.push({ id, e: estrellas });
-return aplicarDiv(premio || premioMini(id, estrellas));
+let p = premio || premioMini(id, estrellas);
+if(estrellas > 0 && regla('minix2')) p = porDos(p);
+if(estrellas >= 2) ganarObjeto();
+return aplicarDiv(p);
 }
 
 /* ---------- celular ---------- */
@@ -16804,7 +16823,7 @@ const m = dv().msgs[n];
 if(!m || m.r !== null || !MENSAJES[m.id].r[i]) return null;
 const e = Object.assign({}, MENSAJES[m.id].r[i]);
 if(e.caja) e.caja = plataDiv(e.caja);
-m.r = i; m.d = aplicarDiv(e);
+m.r = i; m.d = aplicarDiv(regla('celx2') ? porDos(e) : e);
 return m;
 }
 function datosMsg(){
@@ -16848,6 +16867,7 @@ function iniciarCopaVivo(){
 const f = fuerzaCopa(divRng('rival' + state.copa.ronda));
 state.copaVivo = { ronda: state.copa.ronda, rival: f.nombre, p: f.p, seg: 0, gf: 0, ga: 0, goles: [], aliento: 0, log: [{ min: 0, tipo: 'inicio', k: 'pm.inicio', v: { club: state.club.nombre, rival: f.nombre } }],
 esc: mezclar(Object.keys(ESCENAS_COPA), divRng('esc' + state.copa.ronda)).slice(0, 3), fin: false, ult: null };
+cosasCopa(state.copaVivo);
 return state.copaVivo;
 }
 function alentarCopa(){ const v = state.copaVivo; if(v && !v.fin) v.aliento = Math.min(100, v.aliento + 9); return v ? v.aliento : 0; }
@@ -16916,6 +16936,7 @@ if(h.length) out.push({ s: 'mejor', t: t('peli.mejor'), x: t('peli.momento', { t
 if(h.length > 1) out.push({ s: 'peor', t: t('peli.peor'), x: t('peli.momento', { titulo: limpio(h[h.length - 1].titulo), opcion: limpio(h[h.length - 1].opcion) }) });
 if(g) out.push({ s: 'gol', t: t('peli.heroe'), x: t('peli.heroe.x', { jugador: g.nombre, n: g.goles }) });
 out.push({ s: 'premio', t: t('peli.premio'), x: t('peli.premio.' + Math.floor(rng() * 6)) });
+premiosAbsurdos().forEach(p => out.push({ s: 'premio', t: t('peli.premio'), x: p.t }));
 out.push({ s: 'epilogo', t: t('peli.epilogo'), x: ['hincha', 'periodista', 'empresario'].map(k => t('peli.ep.' + k + (feliz ? '.b' : '.m'), { nombre: p[k] || '' })).join(' ') });
 out.push({ s: cierrePelicula(), t: t('peli.cierre'), x: t('peli.fin.' + cierrePelicula(), { club }) });
 out.push({ s: 'fin', t: t('peli.fin'), x: t('peli.estilo', { estilo: t('peli.est.' + estiloDirigente()) }) });
@@ -16929,6 +16950,900 @@ if(d.jugados.some(x => x.e === 3)) add('🕹', 'mini');
 if(d.msgs.length >= 8 && !sinResponder()) add('📱', 'celular');
 if(d.gritosOk >= 4) add('📣', 'gritos');
 if(d.rueda && d.rueda.doble === 'gana') add('🎡', 'rueda');
+logrosCosas(add);
+}
+
+/* ===== cosas_es.js ===== */
+
+const COSAS_T={};
+COSAS_T.es={
+ui:{
+'pantalla.arranque':'Arranque de temporada','pantalla.sorpresa':'Sorpresa','a11y.juegos':'Minijuegos y sorpresas',
+'cosas.per.t':'¿Quién manda acá?','cosas.per.d':'Elegí tu personalidad. Te acompaña toda la temporada.','cosas.carta.t':'Elegí una carta','cosas.carta.d':'Tres cartas boca abajo. Una va a marcar tu temporada.','cosas.carta.n':'Carta {n}','cosas.cada':'Cada 3 decisiones','cosas.saltar':'Empezar sin vueltas','cosas.jugar':'¡A la cancha!','cosas.ciego':'A ciegas: las opciones no muestran pistas.',
+'cosas.f.ficha':'+1 giro de rueda','cosas.f.fichas':'+2 giros de rueda','cosas.f.obj':'+1 objeto','cosas.f.dos':'+2 objetos','cosas.f.sorx2':'Sorpresas ×2','cosas.f.minix2':'Minijuegos ×2','cosas.f.celx2':'Mensajes ×2','cosas.f.copa':'Ventaja en la copa','cosas.f.ciego':'Sin pistas','cosas.f.mis':'Misiones: 2 objetos','cosas.f.mision':'Misión cumplida',
+'sor.t':'¡Sorpresa!','moc.btn':'Mochila','moc.t':'Tu mochila','moc.d':'Ganás objetos con minijuegos, misiones y sorpresas. Cada uno se usa una sola vez.','moc.vacia':'Vacía. Hay una pelusa, pero es decorativa.','moc.usar':'Usar','moc.gano':'Nuevo objeto: {x}','moc.uso':'Usaste: {x}',
+'mis.btn':'Misiones','mis.t':'Misiones','mis.d':'Cumplí una y ganás un objeto. Después aparece otra.','mis.ok':'¡Misión cumplida! {x}','mis.hechas':'Cumplidas: {n}','mis.fin':'No quedan misiones. Andá a dormir una siesta.',
+'ofi.btn':'Oficina','ofi.t':'Tu oficina','ofi.d':'Tocá todo. En algún lado hay un objeto escondido.','ofi.n':'Descubriste {n} de {total}','ofi.tesoro':'¡Encontraste algo! {x}','ofi.loro':'Hablarle al loro','ofi.cosa':'Cosa {n}',
+'exc.aviso':'Perdieron {gf}-{ga} contra {rival}','exc.aviso.d':'La prensa quiere una explicación. Cualquiera.','exc.t':'Elegí tu excusa','exc.d':'Algunas convencen. Otras quedan en la historia.','exc.b':'La prensa anotó y hasta asintió.','exc.m':'Hubo un silencio. Después, una carcajada.',
+'tic.canto':'La tribuna canta','tic.diario':'Último momento',
+'logro.mochila.t':'Bolsillos mágicos','logro.mochila.d':'Usaste cinco objetos en una temporada.','logro.misiones.t':'Misión imposible','logro.misiones.d':'Cumpliste cinco misiones.','logro.oficina.t':'Revisalo todo','logro.oficina.d':'Tocaste cada cosa de la oficina.',
+'mini.trivia.t':'El examen de la socia fundadora','mini.trivia.d':'Tres preguntas de fútbol, doce segundos cada una. Ella ya sabe las respuestas.',
+'mini.perro.t':'¡Perro en la cancha!','mini.perro.d':'Se metió un perro y no para. Tocalo antes de que se mueva: tenés catorce segundos.','mini.perro.n':'Caricias: {n}','mini.perro.c':'Lugar {n}',
+'mini.puertas.t':'Las tres puertas','mini.puertas.d':'Detrás de una puerta hay un cheque. Detrás de las otras dos, cabras.','mini.puertas.n':'Puerta {n}','mini.puertas.elegi':'Elegí una puerta.','mini.puertas.cambia':'En la puerta {n} había una cabra. ¿Cambiás la tuya?','mini.puertas.quedo':'Me quedo','mini.puertas.cambio':'Cambio','mini.puertas.premio':'¡El cheque!','mini.puertas.cabra':'Una cabra. Muy simpática.',
+'mini.espia.t':'El espía de la práctica','mini.espia.d':'Entre todos hay uno que no es de los nuestros. Encontralo tres veces antes de que se acabe el tiempo.','mini.espia.c':'Persona {n}',
+'mini.atajar.t':'Al arco, presi','mini.atajar.d':'Se lastimó el arquero y no quedan cambios. Mirá al pateador y elegí a dónde tirarte. A veces engaña.','mini.atajar.p':'Mira de reojo a la izquierda.|Mira fijo al medio.|Mira de reojo a la derecha.','mini.atajar.z':'Izquierda|Medio|Derecha','mini.atajar.si':'¡Atajaste!','mini.atajar.no':'Adentro. Hasta te saludó.',
+},
+obj:[
+'Mate de la suerte|Lo cebó alguien que una vez salió campeón.','Corbata maldita|Hipnotiza cámaras y espanta socios.','Silbato de oro|Suena a pretemporada.','Media sin lavar|Invicta hace ocho partidos. Se nota.','Anteojos oscuros|Nadie sabe si pensás o dormís.','Moneda de dos caras|El destino te debe un giro.',
+'Factura olvidada|Por una vez, nos debían a nosotros.','Imán de socios|Se pegan solos a la puerta de la sede.','Docena de empanadas|Alcanza para once si nadie mira al arquero.','Pato de goma|Le contás tus problemas y te entiende.','Clip infinito|Une papeles que nadie leyó.','Matafuegos de escándalos|Apaga rumores de hasta dos páginas.',
+'Sillón ajeno|Era de la presidencia rival. Comodísimo.','Crema misteriosa|Cura todo menos el ego.','Campana del barrio|Cuando suena, el nueve corre.','Sal gruesa|Para el hombro o para el asado.','Foto retocada|Salís con más pelo y dos copas.','Gallo despertador|Nadie más llegó tarde. Nadie más durmió.',
+'Servilleta con cuentas|Cierra mejor que el presupuesto oficial.','Llave sin puerta|Abre la mochila de otra persona.','Ojo contra la envidia|Parpadea cuando pasa el rival.','Acordeón del utilero|Sabe un solo tema. Lo toca igual.','Megáfono abollado|En la próxima copa, la tribuna arranca encendida.','Escoba de la sede|Barrió tres deudas abajo de la alfombra.',
+'Trébol de plástico|De cinco hojas, por si acaso.','Galera de mago|Hace aparecer una misión cumplida.','Jugo sospechoso|Es de naranja. Creemos.','Carta de una hincha|Tres páginas de amor y un reclamo por los baños.','Moto de reparto|Llega antes que tu defensa.','Jarrón del hall|Lo vendiste. Nadie lo quería. Ahora todos lo extrañan.',
+],
+sor:[
+'Un perro entró a la sede y se sentó en tu sillón. No piensa moverse.|Nombrarlo asesor|Ficharlo de tres|Firma todo con la pata. Nadie notó la diferencia.|Marca mejor que el titular y pide menos.',
+'Una vaca se instaló en el área chica.|Dejarla pastar|Venderla|El plantel la bautizó Cláusula. Da leche y seguridad.|Era de un vecino. Ahora tenés plata y un vecino enojado.',
+'Una astronauta hincha saluda desde el espacio con la bandera al revés.|Agradecer en vivo|Pedirle que la dé vuelta|Te respondió con lágrimas flotando.|Dice que allá no hay arriba ni abajo. Quedó profundo.',
+'Llegó tu estatua. Se parece a un caballo preocupado.|Inaugurarla igual|Ponerle bigote|Ya es el punto de encuentro del barrio.|Con bigote se parece a tu tío. Mejoró.',
+'Una marca de colchones quiere poner camas en la platea.|Aceptar|Rechazar con dignidad|El entretiempo más tranquilo de la historia.|Te aplaudieron de pie. Nadie durmió.',
+'Tu primo grabó el himno del club. Desafina en cinco tonos nuevos.|Estrenarlo|«Perder» el archivo|La tribuna lo canta igual de mal. Es perfecto.|Mandó una copia. Y otra a tu mamá.',
+'La pantalla gigante te enfocó sacándote comida de un diente.|Saludar|Señalar al de al lado|Te quieren más que nunca.|Era el intendente. Ups.',
+'Pintaron el vestuario visitante de rosa. Por error, también el local.|Dejarlo así|Repintar|Dicen que relaja. Bostezan, pero unidos.|Ahora es beige. Nadie está contento, pero nadie bosteza.',
+'Fichaste por error a un campeón de ajedrez.|Ponerlo de enganche|Que le enseñe al plantel|Piensa cada pase tres minutos. Todos buenos.|Ahora discuten tácticas. Con reloj.',
+'Un dron trajo la pelota del partido y se la volvió a llevar.|Perseguirlo|Jugar con otra|Lo atrapaste. Venía con un sándwich.|Estaba desinflada. Nadie lo notó hasta el final.',
+'El fantasma de un viejo dirigente pide revisar las cuentas.|Mostrarle todo|Ofrecerle un cargo|Encontró un error de 1974. Al fin descansa.|No falta a ninguna reunión. Más que los vivos.',
+'El loro de la sede aprendió tu contraseña y la recita.|Cambiar la clave|Cambiar de loro|La clave nueva es «pirulo». El loro ya practica.|El nuevo también habla. En otro idioma.',
+'La cocinera renuncia si alguien vuelve a pedir kétchup.|Prohibir el kétchup|Mediar|Ñoquis para todos.|Firmaron un tratado. Con salsa.',
+'Alguien disfrazado de pollo entró a la reunión de comisión y votó.|Anular el voto|Contarlo|Protestó con cacareos reglamentarios.|Su propuesta era la mejor.',
+'Se cortó el agua caliente. El plantel mira la ducha con miedo.|Pagar el arreglo|Decir que es terapia|Vapor, canciones y amor al club.|Se lo creyeron. Dos ya dan charlas.',
+'Alguien publicó el estadio en alquiler por noche. Tiene muy buenas reseñas.|Cobrar comisión|Bajar el aviso|«Amplio, luminoso, un poco de barro». Cinco estrellas.|Queda una familia en el palco. Son amables.',
+'Los mellizos del plantel se cambian en el entretiempo y nadie se da cuenta.|Callarse|Contarlo|Rinden el doble. Literalmente.|La prensa aplaude tu sinceridad. Los mellizos, no.',
+'Una adivina del barrio ofrece predecir el próximo partido.|Pagarle|Pedirle algo gratis|Dijo: «Veo una pelota». Impresionante.|Predijo que no le ibas a pagar. Acertó.',
+'Un barrilete se enganchó en la torre de luz. Es precioso.|Dejarlo|Subir a bajarlo|Es el nuevo símbolo del club.|Bajaste con aplausos y sin un zapato.',
+'Proponen armar el sándwich más largo del mundo alrededor de la cancha.|¡A cortar pan!|Demasiadas migas|Récord batido. Las palomas se hicieron socias.|El pasto te lo agradece. La gente, más o menos.',
+'Te regalaron un robot asistente. Aprendió a hablar en la tribuna.|Llevarlo a la conferencia|Mandarlo a la escuela|Insultó al reglamento con mucha precisión.|Volvió educado. Extrañamos al otro.',
+'El reloj del estadio atrasa doce minutos desde 1962.|Arreglarlo|Declararlo patrimonio|Por fin los partidos terminan a horario. Qué decepción.|Vienen turistas a llegar tarde.',
+'Llegaron las camisetas con el nombre del club mal escrito.|Usarlas igual|Devolverlas|Son pieza de colección. Valen el triple.|Mandaron otras. Ahora están mal los números.',
+'Un enjambre de abejas eligió tu travesaño.|Llamar a alguien que sepa|Vender miel del club|Se las llevó cantando. El arquero ya abre los ojos.|«Dulce de local». Agotada.',
+'El plantel pide cambiar el gimnasio por una pista de bolos.|Dale|Ni hablar|Mejoró la puntería. Y el pancho.|Armaron bolos con conos. El utilero llora.',
+'Apareció un mapa con una cruz debajo de la cancha.|Cavar|Taparlo rápido|Monedas viejas y una deuda nueva. Más monedas que deuda.|El canchero te mira con sospecha y cariño.',
+'El viento se llevó la mascota inflable. La vieron a dos ciudades.|Ir a buscarla|Pedir fotos|Volvió en caravana, con vecinos y bocinas.|Ya posó en tres monumentos. Es famosa.',
+'La socia más antigua te tejió un pulóver. Pica muchísimo.|Usarlo en el palco|Exhibirlo en la sede|Transpiraste amor propio. La gente lo entendió.|Tiene vitrina y custodia.',
+'Alguien te imita y da entrevistas. Contesta mejor que vos.|Contratarlo|Desenmascararlo|Dos conferencias a la vez. Qué productividad.|En el careo, la mitad votó por la imitación.',
+'La puerta del baño se trabó con el árbitro adentro.|Rescatarlo|Esperar un poquito|Te abrazó. Nunca vimos algo así.|Salió poeta. Escribió el informe en verso.',
+],
+mis:[
+'Ganá dos partidos de liga seguidos.','Ganá tres partidos de liga seguidos.','Pasá cuatro partidos de liga sin perder.','Ganá un partido por tres goles o más.','Jugá un partido con cinco goles o más.','Terminá tres partidos sin recibir goles.',
+'Llevá la prensa a 70.','Llevá la gestión a 70.','Llevá el vestuario a 75.','Tené un 20% más de caja que al empezar.','Tené gestión, prensa y vestuario en 55 o más.','Sacá tres estrellas en un minijuego.',
+'Sacá dos estrellas o más en dos minijuegos.','Respondé cuatro mensajes del celular.','Respondé ocho mensajes del celular.','Girá la rueda del destino.','Desafiá al destino después de girar.','Pegá un grito justo en la copa.',
+'Pegá tres gritos justos en la copa.','Pasá una ronda de copa.','Usá un objeto de la mochila.','Usá tres objetos de la mochila.','Tocá diez cosas de la oficina.','Tocá todas las cosas de la oficina.',
+'Inventá dos excusas.','Elegí tres veces seguidas la misma opción.','Elegí la opción 1, la 2 y la 3, en ese orden.','Subí a los primeros cuatro puestos.','Subí la gestión 10 puntos desde tu peor momento.','Resolvé dos sorpresas.',
+],
+per:[
+'Animal de micrófono|Vivís para la cámara. La cámara, también.','Mano de piedra|Reciclás hasta los aplausos.','Abrazo fácil|Sabés el cumpleaños de todos. Hasta del árbitro.','Cabeza de planilla|Soñás en columnas.','Alma de ruleta|La suerte te debe plata.',
+'Bolsillo sin fondo|Siempre tenés algo ahí guardado.','Sangre caliente|Gritás goles en las reuniones.','Paz ante todo|Una vez mediaste entre dos palomas.','Del barrio|Te fían en la carnicería. Eso es poder.','Puro drama|Las sorpresas te pegan el doble.',
+],
+car:[
+'Temporada de locos|Las sorpresas valen el doble.','Viento a favor|Dos giros extra de la rueda.','Mochila cargada|Empezás con dos objetos.','Manos calientes|Los minijuegos pagan el doble.','Señal perfecta|Los mensajes pesan el doble.',
+'A ciegas|Las opciones no muestran pistas. Pero arrancás mejor.','Fiebre de copa|La tribuna arranca encendida en cada ronda.','Herencia rara|Plata de alguien que nadie recuerda.','Arranque explosivo|Están todos peleados, pero con ganas de arreglarse.','Deuda con moño|Empezás con menos y cada tanto entra algo.',
+'Verano eterno|El plantel volvió feliz. Y naranja.','Invierno mediático|Nadie te llama. Qué paz.','Mayoría absoluta|La comisión te aplaude hasta cuando estornudás.','Luna de miel|La prensa te ama. Por ahora.','Motor diésel|Arrancan lento y terminan volando.',
+'Salida de cohete|Empiezan a mil. Después piden agua.','Corte de luz|Ahorrás electricidad y perdés entrevistas.','Recompensa doble|Cada misión regala dos objetos.','Carnaval permanente|Hay bombos hasta en contaduría.','Temporada normal|No pasa nada raro. Sospechoso.',
+],
+pre:[
+'Excusa del año: «{x}»','Dedo de oro: por elegir casi siempre la misma opción.','Copa al Visto: por los mensajes que siguen esperando respuesta.','Pulgar veloz: por contestarle a todo el mundo.','Mochila de honor: por guardar objetos para un momento especial que nunca llegó.',
+'Medalla al riesgo: por desafiar al destino sin leer la letra chica.','Guante de manteca: por ese minijuego del que no vamos a hablar.','Garganta de platino: por gritar justo lo que hacía falta.','Alcancía de oro: por cerrar con más plata que al empezar.','Bolsillo agujereado: por gastar plata que todavía no existía.',
+'Micrófono derretido: por hablar hasta en los minutos de silencio.','Paraguas de hierro: por aguantar la lluvia de críticas.','Abrazo colectivo: por un vestuario que se quiere de verdad.','Portón de honor: nadie logró entrar a pedirte un aumento.','Siesta de bronce: a la comisión, por su trabajo en equipo.',
+'Mejor papel de reparto: para utilería, que repartió todo.','Planta del año: la de recepción. Sigue viva sin que nadie la riegue.','Premio a la puntualidad: desierto.','Abrochadora dorada: a contaduría, por unir lo que la plata separó.','Mejor llanto en vivo: compartido entre el nueve y la mascota.',
+'Premio a la fotogenia: al perro que salió en todas las fotos.','Frase del año: «No es lo que parece». No se aclara quién la dijo.','Distinción al silencio: al micrófono del palco, que se rompió a tiempo.','Premio al esfuerzo: al ascensor de la sede.','Premio de premios: a esta ceremonia, por ser corta.',
+],
+ofi:[
+'Tu sillón. Baja solo cuando decís «presupuesto».','El teléfono rojo. Solo llama una señora que busca una panadería.','Retrato de la fundación. Te sigue con la mirada y con la deuda.','Un archivo que dice «Urgente 1987».','La planta escuchó todo. No declara.',
+'Café de ayer. O de antes de ayer. Tiene textura.','En el tacho hay tres planes a cinco años.','Un trofeo. Abajo dice «Participación».','Un almanaque con un solo día marcado: «Rendirse». Está tachado.','El botón de «No tocar». Lo tocaste. Se prendió la fuente del hall.',
+'Un osito. Oficialmente es «de un sobrino».','Por la ventana se ve la cancha. Si te asomás mucho, también el futuro.','Enciclopedia de reglas. Todavía con el plástico.','La caja fuerte. La clave es 1234. Adentro hay otra caja fuerte.','El reloj de pared. Siempre es hora de irse.',
+'El saco de emergencia. En el bolsillo hay un caramelo de otra gestión.','La impresora. Huele el miedo.','Un arquito de escritorio. Vas perdiendo contra vos.','Un plan de tres pasos en la pizarra. El segundo dice «ver».','Una caña de pescar. La etiqueta dice «para fichajes».',
+'El pez de la oficina. Abre la boca cuando escucha tu sueldo.','Una linterna para buscar el superávit.','Un teclado. Solo funciona la tecla «Enviar».','Un rompecabezas del estadio. Falta la platea norte.','La puerta secreta. Da al baño. Pero qué entrada.',
+],
+tri:[
+'¿Cuántos jugadores por equipo arrancan un partido?|11|9|12, si nadie mira','¿Cuánto dura cada tiempo reglamentario?|45 minutos|40 minutos|Hasta que se cansen','¿A qué distancia del arco se patea un penal?|11 metros|9 metros|13 metros','¿Con cuántos jugadores, como mínimo, puede seguir un equipo?|7|6|9','¿Qué país fue sede del primer Mundial?|Uruguay|Italia|Brasil',
+'¿En qué año se jugó el primer Mundial?|1930|1950|1918','¿Cómo se saca un lateral?|Con las dos manos|Con una mano|Con el pie','¿Qué pasa si te sacan dos amarillas en un partido?|Te expulsan|Pagás el asado|Seguís jugando','¿Vale un gol directo desde el córner?|Sí|No|Solo de noche','¿Vale un gol directo de lateral?|No|Sí|Solo en la copa',
+'La pelota pega en el árbitro y entra al arco. ¿Qué cobra?|Pelota a tierra|Gol|Gol del árbitro','¿Cuánto mide el arco de ancho?|7,32 metros|6,50 metros|8,10 metros','¿Cuánto mide el arco de alto?|2,44 metros|2,10 metros|3 metros','¿Qué radio tiene el círculo central?|9,15 metros|5 metros|12 metros','¿Cuántos goles hacen falta para un triplete?|3|2|33',
+'¿Cuánto dura el alargue completo?|30 minutos|20 minutos|Toda la vida','¿Cuántos paneles tiene la pelota clásica blanca y negra?|32|24|40','¿En qué país se escribieron las reglas del fútbol en 1863?|Inglaterra|Francia|España','¿Hay fuera de juego si recibís en tu propio campo?|No|Sí|Depende del viento','¿Son obligatorios los banderines del córner?|Sí|No|Solo si hay viento',
+'¿Cuánto puede durar el entretiempo, como máximo?|15 minutos|10 minutos|25 minutos','¿Dónde puede usar las manos el arquero?|Dentro de su área|En toda la cancha|En el bufet','¿Cuántos penales patea cada equipo en una tanda, antes de la muerte súbita?|5|3|7','¿Cada cuántos años se juega el Mundial?|Cada 4|Cada 3|Cada 5','¿Qué cobra el árbitro si una falta merece tiro libre directo y es dentro del área que defiende?|Penal|Córner|Siesta',
+],
+can:[
+'¡Dale, {club}, dale sin parar, que el asado se nos va a quemar!','¡Vine de lejos, vine a pie, perdí un zapato y no sé por qué!','¡Olé, olé, la pelota entró, y hasta el arquero se emocionó!','¡Somos pocos, somos mil, nos contó mal un alguacil!','¡Que llueva, que truene, que salga el sol, traje paraguas para el gol!',
+'¡{club}, mi buen amor, te quiero más que a mi televisor!','¡Ganamos hoy, ganamos bien, mañana llego tarde al tren!','¡No me importa quedar afónico, este triunfo fue supersónico!','¡La presidencia se puso a bailar, alguien que la vaya a parar!','¡Arriba las manos, abajo el rival, el que no salta se siente mal!',
+'¡Tres puntitos en el bolsillo, y en la garganta un grillo!','¡Mi abuela gritó el gol, y se le cayó el farol!','¡Qué golazo, qué emoción, se me salió un botón!','¡Vamos, {club}, de corazón, que en casa me espera el sermón!','¡Uno, dos, tres, ganamos otra vez!',
+'¡El rival se fue callado, parecía resfriado!','¡Hoy no ceno, hoy no duermo, hoy festejo hasta el invierno!','¡Sopa, postre y ensalada, qué victoria bien jugada!','¡Canta el barrio, ladra el perro, {club} es puro hierro!','¡Si me pierdo, estoy acá, gritando goles con mi mamá!',
+],
+exc:[
+'El sol nos daba de frente. Y de atrás.','El pasto estaba muy corto para nuestro fútbol de altura.','El rival jugó con once. No estábamos preparados.','La pelota venía con opinión propia.','Ensayamos todo menos el partido.','Fue una estrategia para que se confíen.','El árbitro tenía cara de otro deporte.','Perdimos, pero con una coreografía hermosa.','No me avisaron que hoy se jugaba.','Cambiaron el suavizante y nadie se reconoció.',
+'La culpa es mía.','Mercurio está retrógrado y el lateral, también.','Dominamos el calentamiento de punta a punta.','El gol de ellos fue lindísimo. Había que dejarlo entrar.','Nos faltó un poco de todo y nos sobró viento.','El arquero estaba saludando a la mamá.','Ganamos el sorteo. Eso no lo dice nadie.','Es injusto para quien pagó estacionamiento.','Estamos guardando los goles para la final.','Sin comentarios. Y tengo varios.',
+],
+tit:[
+'Hincha asegura que el empate le curó la gripe','Devuelven una pelota que cayó en un patio en 1983','La comisión debatió cuatro horas el color de la carpeta','Paloma cumple diez años viviendo en el travesaño','Un estudio revela que el banco de suplentes es cómodo','Lo sacan del estadio por festejar un lateral','El arco sur pide que lo pateen más seguido','La ciencia no logra explicar el peinado del lateral','Nene de seis años propone un 2-3-5 y convence al barrio','Se agotan los banderines de córner por moda en casamientos',
+'Encuentran un silbato adentro del pancho oficial','Un gato ya suma más minutos en cancha que tres refuerzos','El VAR revisa si el VAR revisó bien','Crisis en utilería: sobra una media','Relator se queda sin aire y el partido sigue en silencio','Denuncia un poste: «Siempre me pegan a mí»','Pronostican lluvia de centros para el domingo','Suplente olvidado en el estadio adopta un murciélago','Récord: una conferencia de prensa termina antes de empezar','El pasto creció cinco centímetros y quiere renegociar',
+],
+loro:[
+'¡Renuncia! ¡Renuncia! Ah, sos vos. Hola.','Paga el que habló último.','Yo lo hubiera puesto de nueve.','¡Reunión! ¡Reunión! ¡Nadie decide nada!','En contaduría dijeron una palabra fea.','¿Y la plata? ¿Y la plata? ¿Y la plata?','Escuché todo. Quiero semillas.','¡Gol! Mentira.','El rival tiene un canario. Un canario.','No firmes eso. Firmá esto.',
+'Cuando no estás, la planta te critica.','¡Córner! Siempre sueño con un córner.','Dijiste «es lo último que pido» tres veces.','Soy el único que lee las actas.','Falta uno en la barrera. Siempre falta uno.','¡Qué corbata! No es un elogio.','¡Hagan jugar al pibe!','La puerta secreta no es tan secreta.','Te quiero, presi. Habla la semilla.','Repetí conmigo: su-pe-rá-vit.',
+],
+msg:{
+chofer:['Chofer del micro','Una consulta, presi: ¿el estadio era para la izquierda? Estoy viendo el mar.','Volvé con calma','Ya que estás, playa','Llegamos. Con arena en los botines.','Volvieron con bronceado y felices.'],
+medico:['Cuerpo médico','Le receto reposo al 9. Y al 7. Y a mí.','Reposo para todos','Que jueguen','Durmieron catorce horas. El informe dice «zzz».','Jugaron rengueando con estilo.'],
+cocinera:['La cocinera','¿Quién puso la tele en mi cocina? El guiso me salió con relato.','Sacarla','Pedir otro plato','Volvió el silencio. Y volvió el flan.','Tres platos cada uno. El relator pidió la receta.'],
+loro:['El loro de la sede','jjjjjjj goooool jjjj pagame','Responderle igual','Averiguar quién le debe','Ahora charlan todos los días.','Tenía razón: le debíamos dos bolsas de semillas.'],
+primo:['Tu primo, el músico','Tengo una banda nueva. ¿Tocamos en el entretiempo?','Un tema solo','Otro día','Fue un tema de cuarenta minutos.','Compuso una canción sobre el rechazo. Es buena.'],
+vecina:['Vecina del estadio','Cayó otra pelota en mi patio. Ya tengo diecinueve.','Voy a buscarlas','Quédeselas','Volviste con diecinueve pelotas y una torta.','Abrió una escuelita de fútbol. Te manda los talentos.'],
+influencer:['Influencer del momento','Hagamos un baile con el plantel. Dura quince segundos; la vergüenza, para siempre.','Bailamos','Solo la mascota','El central tiene dos pasos y los usó todos.','La mascota ya tiene más seguidores que el club.'],
+tupper:['Mamá','¿Comiste? En la foto del diario te vi con cara de hambre.','Sí, ma','No, mandá tuppers','No te cree. Va para allá.','Llegaron once tuppers. El plantel la quiere en la comisión.'],
+canchero:['Canchero','El rival dice que nuestro pasto es demasiado verde. ¿Le bajo el color?','Más verde todavía','Un verde neutral','Los rivales entran con anteojos de sol.','Quedó un «verde diplomático».'],
+boda:['Socio de 40 años de asistencia','No falté nunca, pero hoy tengo un casamiento. El mío. ¿Me cuida el lugar?','Yo se lo cuido','Cásese en la cancha','Volvió en el segundo tiempo, con la torta.','Arroz en el área chica y lágrimas en la platea.'],
+},
+esc:{
+viento:'Viento en contra: cada despeje vuelve como un búmeran.',barro:'La cancha es un pantano. Gana el que más quiera ensuciarse.',visco:'El arquero rival ve doble y ataja la pelota que no es.',diez:'Te quedaste con diez. Y uno se está atando los cordones.',peinado:'Tu diez se está mirando en la pantalla gigante.',choque:'Tres de los tuyos fueron a la misma pelota. Chocaron los cuatro.',baile:'El rival ya ensaya el festejo y dejó la defensa vacía.',corner:'Quinto córner seguido en contra. Tu arquero pide un taxi.',bostezo:'El central rival bosteza. El otro se contagió.',lejos:'Los tuyos patean desde mitad de cancha. Todos. Todo el tiempo.',
+},
+};
+
+/* ===== cosas_en.js ===== */
+
+COSAS_T.en={
+ui:{
+'pantalla.arranque':'Season kick-off','pantalla.sorpresa':'Surprise','a11y.juegos':'Minigames and surprises',
+'cosas.per.t':'Who’s in charge here?','cosas.per.d':'Pick your personality. It stays with you all season.','cosas.carta.t':'Pick a card','cosas.carta.d':'Three cards, face down. One of them will shape your season.','cosas.carta.n':'Card {n}','cosas.cada':'Every 3 decisions','cosas.saltar':'Just start the season','cosas.jugar':'Let’s play!','cosas.ciego':'Flying blind: options give no hints.',
+'cosas.f.ficha':'+1 wheel spin','cosas.f.fichas':'+2 wheel spins','cosas.f.obj':'+1 item','cosas.f.dos':'+2 items','cosas.f.sorx2':'Surprises ×2','cosas.f.minix2':'Minigames ×2','cosas.f.celx2':'Messages ×2','cosas.f.copa':'Cup advantage','cosas.f.ciego':'No hints','cosas.f.mis':'Missions: 2 items','cosas.f.mision':'Mission complete',
+'sor.t':'Surprise!','moc.btn':'Backpack','moc.t':'Your backpack','moc.d':'Win items through minigames, missions and surprises. Each one works only once.','moc.vacia':'Empty. There’s some lint, but it’s decorative.','moc.usar':'Use','moc.gano':'New item: {x}','moc.uso':'You used: {x}',
+'mis.btn':'Missions','mis.t':'Missions','mis.d':'Complete one to win an item. Then a new one shows up.','mis.ok':'Mission complete! {x}','mis.hechas':'Completed: {n}','mis.fin':'No missions left. Go take a nap.',
+'ofi.btn':'Office','ofi.t':'Your office','ofi.d':'Touch everything. There’s an item hidden somewhere.','ofi.n':'You found {n} of {total}','ofi.tesoro':'You found something! {x}','ofi.loro':'Talk to the parrot','ofi.cosa':'Thing {n}',
+'exc.aviso':'You lost {gf}-{ga} to {rival}','exc.aviso.d':'The press wants an explanation. Any explanation.','exc.t':'Pick your excuse','exc.d':'Some are convincing. Others make history.','exc.b':'The press took notes and even nodded.','exc.m':'There was silence. Then, laughter.',
+'tic.canto':'The stands are singing','tic.diario':'Breaking news',
+'logro.mochila.t':'Magic pockets','logro.mochila.d':'You used five items in one season.','logro.misiones.t':'Mission impossible','logro.misiones.d':'You completed five missions.','logro.oficina.t':'Touch everything','logro.oficina.d':'You touched every single thing in the office.',
+'mini.trivia.t':'The founding member’s exam','mini.trivia.d':'Three football questions, twelve seconds each. She already knows the answers.',
+'mini.perro.t':'Dog on the pitch!','mini.perro.d':'A dog got in and won’t stop running. Tap it before it moves: you have fourteen seconds.','mini.perro.n':'Pats: {n}','mini.perro.c':'Spot {n}',
+'mini.puertas.t':'The three doors','mini.puertas.d':'Behind one door there’s a cheque. Behind the other two, goats.','mini.puertas.n':'Door {n}','mini.puertas.elegi':'Pick a door.','mini.puertas.cambia':'There was a goat behind door {n}. Want to switch yours?','mini.puertas.quedo':'I’ll stay','mini.puertas.cambio':'Switch','mini.puertas.premio':'The cheque!','mini.puertas.cabra':'A goat. A very nice one.',
+'mini.espia.t':'The training-ground spy','mini.espia.d':'One of them isn’t one of us. Spot the odd one out three times before time runs out.','mini.espia.c':'Person {n}',
+'mini.atajar.t':'You’re in goal, boss','mini.atajar.d':'The keeper is hurt and there are no subs left. Watch the taker and pick where to dive. Sometimes they bluff.','mini.atajar.p':'Sneaks a look to the left.|Stares straight down the middle.|Sneaks a look to the right.','mini.atajar.z':'Left|Middle|Right','mini.atajar.si':'You saved it!','mini.atajar.no':'It’s in. They even waved at you.',
+},
+obj:[
+'Lucky mate gourd|Brewed by someone who once won a title.','Cursed tie|Hypnotises cameras and scares off members.','Golden whistle|Sounds like pre-season.','Unwashed sock|Unbeaten in eight games. You can tell.','Dark glasses|Nobody knows if you’re thinking or asleep.','Two-headed coin|Destiny owes you a spin.',
+'Forgotten invoice|For once, somebody owed us.','Member magnet|They stick to the clubhouse door by themselves.','A dozen empanadas|Enough for eleven if nobody looks at the keeper.','Rubber duck|You tell it your problems and it understands.','Endless paper clip|Holds together papers nobody has read.','Scandal extinguisher|Puts out rumours up to two pages long.',
+'Someone else’s armchair|It belonged to the rival chair. Very comfy.','Mystery cream|Cures everything except egos.','Neighbourhood bell|When it rings, the striker runs.','Coarse salt|For over your shoulder or for the barbecue.','Retouched photo|You have more hair and two cups.','Alarm rooster|Nobody was late again. Nobody slept again.',
+'Napkin with sums|Adds up better than the official budget.','Key without a door|It opens somebody else’s backpack.','Charm against envy|It blinks when the rival walks by.','The kit man’s accordion|Knows one song. Plays it anyway.','Dented megaphone|The stands start on fire in the next cup tie.','Clubhouse broom|Swept three debts under the rug.',
+'Plastic clover|Five leaves, just in case.','Magician’s top hat|Makes a completed mission appear.','Suspicious juice|It’s orange. We think.','A fan’s letter|Three pages of love and a complaint about the toilets.','Delivery scooter|Gets there before your defence.','The lobby vase|You sold it. Nobody liked it. Now everyone misses it.',
+],
+sor:[
+'A dog walked into the clubhouse and sat in your chair. It isn’t moving.|Make it an adviser|Sign it as left-back|It signs everything with a paw. Nobody noticed the difference.|Marks better than the starter and asks for less.',
+'A cow has moved into the six-yard box.|Let it graze|Sell it|The squad named her Clause. She provides milk and security.|She was a neighbour’s. Now you have cash and an angry neighbour.',
+'An astronaut fan sends greetings from space with the flag upside down.|Thank her live|Ask her to flip it|She answered with floating tears.|She says there’s no up or down there. That got deep.',
+'Your statue has arrived. It looks like a worried horse.|Unveil it anyway|Add a moustache|It’s already the neighbourhood meeting point.|With a moustache it looks like your uncle. An improvement.',
+'A mattress brand wants to put beds in the stands.|Accept|Decline with dignity|The quietest half-time in history.|You got a standing ovation. Nobody slept.',
+'Your cousin recorded the club anthem. It’s off-key in five new keys.|Premiere it|“Lose” the file|The stands sing it just as badly. It’s perfect.|He sent a copy. And another one to your mum.',
+'The big screen caught you picking food from your teeth.|Wave|Point at the person next to you|They love you more than ever.|It was the mayor. Oops.',
+'They painted the away dressing room pink. And yours too, by mistake.|Leave it|Repaint it|They say it’s relaxing. They yawn, but as one.|Now it’s beige. Nobody’s happy, but nobody yawns.',
+'You signed a chess champion by mistake.|Play them as a number ten|Have them teach the squad|They think about each pass for three minutes. All good ones.|Now they argue about tactics. With a clock.',
+'A drone delivered the match ball and took it back again.|Chase it|Use another ball|You caught it. It came with a sandwich.|It was flat. Nobody noticed until the end.',
+'The ghost of an old director wants to check the books.|Show everything|Offer a position|It found a mistake from 1974. At last it can rest.|Never misses a meeting. Unlike the living.',
+'The clubhouse parrot learned your password and keeps reciting it.|Change the password|Change the parrot|The new one is “cracker”. The parrot is already practising.|The new one talks too. In another language.',
+'The cook will quit if anyone asks for ketchup again.|Ban ketchup|Mediate|Gnocchi for everyone.|They signed a treaty. With sauce.',
+'Someone in a chicken costume walked into the board meeting and voted.|Void the vote|Count it|They protested with regulation clucking.|Their proposal was the best one.',
+'The hot water is gone. The squad looks at the showers in fear.|Pay for repairs|Call it therapy|Steam, songs and love for the club.|They believed it. Two of them give talks now.',
+'Someone listed the stadium for overnight stays. The reviews are excellent.|Take a cut|Remove the listing|“Spacious, bright, slightly muddy.” Five stars.|There’s still a family in the box. They’re lovely.',
+'The squad’s twins swap at half-time and nobody notices.|Say nothing|Tell everyone|They give double. Literally.|The press applauds your honesty. The twins don’t.',
+'A local fortune teller offers to predict the next match.|Pay|Ask for a free sample|She said: “I see a ball.” Impressive.|She predicted you wouldn’t pay. She was right.',
+'A kite got stuck on the floodlights. It’s beautiful.|Leave it|Climb up and get it|It’s the club’s new symbol.|You came down to applause and minus one shoe.',
+'They want to make the world’s longest sandwich around the pitch.|Slice the bread!|Too many crumbs|Record broken. The pigeons became members.|The grass thanks you. The people, not so much.',
+'You were given a robot assistant. It learned to talk in the stands.|Take it to the press room|Send it to school|It insulted the rulebook with great precision.|It came back polite. We miss the other one.',
+'The stadium clock has been twelve minutes slow since 1962.|Fix it|Declare it heritage|Matches finally end on time. How disappointing.|Tourists come here to be late.',
+'The new shirts arrived with the club’s name misspelt.|Wear them anyway|Send them back|They’re collectables. Worth triple.|They sent new ones. Now the numbers are wrong.',
+'A swarm of bees chose your crossbar.|Call someone who knows|Sell club honey|They took them away singing. The keeper can open their eyes now.|“Sweet home win.” Sold out.',
+'The squad wants to swap the gym for a bowling alley.|Go for it|No way|Accuracy improved. So did the hot dogs.|They bowl with training cones. The kit man is crying.',
+'A map turned up with an X right under the pitch.|Dig|Cover it up fast|Old coins and a new debt. More coins than debt.|The groundskeeper looks at you with suspicion and affection.',
+'The wind took the inflatable mascot. It was seen two cities away.|Go and get it|Ask for photos|It came back in a convoy, with neighbours and horns.|It has posed at three monuments. It’s famous.',
+'The oldest member knitted you a jumper. It’s incredibly itchy.|Wear it in the box|Display it at the clubhouse|You sweated with pride. People understood.|It has a display case and a guard.',
+'Someone is impersonating you in interviews. They answer better than you.|Hire them|Expose them|Two press conferences at once. So productive.|Face to face, half the room voted for the impersonator.',
+'The toilet door jammed with the referee inside.|Rescue the ref|Wait a little|You got a hug. We’ve never seen anything like it.|Came out a poet. The match report is in verse.',
+],
+mis:[
+'Win two league games in a row.','Win three league games in a row.','Go four league games unbeaten.','Win a game by three goals or more.','Play a game with five goals or more.','Finish three games without conceding.',
+'Get Press to 70.','Get Management to 70.','Get Dressing room to 75.','Have 20% more cash than you started with.','Have Management, Press and Dressing room at 55 or more.','Get three stars in a minigame.',
+'Get two stars or more in two minigames.','Answer four phone messages.','Answer eight phone messages.','Spin the wheel of destiny.','Defy destiny after a spin.','Get one shout right in the cup.',
+'Get three shouts right in the cup.','Get through a cup round.','Use an item from your backpack.','Use three items from your backpack.','Touch ten things in the office.','Touch everything in the office.',
+'Make up two excuses.','Pick the same option three times in a row.','Pick option 1, then 2, then 3, in that order.','Climb into the top four.','Raise Management 10 points from your lowest point.','Solve two surprises.',
+],
+per:[
+'Microphone animal|You live for the camera. So does the camera.','Tight fist|You recycle everything, even applause.','Free hugs|You know everyone’s birthday. Even the referee’s.','Spreadsheet brain|You dream in columns.','Roulette soul|Luck owes you money.',
+'Bottomless pocket|There’s always something in there.','Hot blood|You celebrate goals in meetings.','Peace first|You once mediated between two pigeons.','From the neighbourhood|The butcher gives you credit. That’s power.','Pure drama|Surprises hit you twice as hard.',
+],
+car:[
+'Crazy season|Surprises count double.','Tailwind|Two extra wheel spins.','Loaded backpack|You start with two items.','Hot hands|Minigames pay double.','Perfect signal|Messages count double.',
+'Flying blind|Options give no hints. But you get a better start.','Cup fever|The stands start on fire in every round.','Odd inheritance|Money from someone nobody remembers.','Explosive start|Everyone’s fighting, but willing to make up.','Debt with a bow|You start with less and a bit comes in now and then.',
+'Endless summer|The squad came back happy. And orange.','Media winter|Nobody calls you. Such peace.','Absolute majority|The board applauds even when you sneeze.','Honeymoon|The press loves you. For now.','Diesel engine|They start slow and end up flying.',
+'Rocket launch|They start at full speed. Then they ask for water.','Power cut|You save electricity and lose interviews.','Double reward|Every mission gives two items.','Permanent carnival|There are drums even in accounting.','Normal season|Nothing odd happens. Suspicious.',
+],
+pre:[
+'Excuse of the year: “{x}”','Golden finger: for nearly always picking the same option.','Left on Read Cup: for the messages still waiting for an answer.','Fastest thumb: for answering absolutely everyone.','Backpack of honour: for saving items for a special moment that never came.',
+'Medal for risk: for defying destiny without reading the small print.','Butter glove: for that minigame we won’t talk about.','Platinum throat: for shouting exactly what was needed.','Golden piggy bank: for finishing with more money than you started with.','Pocket with a hole: for spending money that didn’t exist yet.',
+'Melted microphone: for talking even during minutes of silence.','Iron umbrella: for standing in a storm of criticism.','Group hug: for a dressing room that truly loves itself.','Gate of honour: nobody managed to get in and ask for a raise.','Bronze nap: to the board, for their teamwork.',
+'Best supporting role: to the kit room, which supported everything, even the shelf.','Plant of the year: the one at reception. Still alive, and nobody waters it.','Punctuality award: nobody turned up.','Golden stapler: to accounting, for uniting what money tore apart.','Best live crying: shared by the striker and the mascot.',
+'Most photogenic: the dog that appeared in every picture.','Quote of the year: “It’s not what it looks like.” The author is unknown.','Award for silence: to the box microphone, which broke just in time.','Award for effort: to the clubhouse lift.','Award of awards: to this ceremony, for being short.',
+],
+ofi:[
+'Your chair. It sinks whenever you say “budget”.','The red phone. The only caller is a lady looking for a bakery.','Portrait of the founding. Its eyes follow you. So does the debt.','A file marked “Urgent 1987”.','The plant heard everything. It won’t testify.',
+'Yesterday’s coffee. Or the day before’s. It has texture.','There are three five-year plans in the bin.','A trophy. The plaque says “Participation”.','A calendar with one day marked: “Give up”. It’s crossed out.','The “Do not touch” button. You touched it. The lobby fountain came on.',
+'A teddy bear. Officially it’s “a nephew’s”.','You can see the pitch from the window. Lean out far enough and you see the future.','An encyclopaedia of rules. Still in its plastic wrap.','The safe. The code is 1234. There’s another safe inside.','The wall clock. It’s always time to leave.',
+'The emergency jacket. There’s a sweet from a previous board in the pocket.','The printer. It smells fear.','A tiny desktop goal. You’re losing against yourself.','A three-step plan on the whiteboard. Step two says “tbc”.','A fishing rod. The label says “for signings”.',
+'The office fish. Its mouth drops when it hears your salary.','A torch for finding the surplus.','A keyboard. Only the “Send” key works.','A jigsaw of the stadium. The north stand is missing.','The secret door. It leads to the toilet. But what an entrance.',
+],
+tri:[
+'How many players per team start a match?|11|9|12, if nobody’s looking','How long is each regular half?|45 minutes|40 minutes|Until they get tired','How far from goal is the penalty spot?|11 metres|9 metres|13 metres','What’s the minimum number of players a team needs to keep playing?|7|6|9','Which country hosted the first World Cup?|Uruguay|Italy|Brazil',
+'What year was the first World Cup played?|1930|1950|1918','How is a throw-in taken?|With both hands|With one hand|With the foot','What happens if you get two yellow cards in a match?|You’re sent off|You pay for the barbecue|You keep playing','Does a goal straight from a corner count?|Yes|No|Only at night','Does a goal straight from a throw-in count?|No|Yes|Only in the cup',
+'The ball hits the referee and goes into the goal. What’s the call?|Dropped ball|Goal|Goal for the referee','How wide is the goal?|7.32 metres|6.50 metres|8.10 metres','How high is the goal?|2.44 metres|2.10 metres|3 metres','What’s the radius of the centre circle?|9.15 metres|5 metres|12 metres','How many goals make a hat-trick?|3|2|33',
+'How long is full extra time?|30 minutes|20 minutes|A lifetime','How many panels does the classic black-and-white ball have?|32|24|40','In which country were the rules of football written in 1863?|England|France|Spain','Can you be offside in your own half?|No|Yes|Depends on the wind','Are corner flags compulsory?|Yes|No|Only if it’s windy',
+'What’s the longest half-time can last?|15 minutes|10 minutes|25 minutes','Where can the goalkeeper use their hands?|Inside their own area|Anywhere on the pitch|At the buffet','How many penalties does each team take in a shoot-out before sudden death?|5|3|7','How often is the World Cup played?|Every 4 years|Every 3 years|Every 5 years','A foul worth a direct free kick happens inside the defending team’s area. What’s given?|Penalty|Corner|A nap',
+],
+can:[
+'Come on, {club}, don’t slow down, the barbecue is turning brown!','I came from far, I came on foot, I lost a shoe and that’s all good!','Olé, olé, the ball went in, even the keeper had to grin!','We are few, we are a crowd, no one counted, but we’re loud!','Come the rain or come the sun, I brought an umbrella just for fun!',
+'{club}, my love, it’s plain to see, I love you more than my TV!','We won today, we won in style, tomorrow I’ll be late a while!','I lost my voice, I’ve lost my mind, that win was one of a kind!','The boss is dancing on the chair, will someone get them down from there!','Hands up high and spirits too, jump along or you’ll feel blue!',
+'Three more points in my back pocket, that last goal went like a rocket!','My grandma cheered the winning shot, and dropped the lid right off the pot!','What a goal, what a sight, I popped a button, it was tight!','Come on, {club}, sing out strong, back home they’ll ask what took so long!','One, two, three, another win for me!',
+'The other lot went home in silence, not a peep and not a licence!','No more dinner, no more bed, we will celebrate instead!','Soup and salad, pie and cream, what a win for such a team!','The dog is barking, the street’s in song, {club} is ninety minutes strong!','If I get lost, then look for me here, singing with my mum from ear to ear!',
+],
+exc:[
+'The sun was in our eyes. And behind us.','The grass was too short for our level of football.','The other team played with eleven. We weren’t ready for that.','The ball had a mind of its own.','We rehearsed everything except the match.','It was a strategy to make them overconfident.','The referee looked like they were from another sport.','We lost, but with beautiful choreography.','Nobody told me we were playing today.','They changed the fabric softener and nobody recognised each other.',
+'It’s my fault.','Mercury is in retrograde and so is our full-back.','We dominated the warm-up from start to finish.','Their goal was gorgeous. We had to let it in.','We lacked a bit of everything and had wind to spare.','The keeper was waving to their mum.','We won the coin toss. Nobody mentions that.','It’s unfair to those who paid for parking.','We’re saving our goals for the final.','No comment. And I have several.',
+],
+tit:[
+'Fan claims the draw cured their flu','Ball that fell into a garden in 1983 is returned','Board spends four hours debating the colour of a folder','Pigeon celebrates ten years living on the crossbar','Study reveals the substitutes’ bench is comfy','Fan removed from stadium for celebrating a throw-in','South goal asks to be shot at more often','Science unable to explain the full-back’s haircut','Six-year-old proposes a 2-3-5 and wins over the neighbourhood','Corner flags sell out as a wedding trend',
+'Whistle found inside official hot dog','Cat now has more minutes on the pitch than three signings','VAR checks whether VAR checked properly','Kit room crisis: one sock too many','Commentator runs out of breath and the match goes on in silence','Goalpost complains: “It’s always me they hit”','Showers of crosses forecast for Sunday','Sub left behind at the stadium adopts a bat','Record: press conference ends before it begins','Grass grows five centimetres and wants to renegotiate',
+],
+loro:[
+'Resign! Resign! Oh, it’s you. Hello.','Last one to speak pays.','I’d have played them up front.','Meeting! Meeting! Nobody decides anything!','Someone in accounting said a bad word.','Where’s the money? Where’s the money? Where’s the money?','I heard everything. I want seeds.','Goal! Just kidding.','The rival has a canary. A canary.','Don’t sign that. Sign this.',
+'When you’re out, the plant criticises you.','Corner! I always dream of a corner.','You’ve said “last thing I’ll ask” three times.','I’m the only one who reads the minutes.','One missing in the wall. There’s always one missing.','What a tie! That’s not a compliment.','Play the kid!','The secret door isn’t that secret.','I love you, boss. That’s the seed talking.','Repeat after me: sur-plus.',
+],
+msg:{
+chofer:['Bus driver','Quick question, boss: was the stadium on the left? I’m looking at the sea.','Take your time coming back','While you’re there, beach','We made it. With sand in our boots.','They came back tanned and happy.'],
+medico:['Medical staff','I’m prescribing rest for the 9. And the 7. And me.','Rest for everyone','They play','They slept fourteen hours. The report says “zzz”.','They limped through it, stylishly.'],
+cocinera:['The cook','Who put a TV in my kitchen? My stew came out with commentary.','Take it away','Ask for seconds','Silence is back. So is the flan.','Three plates each. The commentator asked for the recipe.'],
+loro:['The clubhouse parrot','jjjjjjj goooaaal jjjj pay me','Reply in kind','Find out who owes it','Now you chat every day.','It was right: we owed it two bags of seeds.'],
+primo:['Your cousin, the musician','I’ve got a new band. Can we play at half-time?','One song only','Some other day','It was a forty-minute song.','He wrote a song about rejection. It’s good.'],
+vecina:['Stadium neighbour','Another ball landed in my garden. That’s nineteen now.','I’ll come and get them','Keep them','You came back with nineteen balls and a cake.','She opened a football school. She sends you the talent.'],
+influencer:['Influencer of the moment','Let’s do a dance with the squad. It lasts fifteen seconds; the shame, forever.','We dance','Only the mascot','The centre-back has two moves and used them all.','The mascot now has more followers than the club.'],
+tupper:['Mum','Have you eaten? You looked hungry in the paper.','Yes, Mum','No, send leftovers','She doesn’t believe you. She’s on her way.','Eleven boxes arrived. The squad wants her on the board.'],
+canchero:['Groundskeeper','The rival says our grass is too green. Shall I tone it down?','Make it greener','A neutral green','Rivals now come out wearing sunglasses.','We settled on “diplomatic green”.'],
+boda:['Fan with 40 years of attendance','I’ve never missed a game, but there’s a wedding today. Mine. Could you save my seat?','I’ll save it','Get married on the pitch','Back for the second half, with cake.','Rice in the six-yard box and tears in the stands.'],
+},
+esc:{
+viento:'Headwind: every clearance comes back like a boomerang.',barro:'The pitch is a swamp. Whoever wants to get dirtier wins.',visco:'The rival keeper is seeing double and saving the wrong ball.',diez:'You’re down to ten. And one of them is tying their laces.',peinado:'Your number ten is admiring themselves on the big screen.',choque:'Three of yours went for the same ball. All four collided.',baile:'The rival is already rehearsing the celebration and left the defence empty.',corner:'Fifth corner against you in a row. Your keeper wants a taxi.',bostezo:'The rival centre-back is yawning. The other one caught it.',lejos:'Your players are shooting from halfway. All of them. All the time.',
+},
+};
+
+/* ===== cosas_pt.js ===== */
+
+COSAS_T.pt={
+ui:{
+'pantalla.arranque':'Início da temporada','pantalla.sorpresa':'Surpresa','a11y.juegos':'Minijogos e surpresas',
+'cosas.per.t':'Quem manda aqui?','cosas.per.d':'Escolha sua personalidade. Ela acompanha você a temporada toda.','cosas.carta.t':'Escolha uma carta','cosas.carta.d':'Três cartas viradas para baixo. Uma vai marcar sua temporada.','cosas.carta.n':'Carta {n}','cosas.cada':'A cada 3 decisões','cosas.saltar':'Começar sem rodeios','cosas.jugar':'Para o campo!','cosas.ciego':'Às cegas: as opções não mostram pistas.',
+'cosas.f.ficha':'+1 giro da roda','cosas.f.fichas':'+2 giros da roda','cosas.f.obj':'+1 objeto','cosas.f.dos':'+2 objetos','cosas.f.sorx2':'Surpresas ×2','cosas.f.minix2':'Minijogos ×2','cosas.f.celx2':'Mensagens ×2','cosas.f.copa':'Vantagem na copa','cosas.f.ciego':'Sem pistas','cosas.f.mis':'Missões: 2 objetos','cosas.f.mision':'Missão cumprida',
+'sor.t':'Surpresa!','moc.btn':'Mochila','moc.t':'Sua mochila','moc.d':'Você ganha objetos com minijogos, missões e surpresas. Cada um só funciona uma vez.','moc.vacia':'Vazia. Tem um fiapo, mas é decorativo.','moc.usar':'Usar','moc.gano':'Objeto novo: {x}','moc.uso':'Você usou: {x}',
+'mis.btn':'Missões','mis.t':'Missões','mis.d':'Cumpra uma e ganhe um objeto. Depois aparece outra.','mis.ok':'Missão cumprida! {x}','mis.hechas':'Cumpridas: {n}','mis.fin':'Acabaram as missões. Vá tirar um cochilo.',
+'ofi.btn':'Escritório','ofi.t':'Seu escritório','ofi.d':'Toque em tudo. Em algum lugar há um objeto escondido.','ofi.n':'Você descobriu {n} de {total}','ofi.tesoro':'Você achou algo! {x}','ofi.loro':'Falar com o papagaio','ofi.cosa':'Coisa {n}',
+'exc.aviso':'Derrota por {gf}-{ga} contra {rival}','exc.aviso.d':'A imprensa quer uma explicação. Qualquer uma.','exc.t':'Escolha sua desculpa','exc.d':'Algumas convencem. Outras entram para a história.','exc.b':'A imprensa anotou e até concordou.','exc.m':'Fez-se silêncio. Depois, uma gargalhada.',
+'tic.canto':'A torcida canta','tic.diario':'Última hora',
+'logro.mochila.t':'Bolsos mágicos','logro.mochila.d':'Você usou cinco objetos em uma temporada.','logro.misiones.t':'Missão impossível','logro.misiones.d':'Você cumpriu cinco missões.','logro.oficina.t':'Mexeu em tudo','logro.oficina.d':'Você tocou em cada coisa do escritório.',
+'mini.trivia.t':'A prova da sócia-fundadora','mini.trivia.d':'Três perguntas de futebol, doze segundos cada. Ela já sabe as respostas.',
+'mini.perro.t':'Cachorro em campo!','mini.perro.d':'Entrou um cachorro e ele não para. Toque nele antes que se mexa: você tem catorze segundos.','mini.perro.n':'Carinhos: {n}','mini.perro.c':'Lugar {n}',
+'mini.puertas.t':'As três portas','mini.puertas.d':'Atrás de uma porta há um cheque. Atrás das outras duas, cabras.','mini.puertas.n':'Porta {n}','mini.puertas.elegi':'Escolha uma porta.','mini.puertas.cambia':'Na porta {n} havia uma cabra. Quer trocar a sua?','mini.puertas.quedo':'Fico com a minha','mini.puertas.cambio':'Troco','mini.puertas.premio':'O cheque!','mini.puertas.cabra':'Uma cabra. Muito simpática.',
+'mini.espia.t':'O espião do treino','mini.espia.d':'Entre todos, há um que não é dos nossos. Encontre-o três vezes antes que o tempo acabe.','mini.espia.c':'Pessoa {n}',
+'mini.atajar.t':'Para o gol, presi','mini.atajar.d':'O goleiro se machucou e não há mais trocas. Observe quem vai bater e escolha para onde pular. Às vezes é blefe.','mini.atajar.p':'Olha de canto para a esquerda.|Olha fixo para o meio.|Olha de canto para a direita.','mini.atajar.z':'Esquerda|Meio|Direita','mini.atajar.si':'Você defendeu!','mini.atajar.no':'Entrou. E ainda acenou para você.',
+},
+obj:[
+'Cuia da sorte|Preparada por alguém que já foi campeão uma vez.','Gravata amaldiçoada|Hipnotiza câmeras e espanta sócios.','Apito de ouro|Soa a pré-temporada.','Meia sem lavar|Invicta há oito jogos. Dá para notar.','Óculos escuros|Ninguém sabe se você pensa ou dorme.','Moeda de duas caras|O destino deve um giro a você.',
+'Fatura esquecida|Por uma vez, alguém devia para nós.','Ímã de sócios|Eles grudam sozinhos na porta da sede.','Dúzia de empanadas|Dá para onze se ninguém olhar para o goleiro.','Pato de borracha|Você conta seus problemas e ele entende.','Clipe infinito|Une papéis que ninguém leu.','Extintor de escândalos|Apaga boatos de até duas páginas.',
+'Poltrona alheia|Era da presidência rival. Confortabilíssima.','Creme misterioso|Cura tudo, menos o ego.','Sino do bairro|Quando toca, o centroavante corre.','Sal grosso|Para jogar por cima do ombro ou no churrasco.','Foto retocada|Você aparece com mais cabelo e duas taças.','Galo despertador|Ninguém mais se atrasou. Ninguém mais dormiu.',
+'Guardanapo com contas|Fecha melhor que o orçamento oficial.','Chave sem porta|Abre a mochila de outra pessoa.','Olho contra inveja|Pisca quando o rival passa.','Sanfona do roupeiro|Sabe uma música só. Toca mesmo assim.','Megafone amassado|Na próxima copa, a torcida já começa pegando fogo.','Vassoura da sede|Varreu três dívidas para baixo do tapete.',
+'Trevo de plástico|De cinco folhas, por via das dúvidas.','Cartola de mágico|Faz aparecer uma missão cumprida.','Suco suspeito|É de laranja. Achamos.','Carta de uma torcedora|Três páginas de amor e uma queixa sobre os banheiros.','Moto de entregas|Chega antes da sua defesa.','Vaso do saguão|Você vendeu. Ninguém gostava. Agora todos sentem falta.',
+],
+sor:[
+'Um cachorro entrou na sede e se sentou na sua cadeira. Não pretende sair.|Nomeá-lo assessor|Contratá-lo como lateral|Assina tudo com a pata. Ninguém notou a diferença.|Marca melhor que o titular e pede menos.',
+'Uma vaca se instalou na pequena área.|Deixá-la pastar|Vendê-la|O elenco a batizou de Cláusula. Dá leite e segurança.|Era de um vizinho. Agora você tem dinheiro e um vizinho bravo.',
+'Uma astronauta torcedora manda um alô do espaço com a bandeira de cabeça para baixo.|Agradecer ao vivo|Pedir para virar|Ela respondeu com lágrimas flutuando.|Diz que lá não existe em cima nem embaixo. Ficou profundo.',
+'Sua estátua chegou. Parece um cavalo preocupado.|Inaugurar mesmo assim|Colocar um bigode|Já é o ponto de encontro do bairro.|Com bigode, parece seu tio. Melhorou.',
+'Uma marca de colchões quer pôr camas na arquibancada.|Aceitar|Recusar com dignidade|O intervalo mais tranquilo da história.|Aplaudiram você de pé. Ninguém dormiu.',
+'Seu primo gravou o hino do clube. Desafina em cinco tons novos.|Estrear|“Perder” o arquivo|A torcida canta igualmente mal. É perfeito.|Ele mandou uma cópia. E outra para sua mãe.',
+'O telão flagrou você tirando comida do dente.|Acenar|Apontar para quem está ao lado|Gostam de você mais do que nunca.|Era o prefeito. Ops.',
+'Pintaram o vestiário visitante de rosa. Por engano, o da casa também.|Deixar assim|Repintar|Dizem que relaxa. Bocejam, mas unidos.|Agora é bege. Ninguém gostou, mas ninguém boceja.',
+'Você contratou por engano um campeão de xadrez.|Escalá-lo de camisa 10|Que ensine o elenco|Pensa três minutos em cada passe. Todos bons.|Agora discutem táticas. Com relógio.',
+'Um drone trouxe a bola do jogo e a levou de volta.|Persegui-lo|Jogar com outra|Você o pegou. Vinha com um sanduíche.|Estava murcha. Ninguém notou até o fim.',
+'O fantasma de um antigo dirigente quer revisar as contas.|Mostrar tudo|Oferecer um cargo|Achou um erro de 1974. Enfim descansa.|Não falta a nenhuma reunião. Ao contrário dos vivos.',
+'O papagaio da sede aprendeu sua senha e fica recitando.|Trocar a senha|Trocar o papagaio|A nova senha é “biscoito”. O papagaio já está treinando.|O novo também fala. Em outro idioma.',
+'A cozinheira pede demissão se alguém pedir ketchup de novo.|Proibir o ketchup|Mediar|Nhoque para todos.|Assinaram um tratado. Com molho.',
+'Alguém fantasiado de galinha entrou na reunião da diretoria e votou.|Anular o voto|Contar o voto|Protestou com cacarejos regulamentares.|A proposta dele era a melhor.',
+'Acabou a água quente. O elenco olha para o chuveiro com medo.|Pagar o conserto|Dizer que é terapia|Vapor, cantoria e amor ao clube.|Acreditaram. Dois já dão palestras.',
+'Alguém anunciou o estádio para aluguel por noite. As avaliações são ótimas.|Cobrar comissão|Tirar o anúncio|“Amplo, iluminado, um pouco de lama.” Cinco estrelas.|Ainda há uma família no camarote. São gentis.',
+'Os gêmeos do elenco se trocam no intervalo e ninguém percebe.|Ficar quieto|Contar|Rendem o dobro. Literalmente.|A imprensa aplaude sua sinceridade. Os gêmeos, não.',
+'Uma vidente do bairro se oferece para prever o próximo jogo.|Pagar|Pedir uma amostra grátis|Ela disse: “Vejo uma bola.” Impressionante.|Previu que você não ia pagar. Acertou.',
+'Uma pipa se prendeu na torre de luz. É linda.|Deixá-la|Subir para tirar|É o novo símbolo do clube.|Você desceu com aplausos e sem um sapato.',
+'Querem fazer o sanduíche mais longo do mundo em volta do campo.|Pode cortar o pão!|Migalhas demais|Recorde batido. As pombas viraram sócias.|A grama agradece. O pessoal, nem tanto.',
+'Você ganhou um robô assistente. Ele aprendeu a falar na arquibancada.|Levá-lo à coletiva|Mandá-lo à escola|Xingou o regulamento com muita precisão.|Voltou educado. Sentimos falta do outro.',
+'O relógio do estádio atrasa doze minutos desde 1962.|Consertar|Declarar patrimônio|Enfim os jogos acabam na hora. Que decepção.|Vêm turistas só para chegar atrasados.',
+'As camisas chegaram com o nome do clube escrito errado.|Usar mesmo assim|Devolver|São peças de colecionador. Valem o triplo.|Mandaram outras. Agora os números estão errados.',
+'Um enxame de abelhas escolheu seu travessão.|Chamar quem entende|Vender mel do clube|Foram levadas ao som de cantoria. O goleiro já abre os olhos.|“Doce mando de campo.” Esgotado.',
+'O elenco quer trocar a academia por uma pista de boliche.|Fechado|Nem pensar|A pontaria melhorou. O cachorro-quente também.|Fizeram boliche com cones. O roupeiro chora.',
+'Apareceu um mapa com um X bem embaixo do campo.|Cavar|Tapar rápido|Moedas velhas e uma dívida nova. Mais moedas que dívida.|Quem cuida do gramado olha para você com desconfiança e carinho.',
+'O vento levou o mascote inflável. Foi visto a duas cidades daqui.|Ir buscá-lo|Pedir fotos|Voltou em carreata, com vizinhos e buzinas.|Já posou em três monumentos. Está famoso.',
+'A sócia mais antiga tricotou um suéter para você. Pinica demais.|Usar no camarote|Expor na sede|Você suou de orgulho. Todos entenderam.|Tem vitrine e segurança.',
+'Alguém está imitando você nas entrevistas. Responde melhor que você.|Contratar|Desmascarar|Duas coletivas ao mesmo tempo. Que produtividade.|Cara a cara, metade votou na imitação.',
+'A porta do banheiro emperrou com o árbitro dentro.|Resgatá-lo|Esperar um pouquinho|Ele abraçou você. Nunca vimos algo assim.|Saiu poeta. Escreveu a súmula em versos.',
+],
+mis:[
+'Vença dois jogos seguidos da liga.','Vença três jogos seguidos da liga.','Fique quatro jogos da liga sem perder.','Vença um jogo por três gols ou mais.','Dispute um jogo com cinco gols ou mais.','Termine três jogos sem sofrer gols.',
+'Leve a imprensa a 70.','Leve a gestão a 70.','Leve o vestiário a 75.','Tenha 20% mais caixa do que no início.','Tenha gestão, imprensa e vestiário em 55 ou mais.','Consiga três estrelas em um minijogo.',
+'Consiga duas estrelas ou mais em dois minijogos.','Responda quatro mensagens do celular.','Responda oito mensagens do celular.','Gire a roda do destino.','Desafie o destino depois de girar.','Acerte um grito na copa.',
+'Acerte três gritos na copa.','Passe uma fase da copa.','Use um objeto da mochila.','Use três objetos da mochila.','Toque em dez coisas do escritório.','Toque em todas as coisas do escritório.',
+'Invente duas desculpas.','Escolha a mesma opção três vezes seguidas.','Escolha a opção 1, a 2 e a 3, nessa ordem.','Suba para os quatro primeiros lugares.','Suba a gestão 10 pontos desde seu pior momento.','Resolva duas surpresas.',
+],
+per:[
+'Bicho de microfone|Você vive para a câmera. A câmera também.','Mão fechada|Você recicla até os aplausos.','Abraço fácil|Você sabe o aniversário de todos. Até do árbitro.','Cabeça de planilha|Você sonha em colunas.','Alma de roleta|A sorte deve dinheiro a você.',
+'Bolso sem fundo|Sempre tem alguma coisa ali.','Sangue quente|Você grita gol em reunião.','Paz acima de tudo|Uma vez você mediou uma briga de pombas.','Cria do bairro|O açougue vende fiado para você. Isso é poder.','Puro drama|As surpresas batem em dobro.',
+],
+car:[
+'Temporada maluca|As surpresas valem o dobro.','Vento a favor|Dois giros extras da roda.','Mochila cheia|Você começa com dois objetos.','Mãos quentes|Os minijogos pagam o dobro.','Sinal perfeito|As mensagens pesam o dobro.',
+'Às cegas|As opções não mostram pistas. Mas você começa melhor.','Febre de copa|A torcida começa pegando fogo em cada fase.','Herança estranha|Dinheiro de alguém que ninguém lembra.','Começo explosivo|Todos brigados, mas com vontade de se acertar.','Dívida com laço|Você começa com menos e de vez em quando entra algo.',
+'Verão eterno|O elenco voltou feliz. E laranja.','Inverno da mídia|Ninguém liga para você. Que paz.','Maioria absoluta|A diretoria aplaude até quando você espirra.','Lua de mel|A imprensa ama você. Por enquanto.','Motor a diesel|Começam devagar e terminam voando.',
+'Largada de foguete|Começam a mil. Depois pedem água.','Apagão|Você economiza energia e perde entrevistas.','Recompensa dupla|Cada missão dá dois objetos.','Carnaval permanente|Tem bumbo até na contabilidade.','Temporada normal|Nada estranho acontece. Suspeito.',
+],
+pre:[
+'Desculpa do ano: “{x}”','Dedo de ouro: por escolher quase sempre a mesma opção.','Taça do Visualizado: pelas mensagens que ainda esperam resposta.','Polegar veloz: por responder a todo mundo.','Mochila de honra: por guardar objetos para um momento especial que nunca chegou.',
+'Medalha do risco: por desafiar o destino sem ler as letras miúdas.','Luva de manteiga: por aquele minijogo do qual não vamos falar.','Garganta de platina: por gritar exatamente o que era preciso.','Cofrinho de ouro: por fechar com mais dinheiro do que no início.','Bolso furado: por gastar dinheiro que ainda não existia.',
+'Microfone derretido: por falar até nos minutos de silêncio.','Guarda-chuva de ferro: por aguentar a chuva de críticas.','Abraço coletivo: por um vestiário que se ama de verdade.','Portão de honra: ninguém conseguiu entrar para pedir aumento.','Cochilo de bronze: para a diretoria, pelo trabalho em equipe.',
+'Melhor papel de apoio: para a rouparia, que apoiou tudo, até a prateleira.','Planta do ano: a da recepção. Continua viva sem que ninguém a regue.','Prêmio de pontualidade: ninguém apareceu.','Grampeador dourado: para a contabilidade, por unir o que o dinheiro separou.','Melhor choro ao vivo: dividido entre o centroavante e o mascote.',
+'Prêmio de fotogenia: para o cachorro que saiu em todas as fotos.','Frase do ano: “Não é o que parece.” Não se sabe quem disse.','Honra ao silêncio: para o microfone do camarote, que quebrou na hora certa.','Prêmio de esforço: para o elevador da sede.','Prêmio dos prêmios: para esta cerimônia, por ser curta.',
+],
+ofi:[
+'Sua cadeira. Desce sozinha quando você diz “orçamento”.','O telefone vermelho. Só liga uma senhora procurando uma padaria.','Retrato da fundação. Segue você com o olhar e com a dívida.','Uma pasta que diz “Urgente 1987”.','A planta ouviu tudo. Não vai depor.',
+'Café de ontem. Ou de anteontem. Tem textura.','No lixo há três planos de cinco anos.','Um troféu. Embaixo diz “Participação”.','Um calendário com um só dia marcado: “Desistir”. Está riscado.','O botão “Não tocar”. Você tocou. Ligou a fonte do saguão.',
+'Um ursinho. Oficialmente é “de um sobrinho”.','Da janela se vê o campo. Se você se inclinar bastante, também o futuro.','Enciclopédia de regras. Ainda no plástico.','O cofre. A senha é 1234. Dentro há outro cofre.','O relógio de parede. É sempre hora de ir embora.',
+'O paletó de emergência. No bolso há uma bala de outra gestão.','A impressora. Fareja o medo.','Um golzinho de mesa. Você está perdendo para você.','Um plano de três passos no quadro. O segundo diz “ver”.','Uma vara de pescar. A etiqueta diz “para contratações”.',
+'O peixe do escritório. Abre a boca quando ouve seu salário.','Uma lanterna para procurar o superávit.','Um teclado. Só funciona a tecla “Enviar”.','Um quebra-cabeça do estádio. Falta a arquibancada norte.','A porta secreta. Dá no banheiro. Mas que entrada.',
+],
+tri:[
+'Quantos jogadores por time começam uma partida?|11|9|12, se ninguém olhar','Quanto dura cada tempo regulamentar?|45 minutos|40 minutos|Até cansarem','A que distância do gol se bate um pênalti?|11 metros|9 metros|13 metros','Com quantos jogadores, no mínimo, um time pode continuar?|7|6|9','Que país sediou a primeira Copa do Mundo?|Uruguai|Itália|Brasil',
+'Em que ano foi a primeira Copa do Mundo?|1930|1950|1918','Como se cobra um lateral?|Com as duas mãos|Com uma mão|Com o pé','O que acontece se você leva dois amarelos no mesmo jogo?|É expulso|Paga o churrasco|Continua jogando','Vale gol direto de escanteio?|Sim|Não|Só à noite','Vale gol direto de lateral?|Não|Sim|Só na copa',
+'A bola bate no árbitro e entra no gol. O que se marca?|Bola ao chão|Gol|Gol do árbitro','Qual é a largura do gol?|7,32 metros|6,50 metros|8,10 metros','Qual é a altura do gol?|2,44 metros|2,10 metros|3 metros','Qual é o raio do círculo central?|9,15 metros|5 metros|12 metros','Quantos gols fazem um hat-trick?|3|2|33',
+'Quanto dura a prorrogação completa?|30 minutos|20 minutos|A vida toda','Quantos gomos tem a bola clássica preta e branca?|32|24|40','Em que país foram escritas as regras do futebol em 1863?|Inglaterra|França|Espanha','Existe impedimento se você recebe no próprio campo?|Não|Sim|Depende do vento','As bandeirinhas de escanteio são obrigatórias?|Sim|Não|Só se ventar',
+'Quanto pode durar o intervalo, no máximo?|15 minutos|10 minutos|25 minutos','Onde o goleiro pode usar as mãos?|Dentro da própria área|No campo todo|No bufê','Quantos pênaltis cada time bate em uma disputa, antes das alternadas?|5|3|7','De quantos em quantos anos se joga a Copa do Mundo?|De 4 em 4|De 3 em 3|De 5 em 5','Uma falta para tiro livre direto acontece dentro da área de quem defende. O que se marca?|Pênalti|Escanteio|Cochilo',
+],
+can:[
+'Vai, {club}, vai sem parar, que o churrasco vai queimar!','Vim de longe, vim a pé, perdi um sapato e nem sei qual é!','Olê, olá, a bola entrou, até o goleiro se emocionou!','Somos poucos, somos mil, quem contou foi um funil!','Faça chuva ou faça sol, trouxe guarda-chuva para o gol!',
+'{club}, meu grande amor, te quero mais que ao televisor!','Ganhamos hoje, foi muito bem, amanhã eu perco o trem!','Fiquei sem voz, fiquei sem chão, que vitória, meu irmão!','A presidência começou a dançar, alguém precisa fazer parar!','Mãos para cima, pode pular, quem não pula vai se gripar!',
+'Três pontinhos no meu bolso, e um nó no meu pescoço!','Minha avó gritou gol, e derrubou o girassol!','Que golaço, que emoção, me escapou até um botão!','Vamos, {club}, de coração, que em casa me espera o sermão!','Um, dois, três, ganhamos outra vez!',
+'O rival saiu calado, parecia resfriado!','Hoje não janto, hoje não durmo, hoje eu festejo e perco o rumo!','Sopa, bolo e marmelada, que vitória bem jogada!','Canta o bairro, late o cão, {club} no meu coração!','Se eu sumir, estou por cá, gritando gol com a minha mãe, olê, olá!',
+],
+exc:[
+'O sol batia de frente. E de costas.','A grama estava curta demais para o nosso futebol de alto nível.','O rival jogou com onze. Não estávamos preparados.','A bola tinha opinião própria.','Ensaiamos tudo, menos o jogo.','Foi uma estratégia para eles se acomodarem.','O árbitro tinha cara de outro esporte.','Perdemos, mas com uma coreografia linda.','Ninguém me avisou que tinha jogo hoje.','Trocaram o amaciante e ninguém se reconheceu.',
+'A culpa é minha.','Mercúrio está retrógrado, e o lateral também.','Dominamos o aquecimento do começo ao fim.','O gol deles foi lindo. Tinha que deixar entrar.','Faltou um pouco de tudo e sobrou vento.','O goleiro estava acenando para a mãe.','Ganhamos o cara ou coroa. Isso ninguém fala.','É injusto com quem pagou estacionamento.','Estamos guardando os gols para a final.','Sem comentários. E tenho vários.',
+],
+tit:[
+'Torcedor garante que o empate curou sua gripe','Devolvem uma bola que caiu em um quintal em 1983','Diretoria debate por quatro horas a cor da pasta','Pomba completa dez anos morando no travessão','Estudo revela que o banco de reservas é confortável','Torcedor é retirado do estádio por comemorar um lateral','Gol do lado sul pede que chutem mais nele','Ciência não consegue explicar o cabelo do lateral','Criança de seis anos propõe um 2-3-5 e convence o bairro','Bandeirinhas de escanteio se esgotam por moda em casamentos',
+'Encontram um apito dentro do cachorro-quente oficial','Gato já soma mais minutos em campo que três reforços','O VAR revisa se o VAR revisou direito','Crise na rouparia: sobra uma meia','Narrador fica sem ar e o jogo segue em silêncio','Trave denuncia: “Sempre batem em mim”','Previsão de chuva de cruzamentos para domingo','Reserva esquecido no estádio adota um morcego','Recorde: coletiva de imprensa termina antes de começar','Grama cresce cinco centímetros e quer renegociar',
+],
+loro:[
+'Renuncia! Renuncia! Ah, é você. Oi.','Paga quem falou por último.','Eu teria escalado de centroavante.','Reunião! Reunião! Ninguém decide nada!','Na contabilidade disseram um palavrão.','Cadê o dinheiro? Cadê o dinheiro? Cadê o dinheiro?','Ouvi tudo. Quero sementes.','Gol! Mentira.','O rival tem um canário. Um canário.','Não assine isso. Assine isto.',
+'Quando você sai, a planta fala mal de você.','Escanteio! Sempre sonho com um escanteio.','Você já disse “é a última coisa que peço” três vezes.','Sou o único que lê as atas.','Falta um na barreira. Sempre falta um.','Que gravata! Não é elogio.','Põe o garoto para jogar!','A porta secreta não é tão secreta.','Eu te amo, presi. É a semente falando.','Repita comigo: su-pe-rá-vit.',
+],
+msg:{
+chofer:['Motorista do ônibus','Uma dúvida, presi: o estádio era para a esquerda? Estou vendo o mar.','Volte com calma','Já que está aí, praia','Chegamos. Com areia nas chuteiras.','Voltaram com bronzeado e felizes.'],
+medico:['Departamento médico','Receito repouso para o 9. E para o 7. E para mim.','Repouso para todos','Que joguem','Dormiram catorze horas. O laudo diz “zzz”.','Jogaram mancando com estilo.'],
+cocinera:['A cozinheira','Quem pôs a TV na minha cozinha? O ensopado saiu com narração.','Tirar','Pedir outro prato','O silêncio voltou. E o pudim também.','Três pratos cada um. O narrador pediu a receita.'],
+loro:['O papagaio da sede','jjjjjjj goooool jjjj me paga','Responder igual','Descobrir quem deve','Agora conversam todo dia.','Ele tinha razão: devíamos dois sacos de sementes.'],
+primo:['Seu primo, o músico','Tenho uma banda nova. Podemos tocar no intervalo?','Uma música só','Outro dia','Foi uma música de quarenta minutos.','Compôs uma canção sobre rejeição. É boa.'],
+vecina:['Vizinha do estádio','Caiu outra bola no meu quintal. Já tenho dezenove.','Vou buscar','Fique com elas','Você voltou com dezenove bolas e um bolo.','Abriu uma escolinha de futebol. Manda os talentos para você.'],
+influencer:['Influencer do momento','Vamos fazer uma dança com o elenco. Dura quinze segundos; a vergonha, para sempre.','A gente dança','Só o mascote','O zagueiro tem dois passos e usou todos.','O mascote já tem mais seguidores que o clube.'],
+tupper:['Mãe','Você comeu? Na foto do jornal estava com cara de fome.','Sim, mãe','Não, mande marmitas','Ela não acredita. Está indo para aí.','Chegaram onze marmitas. O elenco a quer na diretoria.'],
+canchero:['Cuidados do gramado','O rival diz que nossa grama é verde demais. Baixo a cor?','Mais verde ainda','Um verde neutro','Os rivais entram de óculos de sol.','Ficou um “verde diplomático”.'],
+boda:['Sócio com 40 anos de presença','Nunca faltei, mas hoje tenho um casamento. O meu. Guarda meu lugar?','Eu guardo','Case-se no campo','Voltou no segundo tempo, com o bolo.','Arroz na pequena área e lágrimas na arquibancada.'],
+},
+esc:{
+viento:'Vento contra: cada chutão volta como bumerangue.',barro:'O campo é um pântano. Ganha quem quiser se sujar mais.',visco:'O goleiro rival está vendo dobrado e defende a bola errada.',diez:'Você ficou com dez. E um está amarrando o cadarço.',peinado:'Seu camisa 10 está se olhando no telão.',choque:'Três dos seus foram na mesma bola. Os quatro se chocaram.',baile:'O rival já ensaia a comemoração e deixou a defesa vazia.',corner:'Quinto escanteio seguido contra. Seu goleiro pede um táxi.',bostezo:'O zagueiro rival boceja. O outro pegou.',lejos:'Os seus chutam do meio do campo. Todos. O tempo todo.',
+},
+};
+
+/* ===== cosas_fr.js ===== */
+
+COSAS_T.fr={
+ui:{
+'pantalla.arranque':'Début de saison','pantalla.sorpresa':'Surprise','a11y.juegos':'Mini-jeux et surprises',
+'cosas.per.t':'Qui commande ici ?','cosas.per.d':'Choisis ta personnalité. Elle t’accompagne toute la saison.','cosas.carta.t':'Choisis une carte','cosas.carta.d':'Trois cartes face cachée. L’une d’elles va marquer ta saison.','cosas.carta.n':'Carte {n}','cosas.cada':'Toutes les 3 décisions','cosas.saltar':'Commencer sans détour','cosas.jugar':'Sur le terrain !','cosas.ciego':'À l’aveugle : les options ne donnent aucun indice.',
+'cosas.f.ficha':'+1 tour de roue','cosas.f.fichas':'+2 tours de roue','cosas.f.obj':'+1 objet','cosas.f.dos':'+2 objets','cosas.f.sorx2':'Surprises ×2','cosas.f.minix2':'Mini-jeux ×2','cosas.f.celx2':'Messages ×2','cosas.f.copa':'Avantage en coupe','cosas.f.ciego':'Sans indices','cosas.f.mis':'Missions : 2 objets','cosas.f.mision':'Mission accomplie',
+'sor.t':'Surprise !','moc.btn':'Sac à dos','moc.t':'Ton sac à dos','moc.d':'Tu gagnes des objets avec les mini-jeux, les missions et les surprises. Chacun ne sert qu’une fois.','moc.vacia':'Vide. Il y a une peluche, mais elle est décorative.','moc.usar':'Utiliser','moc.gano':'Nouvel objet : {x}','moc.uso':'Tu as utilisé : {x}',
+'mis.btn':'Missions','mis.t':'Missions','mis.d':'Accomplis-en une et gagne un objet. Ensuite, une autre arrive.','mis.ok':'Mission accomplie ! {x}','mis.hechas':'Accomplies : {n}','mis.fin':'Plus de missions. Va faire une sieste.',
+'ofi.btn':'Bureau','ofi.t':'Ton bureau','ofi.d':'Touche à tout. Un objet est caché quelque part.','ofi.n':'Tu as découvert {n} sur {total}','ofi.tesoro':'Tu as trouvé quelque chose ! {x}','ofi.loro':'Parler au perroquet','ofi.cosa':'Chose {n}',
+'exc.aviso':'Défaite {gf}-{ga} contre {rival}','exc.aviso.d':'La presse veut une explication. N’importe laquelle.','exc.t':'Choisis ton excuse','exc.d':'Certaines convainquent. D’autres entrent dans l’histoire.','exc.b':'La presse a pris des notes et même hoché la tête.','exc.m':'Un silence. Puis un éclat de rire.',
+'tic.canto':'La tribune chante','tic.diario':'Dernière minute',
+'logro.mochila.t':'Poches magiques','logro.mochila.d':'Tu as utilisé cinq objets en une saison.','logro.misiones.t':'Mission impossible','logro.misiones.d':'Tu as accompli cinq missions.','logro.oficina.t':'Touche-à-tout','logro.oficina.d':'Tu as touché chaque chose du bureau.',
+'mini.trivia.t':'L’examen de la fondatrice','mini.trivia.d':'Trois questions de football, douze secondes chacune. Elle connaît déjà les réponses.',
+'mini.perro.t':'Un chien sur le terrain !','mini.perro.d':'Un chien est entré et il ne s’arrête plus. Touche-le avant qu’il bouge : tu as quatorze secondes.','mini.perro.n':'Caresses : {n}','mini.perro.c':'Endroit {n}',
+'mini.puertas.t':'Les trois portes','mini.puertas.d':'Derrière une porte, un chèque. Derrière les deux autres, des chèvres.','mini.puertas.n':'Porte {n}','mini.puertas.elegi':'Choisis une porte.','mini.puertas.cambia':'Derrière la porte {n}, il y avait une chèvre. Tu changes la tienne ?','mini.puertas.quedo':'Je reste','mini.puertas.cambio':'Je change','mini.puertas.premio':'Le chèque !','mini.puertas.cabra':'Une chèvre. Très sympathique.',
+'mini.espia.t':'L’espion de l’entraînement','mini.espia.d':'Parmi eux, il y en a un qui n’est pas des nôtres. Trouve l’intrus trois fois avant la fin du temps.','mini.espia.c':'Personne {n}',
+'mini.atajar.t':'Dans les buts, prési','mini.atajar.d':'Le gardien s’est blessé et il n’y a plus de remplaçants. Observe le tireur et choisis où plonger. Parfois, il bluffe.','mini.atajar.p':'Un petit regard vers la gauche.|Un regard fixe vers le milieu.|Un petit regard vers la droite.','mini.atajar.z':'Gauche|Milieu|Droite','mini.atajar.si':'Arrêt !','mini.atajar.no':'But. Avec un petit salut en prime.',
+},
+obj:[
+'Maté porte-bonheur|Préparé par quelqu’un qui a été champion une fois.','Cravate maudite|Hypnotise les caméras et fait fuir les socios.','Sifflet en or|Il sonne comme la présaison.','Chaussette pas lavée|Invaincue depuis huit matchs. Ça se sent.','Lunettes noires|Personne ne sait si tu penses ou si tu dors.','Pièce à deux faces|Le destin te doit un tour.',
+'Facture oubliée|Pour une fois, on nous devait de l’argent.','Aimant à socios|Ils se collent tout seuls à la porte du siège.','Douzaine d’empanadas|Assez pour onze si personne ne regarde le gardien.','Canard en plastique|Tu lui racontes tes problèmes et il te comprend.','Trombone infini|Il réunit des papiers que personne n’a lus.','Extincteur à scandales|Éteint les rumeurs jusqu’à deux pages.',
+'Fauteuil d’autrui|Il était à la présidence rivale. Très confortable.','Crème mystérieuse|Soigne tout, sauf l’ego.','Cloche du quartier|Quand elle sonne, l’avant-centre court.','Gros sel|Pour jeter par-dessus l’épaule ou sur le barbecue.','Photo retouchée|Tu as plus de cheveux et deux coupes.','Coq réveille-matin|Plus personne n’est en retard. Plus personne ne dort.',
+'Serviette pleine de calculs|Tombe plus juste que le budget officiel.','Clé sans porte|Elle ouvre le sac de quelqu’un d’autre.','Œil contre la jalousie|Il cligne quand le rival passe.','Accordéon de l’intendant|Il connaît un seul morceau. Il le joue quand même.','Mégaphone cabossé|Au prochain tour de coupe, la tribune démarre en feu.','Balai du siège|Il a poussé trois dettes sous le tapis.',
+'Trèfle en plastique|À cinq feuilles, au cas où.','Chapeau de magicien|Fait apparaître une mission accomplie.','Jus suspect|C’est de l’orange. On croit.','Lettre d’une supportrice|Trois pages d’amour et une plainte sur les toilettes.','Scooter de livraison|Il arrive avant ta défense.','Vase du hall|Tu l’as vendu. Personne ne l’aimait. Maintenant, il manque à tous.',
+],
+sor:[
+'Un chien est entré au siège et s’est assis dans ton fauteuil. Il ne compte pas bouger.|Le nommer conseiller|Le recruter comme latéral|Il signe tout avec la patte. Personne n’a vu la différence.|Il marque mieux que le titulaire et demande moins.',
+'Une vache s’est installée dans la surface de but.|La laisser brouter|La vendre|L’effectif l’a baptisée Clause. Elle donne du lait et de l’assurance.|Elle était à un voisin. Tu as de l’argent et un voisin fâché.',
+'Une astronaute supportrice salue depuis l’espace avec le drapeau à l’envers.|La remercier en direct|Lui demander de le retourner|Elle a répondu avec des larmes qui flottaient.|Elle dit que là-haut, il n’y a ni haut ni bas. C’est devenu profond.',
+'Ta statue est arrivée. Elle ressemble à un cheval inquiet.|L’inaugurer quand même|Lui ajouter une moustache|C’est déjà le point de rendez-vous du quartier.|Avec la moustache, on dirait ton oncle. C’est mieux.',
+'Une marque de matelas veut mettre des lits dans la tribune.|Accepter|Refuser avec dignité|La mi-temps la plus calme de l’histoire.|On t’a applaudi debout. Personne n’a dormi.',
+'Ton cousin a enregistré l’hymne du club. Il chante faux dans cinq tons nouveaux.|Le diffuser|« Perdre » le fichier|La tribune le chante aussi mal. C’est parfait.|Il a envoyé une copie. Et une autre à ta mère.',
+'L’écran géant t’a filmé en train de te curer une dent.|Saluer|Montrer la personne d’à côté|On t’aime plus que jamais.|C’était le maire. Oups.',
+'On a peint le vestiaire visiteur en rose. Et le nôtre aussi, par erreur.|Le laisser|Repeindre|Il paraît que ça détend. Ils bâillent, mais ensemble.|Maintenant, il est beige. Personne n’est content, mais personne ne bâille.',
+'Tu as recruté par erreur un champion d’échecs.|Le mettre en numéro 10|Qu’il donne des cours à l’effectif|Il réfléchit trois minutes à chaque passe. Toutes bonnes.|Maintenant, ils débattent de tactique. Avec une pendule.',
+'Un drone a livré le ballon du match, puis l’a repris.|Le poursuivre|Jouer avec un autre|Tu l’as attrapé. Il transportait un sandwich.|Il était dégonflé. Personne ne l’a vu avant la fin.',
+'Le fantôme d’un ancien dirigeant veut vérifier les comptes.|Tout lui montrer|Lui offrir un poste|Il a trouvé une erreur de 1974. Il repose enfin en paix.|Il ne rate aucune réunion. Contrairement aux vivants.',
+'Le perroquet du siège a appris ton mot de passe et le récite.|Changer le mot de passe|Changer de perroquet|Le nouveau est « biscuit ». Le perroquet s’entraîne déjà.|Le nouveau parle aussi. Dans une autre langue.',
+'La cuisinière démissionne si quelqu’un redemande du ketchup.|Interdire le ketchup|Faire médiation|Gnocchis pour tout le monde.|Ils ont signé un traité. Avec de la sauce.',
+'Quelqu’un déguisé en poulet est entré à la réunion du comité et a voté.|Annuler le vote|Compter la voix|Il a protesté avec des gloussements réglementaires.|Sa proposition était la meilleure.',
+'Plus d’eau chaude. L’effectif regarde la douche avec terreur.|Payer la réparation|Dire que c’est une thérapie|Vapeur, chansons et amour du club.|Ils y ont cru. Deux donnent déjà des conférences.',
+'Quelqu’un a mis le stade en location à la nuit. Les avis sont excellents.|Prendre une commission|Retirer l’annonce|« Spacieux, lumineux, un peu boueux. » Cinq étoiles.|Il reste une famille dans la loge. Ils sont charmants.',
+'Les jumeaux de l’effectif s’échangent à la mi-temps et personne ne le voit.|Se taire|Le dire|Ils rendent le double. Littéralement.|La presse salue ta franchise. Pas les jumeaux.',
+'Une voyante du quartier propose de prédire le prochain match.|La payer|Demander un échantillon gratuit|Elle a dit : « Je vois un ballon. » Impressionnant.|Elle avait prédit que tu ne paierais pas. Elle avait raison.',
+'Un cerf-volant s’est accroché aux projecteurs. Il est magnifique.|Le laisser|Monter le décrocher|C’est le nouveau symbole du club.|Tu es redescendu sous les applaudissements, avec une chaussure en moins.',
+'On veut faire le plus long sandwich du monde autour du terrain.|Coupez le pain !|Trop de miettes|Record battu. Les pigeons ont pris leur carte de socio.|La pelouse te remercie. Les gens, un peu moins.',
+'On t’a offert un robot assistant. Il a appris à parler en tribune.|L’emmener en conférence|L’envoyer à l’école|Il a insulté le règlement avec une grande précision.|Il est revenu poli. L’autre nous manque.',
+'L’horloge du stade retarde de douze minutes depuis 1962.|La réparer|La classer au patrimoine|Les matchs finissent enfin à l’heure. Quelle déception.|Des touristes viennent exprès pour être en retard.',
+'Les maillots sont arrivés avec une faute dans le nom du club.|Les porter quand même|Les renvoyer|Ce sont des pièces de collection. Elles valent le triple.|On en a reçu d’autres. Maintenant, ce sont les numéros.',
+'Un essaim d’abeilles a choisi ta barre transversale.|Appeler un spécialiste|Vendre du miel du club|Elles sont parties en chantant. Le gardien rouvre les yeux.|« Douceur à domicile ». Rupture de stock.',
+'L’effectif veut remplacer la salle de sport par un bowling.|D’accord|Pas question|La précision s’améliore. Les hot-dogs aussi.|Ils jouent au bowling avec les plots. L’intendant pleure.',
+'On a trouvé une carte avec une croix juste sous le terrain.|Creuser|Vite, la recouvrir|De vieilles pièces et une nouvelle dette. Plus de pièces que de dette.|Le jardinier te regarde avec méfiance et tendresse.',
+'Le vent a emporté la mascotte gonflable. On l’a vue à deux villes d’ici.|Aller la chercher|Demander des photos|Elle est revenue en cortège, avec voisins et klaxons.|Elle a posé devant trois monuments. C’est une star.',
+'La plus ancienne des socias t’a tricoté un pull. Il gratte énormément.|Le porter en loge|L’exposer au siège|Tu as transpiré de fierté. Les gens ont compris.|Il a sa vitrine et son garde.',
+'Quelqu’un t’imite en interview. Et répond mieux que toi.|L’embaucher|Révéler la supercherie|Deux conférences en même temps. Quelle productivité.|Face à face, la moitié a voté pour l’imitation.',
+'La porte des toilettes s’est bloquée avec l’arbitre dedans.|Le secourir|Attendre un petit peu|Il t’a serré dans ses bras. Du jamais vu.|Il en est sorti poète. Son rapport est en vers.',
+],
+mis:[
+'Gagne deux matchs de championnat de suite.','Gagne trois matchs de championnat de suite.','Enchaîne quatre matchs de championnat sans défaite.','Gagne un match par trois buts d’écart ou plus.','Joue un match à cinq buts ou plus.','Termine trois matchs sans encaisser.',
+'Monte la presse à 70.','Monte la gestion à 70.','Monte le vestiaire à 75.','Aie 20 % de caisse en plus qu’au départ.','Aie gestion, presse et vestiaire à 55 ou plus.','Décroche trois étoiles dans un mini-jeu.',
+'Décroche deux étoiles ou plus dans deux mini-jeux.','Réponds à quatre messages du téléphone.','Réponds à huit messages du téléphone.','Tourne la roue du destin.','Défie le destin après un tour.','Trouve le bon cri en coupe.',
+'Trouve trois fois le bon cri en coupe.','Passe un tour de coupe.','Utilise un objet du sac.','Utilise trois objets du sac.','Touche dix choses du bureau.','Touche toutes les choses du bureau.',
+'Invente deux excuses.','Choisis trois fois de suite la même option.','Choisis l’option 1, puis la 2, puis la 3.','Grimpe dans les quatre premiers.','Remonte la gestion de 10 points depuis ton pire moment.','Résous deux surprises.',
+],
+per:[
+'Bête de micro|Tu vis pour la caméra. La caméra aussi.','Poche cousue|Tu recycles même les applaudissements.','Câlin facile|Tu connais l’anniversaire de tous. Même de l’arbitre.','Tête à tableaux|Tu rêves en colonnes.','Âme de roulette|La chance te doit de l’argent.',
+'Poche sans fond|Il y a toujours quelque chose dedans.','Sang chaud|Tu cries « but » en réunion.','La paix d’abord|Un jour, tu as réconcilié deux pigeons.','Du quartier|Le boucher te fait crédit. C’est ça, le pouvoir.','Pur drame|Les surprises te touchent deux fois plus.',
+],
+car:[
+'Saison de fous|Les surprises comptent double.','Vent dans le dos|Deux tours de roue en plus.','Sac bien rempli|Tu commences avec deux objets.','Mains chaudes|Les mini-jeux paient double.','Réseau parfait|Les messages pèsent double.',
+'À l’aveugle|Les options ne donnent aucun indice. Mais tu pars mieux.','Fièvre de la coupe|La tribune démarre en feu à chaque tour.','Drôle d’héritage|L’argent de quelqu’un dont personne ne se souvient.','Départ explosif|Tout le monde est fâché, mais prêt à s’arranger.','Dette avec un ruban|Tu pars avec moins et, de temps en temps, ça rentre.',
+'Été sans fin|L’effectif est revenu heureux. Et orange.','Hiver médiatique|Personne ne t’appelle. Quelle paix.','Majorité absolue|Le comité t’applaudit même quand tu éternues.','Lune de miel|La presse t’adore. Pour l’instant.','Moteur diesel|Ils démarrent lentement et finissent en volant.',
+'Départ de fusée|Ils partent à fond. Puis ils demandent de l’eau.','Coupure de courant|Tu économises l’électricité et tu perds des interviews.','Double récompense|Chaque mission offre deux objets.','Carnaval permanent|Il y a des tambours jusqu’à la comptabilité.','Saison normale|Rien de bizarre. C’est louche.',
+],
+pre:[
+'Excuse de l’année : « {x} »','Doigt d’or : pour avoir presque toujours choisi la même option.','Coupe du message lu : pour ceux qui attendent encore une réponse.','Pouce éclair : pour avoir répondu à absolument tout le monde.','Sac d’honneur : pour avoir gardé des objets pour un moment spécial jamais venu.',
+'Médaille du risque : pour avoir défié le destin sans lire les petites lignes.','Gant de beurre : pour ce mini-jeu dont on ne parlera pas.','Gorge de platine : pour avoir crié exactement ce qu’il fallait.','Tirelire d’or : pour avoir fini avec plus d’argent qu’au départ.','Poche trouée : pour avoir dépensé de l’argent qui n’existait pas encore.',
+'Micro fondu : pour avoir parlé même pendant les minutes de silence.','Parapluie de fer : pour avoir tenu sous la pluie de critiques.','Câlin collectif : pour un vestiaire qui s’aime vraiment.','Portail d’honneur : personne n’a réussi à entrer te demander une augmentation.','Sieste de bronze : au comité, pour son travail d’équipe.',
+'Meilleur second rôle : à l’intendance, qui a tout soutenu, même l’étagère.','Plante de l’année : celle de l’accueil. Toujours vivante sans que personne l’arrose.','Prix de la ponctualité : personne n’est venu.','Agrafeuse d’or : à la comptabilité, pour avoir uni ce que l’argent avait séparé.','Meilleures larmes en direct : ex æquo, l’avant-centre et la mascotte.',
+'Prix de la photogénie : au chien présent sur toutes les photos.','Phrase de l’année : « Ce n’est pas ce que tu crois. » L’auteur reste inconnu.','Prix du silence : au micro de la loge, tombé en panne juste à temps.','Prix de l’effort : à l’ascenseur du siège.','Prix des prix : à cette cérémonie, parce qu’elle est courte.',
+],
+ofi:[
+'Ton fauteuil. Il descend tout seul quand tu dis « budget ».','Le téléphone rouge. Seule une dame appelle : elle cherche une boulangerie.','Portrait de la fondation. Il te suit du regard. La dette aussi.','Un dossier marqué « Urgent 1987 ».','La plante a tout entendu. Elle ne témoignera pas.',
+'Le café d’hier. Ou d’avant-hier. Il a de la texture.','Dans la corbeille, trois plans quinquennaux.','Un trophée. Dessous, il est écrit « Participation ».','Un calendrier avec un seul jour marqué : « Abandonner ». C’est barré.','Le bouton « Ne pas toucher ». Tu l’as touché. La fontaine du hall s’est allumée.',
+'Un ours en peluche. Officiellement, il est « à un neveu ».','Par la fenêtre, on voit le terrain. En se penchant beaucoup, on voit l’avenir.','Encyclopédie des règles. Encore sous plastique.','Le coffre-fort. Le code est 1234. Dedans, un autre coffre-fort.','L’horloge murale. Il est toujours l’heure de partir.',
+'La veste de secours. Dans la poche, un bonbon d’un ancien mandat.','L’imprimante. Elle sent la peur.','Un mini-but de bureau. Tu perds contre toi.','Un plan en trois étapes au tableau. La deuxième dit « à voir ».','Une canne à pêche. L’étiquette dit « pour les recrues ».',
+'Le poisson du bureau. Il ouvre la bouche quand il entend ton salaire.','Une lampe de poche pour chercher l’excédent.','Un clavier. Seule la touche « Envoyer » marche.','Un puzzle du stade. Il manque la tribune nord.','La porte secrète. Elle donne sur les toilettes. Mais quelle entrée.',
+],
+tri:[
+'Combien de joueurs par équipe commencent un match ?|11|9|12, si personne ne regarde','Combien dure chaque mi-temps réglementaire ?|45 minutes|40 minutes|Jusqu’à la fatigue','À quelle distance du but tire-t-on un penalty ?|11 mètres|9 mètres|13 mètres','Avec combien de joueurs, au minimum, une équipe peut-elle continuer ?|7|6|9','Quel pays a accueilli la première Coupe du monde ?|L’Uruguay|L’Italie|Le Brésil',
+'En quelle année a eu lieu la première Coupe du monde ?|1930|1950|1918','Comment fait-on une touche ?|À deux mains|À une main|Au pied','Que se passe-t-il après deux cartons jaunes dans un match ?|Expulsion|Tu paies le barbecue|Tu continues','Un but marqué directement sur corner est-il valable ?|Oui|Non|Seulement la nuit','Un but marqué directement sur touche est-il valable ?|Non|Oui|Seulement en coupe',
+'Le ballon touche l’arbitre et entre dans le but. Que siffle-t-on ?|Balle à terre|But|But de l’arbitre','Quelle est la largeur du but ?|7,32 mètres|6,50 mètres|8,10 mètres','Quelle est la hauteur du but ?|2,44 mètres|2,10 mètres|3 mètres','Quel est le rayon du rond central ?|9,15 mètres|5 mètres|12 mètres','Combien de buts faut-il pour un triplé ?|3|2|33',
+'Combien dure la prolongation complète ?|30 minutes|20 minutes|Toute la vie','Combien de panneaux a le ballon classique noir et blanc ?|32|24|40','Dans quel pays les règles du football ont-elles été écrites en 1863 ?|L’Angleterre|La France|L’Espagne','Y a-t-il hors-jeu si tu reçois dans ta propre moitié ?|Non|Oui|Ça dépend du vent','Les drapeaux de corner sont-ils obligatoires ?|Oui|Non|Seulement s’il y a du vent',
+'Combien peut durer la pause de mi-temps, au maximum ?|15 minutes|10 minutes|25 minutes','Où le gardien peut-il utiliser ses mains ?|Dans sa surface|Sur tout le terrain|Au buffet','Combien de penaltys tire chaque équipe avant la mort subite ?|5|3|7','Tous les combien se joue la Coupe du monde ?|Tous les 4 ans|Tous les 3 ans|Tous les 5 ans','Une faute valant coup franc direct a lieu dans la surface de l’équipe qui défend. Que siffle-t-on ?|Penalty|Corner|Une sieste',
+],
+can:[
+'Allez, {club}, sans t’arrêter, le barbecue va brûler !','Je viens de loin, je viens à pied, j’ai perdu un seul soulier !','Olé, olé, le ballon est rentré, même le gardien en a pleuré !','On est peu, on est mille, on nous a comptés en ville !','Qu’il pleuve ou qu’il fasse beau, j’ai mon parapluie et mon chapeau !',
+'{club}, mon grand amour, je t’aime plus que ma télé, toujours !','On a gagné, c’était bien, demain je raterai mon train !','J’ai plus de voix, j’ai plus de souffle, j’ai même perdu une pantoufle !','La présidence s’est mise à danser, quelqu’un pourrait l’arrêter ?','Haut les mains, tout le monde saute, si tu tombes, c’est pas ma faute !',
+'Trois petits points dans la poche, le sommet se rapproche !','Ma grand-mère a crié « but », et renversé tout le jus !','Quel beau but, quelle émotion, j’ai fait sauter un bouton !','Allez, {club}, donne tout, à la maison on m’attend debout !','Un, deux, trois, on gagne encore une fois !',
+'Le rival est reparti muet, on dirait qu’il s’enrhumait !','Pas de dîner, pas de dodo, ce soir on chante bien trop haut !','Soupe, tarte et macédoine, quelle victoire, quelle aubaine !','Le quartier chante, le chien aboie, {club} est plus fort que moi !','Si je me perds, je suis là, je crie les buts avec maman, tralala !',
+],
+exc:[
+'On avait le soleil dans les yeux. Et dans le dos.','La pelouse était trop courte pour notre football de haut niveau.','Le rival a joué à onze. On n’était pas prêts.','Le ballon avait son propre avis.','On a tout répété, sauf le match.','C’était une stratégie pour qu’ils prennent confiance.','L’arbitre avait une tête d’un autre sport.','On a perdu, mais avec une très belle chorégraphie.','Personne ne m’a dit qu’on jouait aujourd’hui.','On a changé d’adoucissant et plus personne ne se reconnaissait.',
+'C’est ma faute.','Mercure est rétrograde, et notre latéral aussi.','On a dominé l’échauffement de bout en bout.','Leur but était magnifique. Il fallait le laisser entrer.','Il nous a manqué un peu de tout et il restait du vent.','Le gardien saluait sa mère.','On a gagné le tirage au sort. Personne n’en parle.','C’est injuste pour ceux qui ont payé le parking.','On garde nos buts pour la finale.','Pas de commentaire. Et j’en ai plusieurs.',
+],
+tit:[
+'Un supporter affirme que le match nul a soigné sa grippe','On rend un ballon tombé dans un jardin en 1983','Le comité débat quatre heures de la couleur du dossier','Un pigeon fête ses dix ans sur la barre transversale','Une étude révèle que le banc des remplaçants est confortable','Sorti du stade pour avoir fêté une touche','Le but sud demande qu’on tire plus souvent vers lui','La science n’explique pas la coiffure du latéral','À six ans, il propose un 2-3-5 et convainc le quartier','Rupture de drapeaux de corner : c’est la mode aux mariages',
+'Un sifflet retrouvé dans le hot-dog officiel','Un chat a déjà plus de temps de jeu que trois recrues','La VAR vérifie si la VAR a bien vérifié','Crise à l’intendance : une chaussette en trop','Le commentateur est à bout de souffle, le match continue en silence','Un poteau porte plainte : « C’est toujours sur moi qu’on tape »','Pluie de centres annoncée pour dimanche','Oublié au stade, un remplaçant adopte une chauve-souris','Record : une conférence de presse finit avant de commencer','La pelouse pousse de cinq centimètres et veut renégocier',
+],
+loro:[
+'Démission ! Démission ! Ah, c’est toi. Salut.','C’est le dernier qui a parlé qui paie.','Moi, je l’aurais mis en pointe.','Réunion ! Réunion ! Personne ne décide rien !','À la comptabilité, ils ont dit un gros mot.','Et l’argent ? Et l’argent ? Et l’argent ?','J’ai tout entendu. Je veux des graines.','But ! Je plaisante.','Le rival a un canari. Un canari.','Ne signe pas ça. Signe ça.',
+'Quand tu n’es pas là, la plante te critique.','Corner ! Je rêve toujours d’un corner.','Tu as dit « c’est la dernière chose que je demande » trois fois.','Je suis le seul à lire les procès-verbaux.','Il en manque un dans le mur. Il en manque toujours un.','Quelle cravate ! Ce n’est pas un compliment.','Faites jouer le petit !','La porte secrète n’est pas si secrète.','Je t’aime, prési. C’est la graine qui parle.','Répète après moi : ex-cé-dent.',
+],
+msg:{
+chofer:['Chauffeur du bus','Une question, prési : le stade, c’était à gauche ? Je vois la mer.','Reviens tranquillement','Tant que vous y êtes, plage','On est arrivés. Avec du sable dans les crampons.','Ils sont revenus bronzés et heureux.'],
+medico:['Staff médical','Je prescris du repos au 9. Et au 7. Et à moi.','Repos pour tous','Qu’ils jouent','Ils ont dormi quatorze heures. Le rapport dit « zzz ».','Ils ont boité avec style.'],
+cocinera:['La cuisinière','Qui a mis la télé dans ma cuisine ? Mon ragoût est sorti avec des commentaires.','L’enlever','Redemander une assiette','Le silence est revenu. Le flan aussi.','Trois assiettes chacun. Le commentateur a demandé la recette.'],
+loro:['Le perroquet du siège','jjjjjjj buuuuut jjjj paie-moi','Lui répondre pareil','Chercher qui lui doit','Maintenant, vous discutez tous les jours.','Il avait raison : on lui devait deux sacs de graines.'],
+primo:['Ton cousin, le musicien','J’ai un nouveau groupe. On joue à la mi-temps ?','Une seule chanson','Un autre jour','C’était une chanson de quarante minutes.','Il a écrit une chanson sur le rejet. Elle est bonne.'],
+vecina:['Voisine du stade','Encore un ballon dans mon jardin. J’en ai dix-neuf.','Je viens les chercher','Gardez-les','Tu es revenu avec dix-neuf ballons et un gâteau.','Elle a ouvert une école de foot. Elle t’envoie les talents.'],
+influencer:['Influenceur du moment','On fait une danse avec l’effectif ? Ça dure quinze secondes ; la honte, toujours.','On danse','Seulement la mascotte','Le défenseur central a deux pas et les a tous faits.','La mascotte a déjà plus d’abonnés que le club.'],
+tupper:['Maman','Tu as mangé ? Sur la photo du journal, tu avais l’air d’avoir faim.','Oui, maman','Non, envoie des boîtes','Elle ne te croit pas. Elle arrive.','Onze boîtes sont arrivées. L’effectif la veut au comité.'],
+canchero:['Jardinier du stade','Le rival dit que notre pelouse est trop verte. Je baisse la couleur ?','Encore plus verte','Un vert neutre','Les rivaux entrent avec des lunettes de soleil.','On a choisi un « vert diplomatique ».'],
+boda:['Socio, 40 ans de présence','Je n’ai jamais raté un match, mais aujourd’hui j’ai un mariage. Le mien. Vous gardez ma place ?','Je la garde','Mariez-vous sur le terrain','De retour en seconde période, avec le gâteau.','Du riz dans la surface et des larmes en tribune.'],
+},
+esc:{
+viento:'Vent de face : chaque dégagement revient comme un boomerang.',barro:'Le terrain est un marécage. Gagne celui qui veut le plus se salir.',visco:'Le gardien rival voit double et arrête le mauvais ballon.',diez:'Vous n’êtes plus que dix. Et l’un d’eux refait ses lacets.',peinado:'Ton numéro 10 se regarde sur l’écran géant.',choque:'Trois des tiens sont allés sur le même ballon. Collision à quatre.',baile:'Le rival répète déjà sa célébration et a laissé sa défense vide.',corner:'Cinquième corner de suite contre toi. Ton gardien demande un taxi.',bostezo:'Le défenseur rival bâille. L’autre l’a attrapé.',lejos:'Les tiens tirent du milieu de terrain. Tous. Tout le temps.',
+},
+};
+
+/* ===== cosas_it.js ===== */
+
+COSAS_T.it={
+ui:{
+'pantalla.arranque':'Inizio stagione','pantalla.sorpresa':'Sorpresa','a11y.juegos':'Minigiochi e sorprese',
+'cosas.per.t':'Chi comanda qui?','cosas.per.d':'Scegli la tua personalità. Ti accompagna per tutta la stagione.','cosas.carta.t':'Scegli una carta','cosas.carta.d':'Tre carte coperte. Una segnerà la tua stagione.','cosas.carta.n':'Carta {n}','cosas.cada':'Ogni 3 decisioni','cosas.saltar':'Iniziare senza giri di parole','cosas.jugar':'In campo!','cosas.ciego':'Alla cieca: le opzioni non danno indizi.',
+'cosas.f.ficha':'+1 giro di ruota','cosas.f.fichas':'+2 giri di ruota','cosas.f.obj':'+1 oggetto','cosas.f.dos':'+2 oggetti','cosas.f.sorx2':'Sorprese ×2','cosas.f.minix2':'Minigiochi ×2','cosas.f.celx2':'Messaggi ×2','cosas.f.copa':'Vantaggio in coppa','cosas.f.ciego':'Senza indizi','cosas.f.mis':'Missioni: 2 oggetti','cosas.f.mision':'Missione compiuta',
+'sor.t':'Sorpresa!','moc.btn':'Zaino','moc.t':'Il tuo zaino','moc.d':'Vinci oggetti con minigiochi, missioni e sorprese. Ognuno si usa una volta sola.','moc.vacia':'Vuoto. C’è un pelucco, ma è decorativo.','moc.usar':'Usa','moc.gano':'Nuovo oggetto: {x}','moc.uso':'Hai usato: {x}',
+'mis.btn':'Missioni','mis.t':'Missioni','mis.d':'Completane una e vinci un oggetto. Poi ne arriva un’altra.','mis.ok':'Missione compiuta! {x}','mis.hechas':'Completate: {n}','mis.fin':'Missioni finite. Vai a farti un pisolino.',
+'ofi.btn':'Ufficio','ofi.t':'Il tuo ufficio','ofi.d':'Tocca tutto. Da qualche parte c’è un oggetto nascosto.','ofi.n':'Hai scoperto {n} su {total}','ofi.tesoro':'Hai trovato qualcosa! {x}','ofi.loro':'Parla col pappagallo','ofi.cosa':'Cosa {n}',
+'exc.aviso':'Sconfitta {gf}-{ga} contro {rival}','exc.aviso.d':'La stampa vuole una spiegazione. Una qualsiasi.','exc.t':'Scegli la tua scusa','exc.d':'Alcune convincono. Altre passano alla storia.','exc.b':'La stampa ha preso appunti e ha pure annuito.','exc.m':'Un silenzio. Poi una risata.',
+'tic.canto':'La curva canta','tic.diario':'Ultim’ora',
+'logro.mochila.t':'Tasche magiche','logro.mochila.d':'Hai usato cinque oggetti in una stagione.','logro.misiones.t':'Missione impossibile','logro.misiones.d':'Hai completato cinque missioni.','logro.oficina.t':'Toccato tutto','logro.oficina.d':'Hai toccato ogni cosa dell’ufficio.',
+'mini.trivia.t':'L’esame della socia fondatrice','mini.trivia.d':'Tre domande di calcio, dodici secondi ciascuna. Lei sa già le risposte.',
+'mini.perro.t':'Cane in campo!','mini.perro.d':'È entrato un cane e non si ferma. Toccalo prima che si muova: hai quattordici secondi.','mini.perro.n':'Carezze: {n}','mini.perro.c':'Posto {n}',
+'mini.puertas.t':'Le tre porte','mini.puertas.d':'Dietro una porta c’è un assegno. Dietro le altre due, capre.','mini.puertas.n':'Porta {n}','mini.puertas.elegi':'Scegli una porta.','mini.puertas.cambia':'Dietro la porta {n} c’era una capra. Cambi la tua?','mini.puertas.quedo':'Resto','mini.puertas.cambio':'Cambio','mini.puertas.premio':'L’assegno!','mini.puertas.cabra':'Una capra. Simpaticissima.',
+'mini.espia.t':'La spia dell’allenamento','mini.espia.d':'Tra tutti ce n’è uno che non è dei nostri. Trovalo tre volte prima che scada il tempo.','mini.espia.c':'Persona {n}',
+'mini.atajar.t':'In porta, presi','mini.atajar.d':'Il portiere si è fatto male e i cambi sono finiti. Osserva chi calcia e scegli dove tuffarti. A volte bluffa.','mini.atajar.p':'Sbircia verso sinistra.|Guarda fisso al centro.|Sbircia verso destra.','mini.atajar.z':'Sinistra|Centro|Destra','mini.atajar.si':'Parata!','mini.atajar.no':'Dentro. Ti ha pure salutato.',
+},
+obj:[
+'Mate portafortuna|Preparato da uno che una volta ha vinto il campionato.','Cravatta maledetta|Ipnotizza le telecamere e spaventa i soci.','Fischietto d’oro|Suona di ritiro estivo.','Calzino mai lavato|Imbattuto da otto partite. Si sente.','Occhiali scuri|Nessuno sa se pensi o dormi.','Moneta a due teste|Il destino ti deve un giro.',
+'Fattura dimenticata|Per una volta dovevano soldi a noi.','Calamita per soci|Si attaccano da soli alla porta della sede.','Dozzina di empanadas|Bastano per undici se nessuno guarda il portiere.','Paperella di gomma|Le racconti i tuoi problemi e ti capisce.','Graffetta infinita|Unisce carte che nessuno ha letto.','Estintore di scandali|Spegne voci lunghe fino a due pagine.',
+'Poltrona altrui|Era della presidenza rivale. Comodissima.','Crema misteriosa|Cura tutto tranne l’ego.','Campana del quartiere|Quando suona, il centravanti corre.','Sale grosso|Da buttare dietro la spalla o sulla griglia.','Foto ritoccata|Hai più capelli e due coppe.','Gallo sveglia|Nessuno è più arrivato tardi. Nessuno ha più dormito.',
+'Tovagliolo coi conti|Torna meglio del bilancio ufficiale.','Chiave senza porta|Apre lo zaino di qualcun altro.','Occhio contro l’invidia|Strizza quando passa il rivale.','Fisarmonica del magazziniere|Sa un solo pezzo. Lo suona lo stesso.','Megafono ammaccato|Nella prossima coppa la curva parte già accesa.','Scopa della sede|Ha spazzato tre debiti sotto il tappeto.',
+'Trifoglio di plastica|A cinque foglie, per sicurezza.','Cilindro da mago|Fa apparire una missione compiuta.','Succo sospetto|È d’arancia. Crediamo.','Lettera di una tifosa|Tre pagine d’amore e un reclamo sui bagni.','Motorino delle consegne|Arriva prima della tua difesa.','Vaso dell’atrio|L’hai venduto. Non piaceva a nessuno. Ora manca a tutti.',
+],
+sor:[
+'Un cane è entrato in sede e si è seduto sulla tua poltrona. Non intende muoversi.|Nominarlo consigliere|Ingaggiarlo come terzino|Firma tutto con la zampa. Nessuno ha notato la differenza.|Marca meglio del titolare e chiede meno.',
+'Una mucca si è sistemata nell’area piccola.|Lasciarla pascolare|Venderla|La squadra l’ha chiamata Clausola. Dà latte e sicurezza.|Era di un vicino. Ora hai soldi e un vicino arrabbiato.',
+'Un’astronauta tifosa saluta dallo spazio con la bandiera al contrario.|Ringraziarla in diretta|Chiederle di girarla|Ha risposto con lacrime che galleggiavano.|Dice che lassù non c’è né sopra né sotto. È diventato profondo.',
+'È arrivata la tua statua. Sembra un cavallo preoccupato.|Inaugurarla lo stesso|Metterle i baffi|È già il punto d’incontro del quartiere.|Con i baffi somiglia a tuo zio. È migliorata.',
+'Una marca di materassi vuole mettere letti in tribuna.|Accettare|Rifiutare con dignità|L’intervallo più tranquillo della storia.|Applausi in piedi. Nessuno ha dormito.',
+'Tuo cugino ha registrato l’inno del club. Stona in cinque tonalità nuove.|Presentarlo|«Perdere» il file|La curva lo canta altrettanto male. È perfetto.|Ne ha mandato una copia. E un’altra a tua mamma.',
+'Il maxischermo ti ha ripreso mentre ti toglievi del cibo dai denti.|Salutare|Indicare chi hai accanto|Ti vogliono bene più che mai.|Era il sindaco. Ops.',
+'Hanno dipinto di rosa lo spogliatoio ospiti. Per errore, anche il nostro.|Lasciarlo così|Ridipingere|Dicono che rilassa. Sbadigliano, ma uniti.|Ora è beige. Nessuno è contento, ma nessuno sbadiglia.',
+'Hai ingaggiato per errore un campione di scacchi.|Metterlo trequartista|Che insegni alla squadra|Pensa tre minuti a ogni passaggio. Tutti buoni.|Ora discutono di tattica. Con l’orologio.',
+'Un drone ha portato il pallone della partita e se l’è ripreso.|Inseguirlo|Giocare con un altro|L’hai preso. Trasportava un panino.|Era sgonfio. Nessuno se n’è accorto fino alla fine.',
+'Il fantasma di un vecchio dirigente vuole controllare i conti.|Mostrargli tutto|Offrirgli un incarico|Ha trovato un errore del 1974. Ora riposa in pace.|Non salta una riunione. Al contrario dei vivi.',
+'Il pappagallo della sede ha imparato la tua password e la recita.|Cambiare password|Cambiare pappagallo|La nuova è «biscotto». Il pappagallo si sta già allenando.|Anche il nuovo parla. In un’altra lingua.',
+'La cuoca si dimette se qualcuno chiede ancora il ketchup.|Vietare il ketchup|Mediare|Gnocchi per tutti.|Hanno firmato un trattato. Col sugo.',
+'Qualcuno vestito da pollo è entrato in consiglio e ha votato.|Annullare il voto|Contarlo|Ha protestato con coccodè regolamentari.|La sua proposta era la migliore.',
+'È finita l’acqua calda. La squadra guarda la doccia con paura.|Pagare la riparazione|Dire che è terapia|Vapore, canzoni e amore per il club.|Ci hanno creduto. Due tengono già conferenze.',
+'Qualcuno ha messo lo stadio in affitto a notte. Le recensioni sono ottime.|Prendere una commissione|Togliere l’annuncio|«Ampio, luminoso, un po’ di fango». Cinque stelle.|C’è ancora una famiglia in tribuna d’onore. Sono gentili.',
+'I gemelli della squadra si scambiano nell’intervallo e nessuno se ne accorge.|Tacere|Dirlo|Rendono il doppio. Letteralmente.|La stampa applaude la tua sincerità. I gemelli no.',
+'Una veggente del quartiere si offre di predire la prossima partita.|Pagarla|Chiederle un assaggio gratis|Ha detto: «Vedo un pallone». Impressionante.|Aveva predetto che non avresti pagato. Ci ha preso.',
+'Un aquilone si è impigliato nei riflettori. È bellissimo.|Lasciarlo lì|Salire a prenderlo|È il nuovo simbolo del club.|Applausi alla discesa, ma con una scarpa in meno.',
+'Vogliono fare il panino più lungo del mondo intorno al campo.|Tagliate il pane!|Troppe briciole|Record battuto. I piccioni sono diventati soci.|Il prato ringrazia. La gente, insomma.',
+'Ti hanno regalato un robot assistente. Ha imparato a parlare in curva.|Portarlo in conferenza|Mandarlo a scuola|Ha insultato il regolamento con grande precisione.|È tornato educato. Ci manca l’altro.',
+'L’orologio dello stadio è indietro di dodici minuti dal 1962.|Aggiustarlo|Dichiararlo patrimonio|Finalmente le partite finiscono in orario. Che delusione.|Arrivano turisti apposta per fare tardi.',
+'Sono arrivate le maglie con il nome del club scritto male.|Usarle lo stesso|Restituirle|Sono pezzi da collezione. Valgono il triplo.|Ne hanno mandate altre. Ora sono sbagliati i numeri.',
+'Uno sciame d’api ha scelto la tua traversa.|Chiamare chi se ne intende|Vendere il miele del club|Se ne sono andate cantando. Il portiere riapre gli occhi.|«Dolce vittoria in casa». Esaurito.',
+'La squadra vuole sostituire la palestra con una pista da bowling.|Va bene|Neanche per sogno|È migliorata la mira. E anche l’hot dog.|Giocano a bowling coi conetti. Il magazziniere piange.',
+'È spuntata una mappa con una croce proprio sotto il campo.|Scavare|Coprirla in fretta|Monete vecchie e un debito nuovo. Più monete che debito.|Il giardiniere ti guarda con sospetto e affetto.',
+'Il vento si è portato via la mascotte gonfiabile. L’hanno vista a due città da qui.|Andare a prenderla|Chiedere foto|È tornata in corteo, con vicini e clacson.|Ha già posato davanti a tre monumenti. È famosa.',
+'La socia più anziana ti ha fatto un maglione. Punge tantissimo.|Metterlo in tribuna|Esporlo in sede|Hai sudato d’orgoglio. La gente ha capito.|Ha una vetrina e una guardia.',
+'Qualcuno ti imita nelle interviste. Risponde meglio di te.|Assumere l’imitazione|Smascherarla|Due conferenze insieme. Che produttività.|Faccia a faccia, metà sala ha votato l’imitazione.',
+'La porta del bagno si è bloccata con l’arbitro dentro.|Salvarlo|Aspettare un pochino|Ti ha dato un abbraccio. Mai vista una cosa così.|È uscito poeta. Ha scritto il referto in versi.',
+],
+mis:[
+'Vinci due partite di campionato di fila.','Vinci tre partite di campionato di fila.','Resta quattro partite di campionato senza perdere.','Vinci una partita con tre gol di scarto o più.','Gioca una partita con cinque gol o più.','Chiudi tre partite senza subire gol.',
+'Porta la stampa a 70.','Porta la gestione a 70.','Porta lo spogliatoio a 75.','Abbi il 20% di cassa in più rispetto all’inizio.','Abbi gestione, stampa e spogliatoio a 55 o più.','Ottieni tre stelle in un minigioco.',
+'Ottieni due stelle o più in due minigiochi.','Rispondi a quattro messaggi del telefono.','Rispondi a otto messaggi del telefono.','Gira la ruota del destino.','Sfida il destino dopo un giro.','Azzecca un urlo in coppa.',
+'Azzecca tre urli in coppa.','Passa un turno di coppa.','Usa un oggetto dello zaino.','Usa tre oggetti dello zaino.','Tocca dieci cose dell’ufficio.','Tocca tutte le cose dell’ufficio.',
+'Inventa due scuse.','Scegli la stessa opzione tre volte di fila.','Scegli l’opzione 1, poi la 2, poi la 3.','Sali tra le prime quattro.','Alza la gestione di 10 punti dal tuo momento peggiore.','Risolvi due sorprese.',
+],
+per:[
+'Animale da microfono|Vivi per la telecamera. Anche la telecamera.','Braccino corto|Ricicli perfino gli applausi.','Abbraccio facile|Sai il compleanno di tutti. Anche dell’arbitro.','Testa da tabella|Sogni in colonne.','Anima da roulette|La fortuna ti deve dei soldi.',
+'Tasca senza fondo|C’è sempre qualcosa lì dentro.','Sangue caldo|Esulti ai gol durante le riunioni.','Prima la pace|Una volta hai fatto da paciere tra due piccioni.','Del quartiere|Il macellaio ti fa credito. Quello è potere.','Puro dramma|Le sorprese ti colpiscono il doppio.',
+],
+car:[
+'Stagione di matti|Le sorprese valgono il doppio.','Vento a favore|Due giri di ruota in più.','Zaino pieno|Inizi con due oggetti.','Mani calde|I minigiochi pagano il doppio.','Segnale perfetto|I messaggi pesano il doppio.',
+'Alla cieca|Le opzioni non danno indizi. Ma parti meglio.','Febbre di coppa|La curva parte accesa a ogni turno.','Strana eredità|Soldi di qualcuno che nessuno ricorda.','Inizio esplosivo|Hanno litigato tutti, ma vogliono fare pace.','Debito col fiocco|Parti con meno e ogni tanto entra qualcosa.',
+'Estate infinita|La squadra è tornata felice. E arancione.','Inverno mediatico|Non ti chiama nessuno. Che pace.','Maggioranza assoluta|Il consiglio ti applaude anche quando starnutisci.','Luna di miele|La stampa ti ama. Per ora.','Motore diesel|Partono lenti e finiscono volando.',
+'Partenza a razzo|Iniziano a mille. Poi chiedono acqua.','Blackout|Risparmi elettricità e perdi interviste.','Doppia ricompensa|Ogni missione regala due oggetti.','Carnevale permanente|Ci sono tamburi perfino in contabilità.','Stagione normale|Non succede niente di strano. Sospetto.',
+],
+pre:[
+'Scusa dell’anno: «{x}»','Dito d’oro: per aver scelto quasi sempre la stessa opzione.','Coppa del Visualizzato: per i messaggi che aspettano ancora risposta.','Pollice veloce: per aver risposto proprio a tutti.','Zaino d’onore: per aver conservato oggetti per un momento speciale mai arrivato.',
+'Medaglia al rischio: per aver sfidato il destino senza leggere le clausole.','Guanto di burro: per quel minigioco di cui non parleremo.','Gola di platino: per aver urlato proprio quello che serviva.','Salvadanaio d’oro: per aver chiuso con più soldi che all’inizio.','Tasca bucata: per aver speso soldi che ancora non esistevano.',
+'Microfono fuso: per aver parlato anche nei minuti di silenzio.','Ombrello di ferro: per aver retto la pioggia di critiche.','Abbraccio collettivo: per uno spogliatoio che si vuole bene davvero.','Cancello d’onore: nessuno è riuscito a entrare a chiederti un aumento.','Pisolino di bronzo: al consiglio, per il lavoro di squadra.',
+'Miglior ruolo di supporto: al magazzino, che ha retto tutto, anche lo scaffale.','Pianta dell’anno: quella all’ingresso. Ancora viva senza che nessuno la annaffi.','Premio puntualità: non si è presentato nessuno.','Spillatrice d’oro: alla contabilità, per aver unito ciò che i soldi avevano diviso.','Miglior pianto in diretta: a pari merito, centravanti e mascotte.',
+'Premio fotogenia: al cane che è in tutte le foto.','Frase dell’anno: «Non è come sembra». Non si sa chi l’abbia detta.','Premio al silenzio: al microfono della tribuna, che si è rotto in tempo.','Premio all’impegno: all’ascensore della sede.','Premio dei premi: a questa cerimonia, perché è corta.',
+],
+ofi:[
+'La tua poltrona. Scende da sola quando dici «bilancio».','Il telefono rosso. Chiama solo una signora che cerca una panetteria.','Ritratto della fondazione. Ti segue con lo sguardo e col debito.','Un faldone con scritto «Urgente 1987».','La pianta ha sentito tutto. Non testimonia.',
+'Caffè di ieri. O dell’altro ieri. Ha una sua consistenza.','Nel cestino ci sono tre piani quinquennali.','Un trofeo. Sotto c’è scritto «Partecipazione».','Un calendario con un solo giorno segnato: «Arrendersi». È cancellato.','Il pulsante «Non toccare». L’hai toccato. Si è accesa la fontana dell’atrio.',
+'Un orsetto. Ufficialmente è «di un nipote».','Dalla finestra si vede il campo. Se ti sporgi molto, anche il futuro.','Enciclopedia delle regole. Ancora nella plastica.','La cassaforte. Il codice è 1234. Dentro c’è un’altra cassaforte.','L’orologio a muro. È sempre ora di andare.',
+'La giacca d’emergenza. In tasca c’è una caramella di un’altra gestione.','La stampante. Fiuta la paura.','Una porticina da scrivania. Stai perdendo contro di te.','Un piano in tre passi alla lavagna. Il secondo dice «vedere».','Una canna da pesca. L’etichetta dice «per gli acquisti».',
+'Il pesce dell’ufficio. Apre la bocca quando sente il tuo stipendio.','Una torcia per cercare l’attivo.','Una tastiera. Funziona solo il tasto «Invia».','Un puzzle dello stadio. Manca la tribuna nord.','La porta segreta. Dà sul bagno. Ma che ingresso.',
+],
+tri:[
+'Quanti giocatori per squadra iniziano una partita?|11|9|12, se nessuno guarda','Quanto dura ogni tempo regolamentare?|45 minuti|40 minuti|Finché non si stancano','A che distanza dalla porta si calcia un rigore?|11 metri|9 metri|13 metri','Con quanti giocatori, come minimo, una squadra può continuare?|7|6|9','Quale Paese ha ospitato il primo Mondiale?|Uruguay|Italia|Brasile',
+'In che anno si è giocato il primo Mondiale?|1930|1950|1918','Come si batte una rimessa laterale?|Con due mani|Con una mano|Con il piede','Cosa succede con due gialli nella stessa partita?|Espulsione|Paghi la grigliata|Continui a giocare','Vale un gol direttamente da calcio d’angolo?|Sì|No|Solo di notte','Vale un gol direttamente da rimessa laterale?|No|Sì|Solo in coppa',
+'Il pallone colpisce l’arbitro ed entra in porta. Cosa si fischia?|Palla a terra|Gol|Gol dell’arbitro','Quanto è larga la porta?|7,32 metri|6,50 metri|8,10 metri','Quanto è alta la porta?|2,44 metri|2,10 metri|3 metri','Quanto misura il raggio del cerchio di centrocampo?|9,15 metri|5 metri|12 metri','Quanti gol servono per una tripletta?|3|2|33',
+'Quanto durano in tutto i supplementari?|30 minuti|20 minuti|Tutta la vita','Quanti pannelli ha il classico pallone bianco e nero?|32|24|40','In quale Paese furono scritte le regole del calcio nel 1863?|Inghilterra|Francia|Spagna','C’è fuorigioco se ricevi nella tua metà campo?|No|Sì|Dipende dal vento','Le bandierine d’angolo sono obbligatorie?|Sì|No|Solo se c’è vento',
+'Quanto può durare l’intervallo, al massimo?|15 minuti|10 minuti|25 minuti','Dove può usare le mani il portiere?|Nella propria area|In tutto il campo|Al buffet','Quanti rigori calcia ogni squadra prima dell’oltranza?|5|3|7','Ogni quanti anni si gioca il Mondiale?|Ogni 4|Ogni 3|Ogni 5','Un fallo da punizione diretta avviene nell’area di chi difende. Cosa si fischia?|Rigore|Calcio d’angolo|Un pisolino',
+],
+can:[
+'Forza, {club}, non ti fermare, che la griglia può bruciare!','Vengo da lontano, vengo a piè, ho perso una scarpa, chissà dov’è!','Olé, olé, la palla è entrata, che bellissima giornata!','Siamo pochi, siamo mille, abbiamo in testa le scintille!','Con la pioggia o con il sole, urlo sempre a squarciagole!',
+'{club}, mio grande amor, ti voglio bene più che al televisor!','Abbiamo vinto, tutto bene, domani perdo anche il treno, conviene!','Sono senza voce, sono senza fiato, ma che gol che ha segnato!','La presidenza si è messa a ballare, qualcuno la deve fermare!','Mani in alto, tutti a saltare, chi non salta può andare a nuotare!',
+'Tre puntini nel taschino, e domani un bel panino!','Mia nonna ha urlato gol, e le è caduto il girasol!','Che gran gol, che emozione, è saltato anche un bottone!','Dai, {club}, con il cuore, a casa mi aspettano da due ore!','Uno, due, tre, vinciamo anche per te!',
+'Il rivale è andato zitto, sembrava raffreddato e sconfitto!','Niente cena, niente letto, stasera canto sopra il tetto!','Zuppa, dolce e insalata, che vittoria ben giocata!','Canta il quartiere, abbaia il cane, {club} è buono come il pane!','Se mi perdo, sono qua, urlo gol con la mammà!',
+],
+exc:[
+'Avevamo il sole in faccia. E alle spalle.','L’erba era troppo corta per il nostro calcio di alto livello.','Gli avversari hanno giocato in undici. Non eravamo pronti.','Il pallone aveva le sue opinioni.','Abbiamo provato tutto, tranne la partita.','Era una strategia per farli rilassare.','L’arbitro aveva la faccia di un altro sport.','Abbiamo perso, ma con una coreografia bellissima.','Nessuno mi ha detto che si giocava oggi.','Hanno cambiato ammorbidente e nessuno si è riconosciuto.',
+'È colpa mia.','Mercurio è retrogrado, e anche il terzino.','Abbiamo dominato il riscaldamento da cima a fondo.','Il loro gol era stupendo. Andava lasciato entrare.','Ci è mancato un po’ di tutto ed è avanzato il vento.','Il portiere stava salutando la mamma.','Abbiamo vinto il sorteggio. Questo non lo dice nessuno.','È ingiusto per chi ha pagato il parcheggio.','Stiamo conservando i gol per la finale.','No comment. E ne ho parecchi.',
+],
+tit:[
+'Tifoso assicura: il pareggio gli ha curato l’influenza','Restituito un pallone caduto in un cortile nel 1983','Il consiglio discute quattro ore sul colore della cartellina','Piccione festeggia dieci anni di vita sulla traversa','Uno studio rivela che la panchina è comoda','Allontanato dallo stadio per aver esultato a una rimessa','La porta sud chiede di essere calciata più spesso','La scienza non spiega la pettinatura del terzino','A sei anni propone un 2-3-5 e convince il quartiere','Esaurite le bandierine d’angolo: vanno di moda ai matrimoni',
+'Trovato un fischietto dentro l’hot dog ufficiale','Un gatto ha già più minuti in campo di tre acquisti','Il VAR controlla se il VAR ha controllato bene','Crisi in magazzino: avanza un calzino','Telecronista senza fiato, la partita continua in silenzio','Un palo denuncia: «Prendono sempre me»','Prevista pioggia di cross per domenica','Riserva dimenticata allo stadio adotta un pipistrello','Record: conferenza stampa finisce prima di iniziare','L’erba cresce di cinque centimetri e vuole rinegoziare',
+],
+loro:[
+'Dimissioni! Dimissioni! Ah, sei tu. Ciao.','Paga chi ha parlato per ultimo.','Io l’avrei messo centravanti.','Riunione! Riunione! Nessuno decide niente!','In contabilità hanno detto una parolaccia.','E i soldi? E i soldi? E i soldi?','Ho sentito tutto. Voglio dei semi.','Gol! Scherzavo.','Il rivale ha un canarino. Un canarino.','Non firmare quello. Firma questo.',
+'Quando non ci sei, la pianta ti critica.','Calcio d’angolo! Sogno sempre un calcio d’angolo.','Hai detto «è l’ultima cosa che chiedo» tre volte.','Sono l’unico che legge i verbali.','Ne manca uno in barriera. Ne manca sempre uno.','Che cravatta! Non è un complimento.','Fate giocare il ragazzino!','La porta segreta non è poi così segreta.','Ti voglio bene, presi. Parla il seme.','Ripeti con me: at-ti-vo.',
+],
+msg:{
+chofer:['Autista del pullman','Una domanda, presi: lo stadio era a sinistra? Sto vedendo il mare.','Torna con calma','Già che ci siete, spiaggia','Siamo arrivati. Con la sabbia negli scarpini.','Sono tornati abbronzati e felici.'],
+medico:['Staff medico','Prescrivo riposo al 9. E al 7. E a me.','Riposo per tutti','Giocano','Hanno dormito quattordici ore. Il referto dice «zzz».','Hanno zoppicato con stile.'],
+cocinera:['La cuoca','Chi ha messo la TV nella mia cucina? Lo spezzatino è uscito con la telecronaca.','Toglierla','Chiedere il bis','È tornato il silenzio. E anche il budino.','Tre piatti a testa. Il telecronista ha chiesto la ricetta.'],
+loro:['Il pappagallo della sede','jjjjjjj goooool jjjj pagami','Rispondergli uguale','Scoprire chi gli deve soldi','Ora chiacchierate ogni giorno.','Aveva ragione: gli dovevamo due sacchi di semi.'],
+primo:['Tuo cugino, il musicista','Ho una nuova band. Suoniamo nell’intervallo?','Un pezzo solo','Un altro giorno','È stato un pezzo di quaranta minuti.','Ha scritto una canzone sul rifiuto. È bella.'],
+vecina:['Vicina dello stadio','È caduto un altro pallone nel mio cortile. Ne ho già diciannove.','Vengo a prenderli','Li tenga','Hai riportato diciannove palloni e una torta.','Ha aperto una scuola calcio. Ti manda i talenti.'],
+influencer:['Influencer del momento','Facciamo un balletto con la squadra. Dura quindici secondi; la vergogna, per sempre.','Balliamo','Solo la mascotte','Il centrale ha due passi e li ha usati tutti.','La mascotte ha già più follower del club.'],
+tupper:['Mamma','Hai mangiato? Nella foto sul giornale avevi una faccia affamata.','Sì, mamma','No, manda qualcosa','Non ti crede. Sta arrivando.','Sono arrivate undici teglie. La squadra la vuole in consiglio.'],
+canchero:['Giardiniere','Il rivale dice che il nostro prato è troppo verde. Abbasso il colore?','Ancora più verde','Un verde neutro','I rivali entrano con gli occhiali da sole.','È venuto un «verde diplomatico».'],
+boda:['Socio con 40 anni di presenze','Non sono mai mancato, ma oggi ho un matrimonio. Il mio. Mi tiene il posto?','Glielo tengo io','Si sposi in campo','È tornato nel secondo tempo, con la torta.','Riso nell’area piccola e lacrime in tribuna.'],
+},
+esc:{
+viento:'Vento contro: ogni rinvio torna come un boomerang.',barro:'Il campo è una palude. Vince chi ha più voglia di sporcarsi.',visco:'Il portiere rivale vede doppio e para il pallone sbagliato.',diez:'Siete rimasti in dieci. E uno si sta allacciando le scarpe.',peinado:'Il tuo numero 10 si sta guardando sul maxischermo.',choque:'Tre dei tuoi sono andati sullo stesso pallone. Scontro a quattro.',baile:'Il rivale prova già l’esultanza e ha lasciato la difesa vuota.',corner:'Quinto angolo di fila contro. Il tuo portiere chiede un taxi.',bostezo:'Il centrale rivale sbadiglia. L’altro si è contagiato.',lejos:'I tuoi tirano da centrocampo. Tutti. Sempre.',
+},
+};
+
+/* ===== cosas.js ===== */
+/* ===================== Las 300 (v6) — motor (sin DOM) =====================
+Personalidades, cartas de temporada, mochila de objetos, misiones, sorpresas, oficina, loro, excusas, cantitos, titulares y premios.
+Los textos estan en cosas_<idioma>.js. Todo vive en state.div.cz (memoria), sale de la semilla y no se guarda nada.
+El orden de cada lista tiene que ser el mismo que el de los textos. */
+
+/* efecto: indicadores + especiales: ficha (giros), obj (objetos), mision (cumple una), copa (tribuna encendida) */
+const OBJETOS = [
+['🧉', { vestuario: 2 }], ['👔', { prensa: 3, gestion: -2 }], ['📯', { resultado: 1 }], ['🧦', { resultado: 2, vestuario: -2 }], ['🕶️', { prensa: 2 }], ['💰', { ficha: 1 }],
+['🧾', { caja: 20 }], ['🧲', { gestion: 2 }], ['🥟', { vestuario: 3, caja: -5 }], ['🦆', { gestion: 1, prensa: 1, vestuario: 1 }], ['📎', { gestion: 2 }], ['🧯', { prensa: 3 }],
+['💺', { gestion: 3, prensa: -2 }], ['🧴', { vestuario: 2, resultado: 1 }], ['🔔', { resultado: 1, gestion: 1 }], ['🧂', { vestuario: 2, resultado: 1 }], ['🖼️', { prensa: 3, gestion: -1 }], ['🐓', { resultado: 2, vestuario: -3 }],
+['🧻', { caja: 18, gestion: 1 }], ['🗝️', { obj: 2 }], ['🧿', { gestion: 1, resultado: 1 }], ['🎹', { vestuario: 2, prensa: 1 }], ['📢', { copa: 1 }], ['🧹', { caja: 25, gestion: -1 }],
+['🍀', { ficha: 1, gestion: 1 }], ['🎩', { mision: 1 }], ['🧃', { resultado: 2, vestuario: -1 }], ['💌', { gestion: 2, vestuario: 1 }], ['🛵', { caja: 10, resultado: 1 }], ['🏺', { caja: 32, gestion: -3 }],
+];
+const SORPRESAS = [
+['🐶', { gestion: 2, prensa: 1 }, { resultado: 1, caja: -5 }], ['🐄', { vestuario: 3 }, { caja: 20, gestion: -2 }], ['👩‍🚀', { prensa: 4 }, { prensa: 2, gestion: 1 }], ['🗿', { gestion: 2, caja: -5 }, { prensa: 3 }],
+['🛏️', { caja: 25, gestion: -2 }, { gestion: 3 }], ['🎤', { gestion: 3 }, { prensa: 1, vestuario: -1 }], ['📺', { gestion: 3 }, { prensa: -3, gestion: 1 }], ['🎀', { vestuario: 3 }, { caja: -5, vestuario: 1 }],
+['♟️', { resultado: 2 }, { vestuario: 2, resultado: 1 }], ['🚁', { obj: 1 }, { vestuario: 1 }], ['👻', { caja: 20 }, { gestion: 3 }], ['🦜', { gestion: 1 }, { caja: -5, prensa: 2 }],
+['👩‍🍳', { vestuario: 3 }, { vestuario: 1, gestion: 1 }], ['🐔', { gestion: -1, prensa: 2 }, { gestion: 3 }], ['🚿', { caja: -15, vestuario: 5 }, { vestuario: -2, prensa: 2 }], ['🏨', { caja: 25, gestion: -1 }, { gestion: 2, prensa: 1 }],
+['👯', { resultado: 3, prensa: -1 }, { prensa: 4, vestuario: -2 }], ['🔮', { caja: -5, ficha: 1 }, { gestion: 1 }], ['🪁', { gestion: 3 }, { prensa: 3, vestuario: -1 }], ['🥪', { gestion: 3, caja: -8 }, { vestuario: 1, gestion: -1 }],
+['🤖', { prensa: -2, vestuario: 3 }, { prensa: 2 }], ['⏰', { gestion: 1, prensa: 1 }, { caja: 12, prensa: 1 }], ['👕', { caja: 20 }, { gestion: -1, prensa: 2 }], ['🐝', { vestuario: 2 }, { caja: 18 }],
+['🎳', { vestuario: 3, resultado: 1, caja: -10 }, { gestion: 1, vestuario: -1 }], ['🗺️', { caja: 25, gestion: -1 }, { gestion: 1, vestuario: 1 }], ['🎈', { gestion: 3, caja: -5 }, { prensa: 4 }], ['🧶', { gestion: 3 }, { prensa: 2, gestion: 1 }],
+['🎭', { prensa: 4, caja: -8 }, { prensa: -1, vestuario: 2 }], ['🚽', { resultado: 2 }, { prensa: 3, resultado: -1 }],
+];
+/* ini: al empezar · cada: cada 3 decisiones · f: reglas especiales */
+const PERSONALIDADES = [
+{ ic: '🎙️', cada: { prensa: 2 } }, { ic: '✊', cada: { caja: 12 } }, { ic: '🤗', cada: { vestuario: 2 } }, { ic: '📊', cada: { gestion: 2 } }, { ic: '🎰', ini: { ficha: 2 } },
+{ ic: '👖', ini: { obj: 2 } }, { ic: '🌶️', cada: { resultado: 1 } }, { ic: '🕊️', ini: { vestuario: 8 } }, { ic: '🏘️', ini: { gestion: 6 } }, { ic: '🎭', f: ['sorx2'] },
+];
+const CARTAS = [
+{ ic: '🤪', f: ['sorx2'] }, { ic: '🌬️', ini: { ficha: 2 } }, { ic: '🎒', ini: { obj: 2 } }, { ic: '🔥', f: ['minix2'] }, { ic: '📶', f: ['celx2'] },
+{ ic: '🙈', ini: { gestion: 4, prensa: 4, vestuario: 4 }, f: ['ciego'] }, { ic: '🏆', f: ['copa'] }, { ic: '📜', ini: { caja: 60 } }, { ic: '💣', ini: { vestuario: -8 }, cada: { vestuario: 4 } }, { ic: '🎁', ini: { caja: -50 }, cada: { caja: 18 } },
+{ ic: '🌞', ini: { vestuario: 8, resultado: -1 } }, { ic: '❄️', ini: { prensa: -6, vestuario: 4, gestion: 3 } }, { ic: '🙌', ini: { gestion: 7 } }, { ic: '💛', ini: { prensa: 8 } }, { ic: '🚜', ini: { resultado: -2 }, cada: { resultado: 1 } },
+{ ic: '🚀', ini: { resultado: 4 }, cada: { resultado: -1 } }, { ic: '🕯️', ini: { caja: 45, prensa: -4 } }, { ic: '💎', f: ['mis'] }, { ic: '🥁', cada: { vestuario: 2, gestion: 1, caja: -8 } }, { ic: '😐', ini: { gestion: 1, prensa: 1, vestuario: 1 } },
+];
+const OFICINA = ['💺', '☎️', '🖼️', '🗂️', '🌿', '☕', '🗑️', '🏆', '📅', '🔴', '🧸', '🌇', '📚', '🔒', '🕰️', '🧥', '🖨️', '🥅', '📝', '🎣', '🐟', '🔦', '⌨️', '🧩', '🚪'];
+const MINIS_NUEVOS = ['trivia', 'perro', 'puertas', 'espia', 'atajar'];
+const SOR_IDX = [1, 4, 7, 12];             // decisiones antes de las que aparece una sorpresa
+const MIS_ACTIVAS = 2, EXCUSAS_N = 20;
+
+MINIS.push(...MINIS_NUEVOS);
+Object.assign(MENSAJES, {
+chofer: { ic: '🚌', r: [{ vestuario: 1 }, { vestuario: 3, resultado: -1 }] }, medico: { ic: '🩺', r: [{ vestuario: 3, resultado: -1 }, { resultado: 1, vestuario: -1 }] },
+cocinera: { ic: '👩‍🍳', r: [{ vestuario: 2 }, { vestuario: 2, caja: -5 }] }, loro: { ic: '🦜', r: [{ prensa: 1 }, { caja: -4, gestion: 2 }] },
+primo: { ic: '🎸', r: [{ vestuario: 2, prensa: -1 }, { gestion: 1 }] }, vecina: { ic: '🏡', r: [{ caja: 10, vestuario: 1 }, { gestion: 3 }] },
+influencer: { ic: '🤳', r: [{ prensa: 4, vestuario: -1 }, { prensa: 2 }] }, tupper: { ic: '👵', r: [{ gestion: 1 }, { vestuario: 4 }] },
+canchero: { ic: '🌱', r: [{ resultado: 1, prensa: -1 }, { gestion: 1, prensa: 1 }] }, boda: { ic: '💍', r: [{ gestion: 2 }, { gestion: 3, caja: -5 }] },
+});
+Object.assign(ESCENAS_COPA, {
+viento: { ok: 'calma', mal: 'aguanten' }, barro: { ok: 'garra', mal: 'calma' }, visco: { ok: 'arriba', mal: 'aguanten' }, diez: { ok: 'aguanten', mal: 'arriba' }, peinado: { ok: 'garra', mal: 'calma' },
+choque: { ok: 'calma', mal: 'garra' }, baile: { ok: 'arriba', mal: 'aguanten' }, corner: { ok: 'aguanten', mal: 'arriba' }, bostezo: { ok: 'arriba', mal: 'calma' }, lejos: { ok: 'calma', mal: 'arriba' },
+});
+/* textos al diccionario comun */
+Object.keys(COSAS_T).forEach(l => {
+const x = COSAS_T[l], d = I18N[l] = Object.assign(I18N[l] || {}, x.ui);
+Object.keys(x.msg).forEach(id => { MENSAJES[id].de = id; d['cel.de.' + id] = x.msg[id][0]; ['m', '0', '1', '0r', '1r'].forEach((s, i) => { d['cel.' + id + '.' + s] = x.msg[id][i + 1]; }); });
+Object.keys(x.esc).forEach(k => { d['cv.e.' + k] = x.esc[k]; });
+});
+/* partes de un texto de las 300: cosa('obj', 3) -> [nombre, descripcion] */
+function cosa(tipo, i){ return (COSAS_T[LANG] || COSAS_T.es)[tipo][i].split('|'); }
+const cuantasCosas = () => ['obj', 'sor', 'mis', 'per', 'car', 'pre', 'ofi', 'tri', 'can', 'exc', 'tit', 'loro'].reduce((n, k) => n + COSAS_T.es[k].length, 0) + Object.keys(COSAS_T.es.msg).length + Object.keys(COSAS_T.es.esc).length + MINIS_NUEVOS.length;
+
+/* ---------- estado (por temporada) ---------- */
+function cz(){
+const d = dv();
+if(!d.cz){
+const orden = (l, tag) => mezclar(l.map((x, i) => i), divRng(tag));
+d.cz = { listo: false, per: null, carta: null, pers: orden(PERSONALIDADES, 'per').slice(0, 4), cartas: orden(CARTAS, 'car'), objs: [], mazo: orden(OBJETOS, 'obj'), usados: 0,
+mis: [], colaMis: orden(COSAS_T.es.mis, 'mis'), hechas: [], sor: orden(SORPRESAS, 'sor'), sorAct: null, sorHechas: 0, ofi: [], tesoro: Math.floor(divRng('tesoro')() * OFICINA.length), loro: Math.floor(divRng('loro')() * 20),
+exc: {}, excN: 0, excUlt: null, elegidas: [], minG: 100, copa: false, desafio: false, cada: null, avisos: [] };
+}
+return d.cz;
+}
+/* reglas prendidas por la personalidad y la carta */
+function regla(f){ const c = cz(), de = x => !!x && (x.f || []).indexOf(f) >= 0; return de(PERSONALIDADES[c.per]) || de(CARTAS[c.carta]); }
+function cosasCiego(){ return diversionActiva() && !!state && regla('ciego'); }
+function porDos(e){ const o = {}; Object.keys(e).forEach(k => { o[k] = e[k] * 2; }); return o; }
+/* aplica un efecto con especiales. Devuelve { d: cambios reales, x: claves de los especiales } */
+function aplicarCosa(e, exacto){
+const n = Object.assign({}, e), x = [];
+['ficha', 'obj', 'mision', 'copa'].forEach(k => { delete n[k]; });
+if(n.caja) n.caja = plataDiv(n.caja);
+/* cuanto mejor vas, menos te ayuda la suerte: asi las 300 divierten sin regalar la temporada. Lo que promete una carta se cumple exacto */
+if(!exacto) ['gestion', 'prensa', 'vestuario'].forEach(k => { if(n[k] > 1){ const v = state.stats[k]; n[k] = Math.ceil(n[k] / (v >= 75 ? 3 : v >= 60 ? 2 : 1)); } });
+const r = { d: aplicarDiv(n), x };
+if(e.ficha){ dv().fichas += e.ficha; x.push(e.ficha > 1 ? 'fichas' : 'ficha'); }
+if(e.obj){ for(let i = 0; i < e.obj; i++) ganarObjeto(true); x.push(e.obj > 1 ? 'dos' : 'obj'); }
+if(e.copa){ cz().copa = true; x.push('copa'); }
+if(e.mision && cz().mis.length){ cumplirMision(cz().mis[0]); reponerMisiones(); x.push('mision'); }
+return r;
+}
+
+/* ---------- arranque de temporada ---------- */
+function cartasEnMesa(){ const c = cz(); return c.cartas.filter(i => !(c.per === 9 && i === 0)).slice(0, 3); }
+function elegirPersonalidad(i){
+const c = cz(); if(c.per !== null || c.pers.indexOf(i) < 0) return null;
+c.per = i; return aplicarCosa(PERSONALIDADES[i].ini || {}, true);
+}
+function elegirCarta(n){
+const c = cz(), i = cartasEnMesa()[n]; if(c.carta !== null || i === undefined) return null;
+c.carta = i; return aplicarCosa(CARTAS[i].ini || {}, true);
+}
+
+/* ---------- mochila ---------- */
+function ganarObjeto(callado){
+const c = cz();
+if(!c.mazo.length) c.mazo = mezclar(OBJETOS.map((x, i) => i), divRng('obj' + c.usados));
+const i = c.mazo.shift(); c.objs.push(i);
+if(!callado) avisar(t('moc.gano', { x: OBJETOS[i][0] + ' ' + cosa('obj', i)[0] }));
+return i;
+}
+function usarObjeto(n){
+const c = cz(), i = c.objs[n]; if(i === undefined) return null;
+c.objs.splice(n, 1); c.usados++;
+c.ultObj = Object.assign({ i }, aplicarCosa(OBJETOS[i][1]));
+return c.ultObj;
+}
+function avisar(txt){ const a = cz().avisos; a.push(txt); if(a.length > 3) a.shift(); }
+
+/* ---------- misiones ---------- */
+const enCopa = f => (state.copa.partidos || []).some(f);
+const minisCon = e => dv().jugados.filter(x => x.e >= e).length;
+const respondidos = () => dv().msgs.filter(m => m.r !== null).length;
+const MISION_OK = [
+() => rachas().victorias >= 2, () => rachas().victorias >= 3, () => rachas().sinPerder >= 4, () => { const g = rachas().goleada; return !!g && g.gf - g.ga >= 3; }, () => state.partidos.some(p => p.gf + p.ga >= 5), () => state.partidos.filter(p => p.ga === 0).length >= 3,
+() => state.stats.prensa >= 70, () => state.stats.gestion >= 70, () => state.stats.vestuario >= 75, () => state.stats.caja >= state.cajaInicial * 1.2 && state.stats.caja > 0, () => Math.min(state.stats.gestion, state.stats.prensa, state.stats.vestuario) >= 55, () => minisCon(3) >= 1,
+() => minisCon(2) >= 2, () => respondidos() >= 4, () => respondidos() >= 8, () => dv().giros >= 1, () => cz().desafio, () => dv().gritosOk >= 1,
+() => dv().gritosOk >= 3, () => enCopa(p => p.gano), () => cz().usados >= 1, () => cz().usados >= 3, () => cz().ofi.length >= 10, () => cz().ofi.length >= OFICINA.length,
+() => cz().excN >= 2, () => /(\d),\1,\1/.test(cz().elegidas.join(',')), () => /0,1,2/.test(cz().elegidas.join(',')), () => state.partidos.length > 0 && miPuesto() <= 4, () => state.stats.gestion - cz().minG >= 10, () => cz().sorHechas >= 2,
+];
+/* ya no se puede cumplir: se cambia por otra sin castigo */
+function misionImposible(i){
+if(i >= 17 && i <= 19) return state.copa.estado !== 'activa';
+if(i === 11 || i === 12) return state.idx > MINI_IDX[MINI_IDX.length - 1];
+return false;
+}
+function reponerMisiones(){
+const c = cz();
+c.mis = c.mis.filter(i => !misionImposible(i));
+for(let n = 0; n < c.colaMis.length && c.mis.length < MIS_ACTIVAS;){
+const i = c.colaMis[n];
+if(misionImposible(i) || MISION_OK[i]()) n++; else c.mis.push(c.colaMis.splice(n, 1)[0]);
+}
+}
+function cumplirMision(i){
+const c = cz();
+c.mis = c.mis.filter(x => x !== i); c.hechas.push(i);
+const gano = [ganarObjeto(true)]; if(regla('mis')) gano.push(ganarObjeto(true));
+avisar(t('mis.ok', { x: gano.map(o => OBJETOS[o][0] + ' ' + cosa('obj', o)[0]).join(' + ') }));
+}
+/* se llama despues de cada decision y al dibujar la pantalla de eventos */
+function revisarMisiones(){
+const c = cz(), r = dv().rueda;
+if(r && r.doble) c.desafio = true;
+c.minG = Math.min(c.minG, state.stats.gestion);
+const ok = c.mis.filter(i => MISION_OK[i]());
+ok.forEach(cumplirMision); reponerMisiones();
+return ok;
+}
+
+/* ---------- sorpresas ---------- */
+function hookCosas(){
+const n = SOR_IDX.indexOf(state.idx);
+if(n < 0 || state.hooks['sor' + n]) return null;
+state.hooks['sor' + n] = true;
+const c = cz(); if(!c.sor.length) return null;
+c.sorAct = { i: c.sor.shift(), r: null, d: null, x: [] };
+return 'sorpresa';
+}
+function resolverSorpresa(r){
+const c = cz(), s = c.sorAct; if(!s || s.r !== null || (r !== 0 && r !== 1)) return null;
+let e = SORPRESAS[s.i][r + 1]; if(regla('sorx2')) e = porDos(e);
+s.r = r; Object.assign(s, aplicarCosa(e)); c.sorHechas++;
+return s;
+}
+
+/* ---------- oficina y loro ---------- */
+function tocarOficina(i){
+const c = cz(); if(!OFICINA[i]) return null;
+c.ofiUlt = i; if(c.ofi.indexOf(i) >= 0) return { i, nuevo: false, obj: null };
+c.ofi.push(i);
+return { i, nuevo: true, obj: i === c.tesoro ? ganarObjeto(true) : null };
+}
+function hablarLoro(){ const c = cz(); c.loro = (c.loro + 1) % COSAS_T.es.loro.length; return c.loro; }
+
+/* ---------- excusas, cantitos y titulares ---------- */
+function perdioRecien(){ const p = ultimoPartido(); return !!p && p.pts === 0; }
+function puedeExcusarse(){ return perdioRecien() && !state.fin && !cz().exc[state.idx]; }
+function excusasDeHoy(){ return mezclar(Array.from({ length: EXCUSAS_N }, (x, i) => i), divRng('exc' + state.idx)).slice(0, 3); }
+function ponerExcusa(e){
+const c = cz(); if(!puedeExcusarse() || excusasDeHoy().indexOf(e) < 0) return null;
+const bien = divRng('excr' + state.idx + ':' + e)() < 0.55;
+c.excN++; c.excUlt = e;
+c.exc[state.idx] = { e, bien, d: aplicarDiv(bien ? { prensa: 2 } : { prensa: -1, vestuario: 2 }) };
+return c.exc[state.idx];
+}
+function ticker(){
+const p = ultimoPartido(), n = Math.floor(divRng('tic' + state.idx)() * 20);
+return p && p.pts === 3 ? { k: 'can', i: n } : { k: 'tit', i: n };
+}
+
+/* ---------- despues de cada decision ---------- */
+function cosasTrasDecision(i){
+if(!diversionActiva()) return;
+const c = cz(), s = state.stats; c.elegidas.push(i); c.cada = null;
+if(s.gestion <= 0 || s.vestuario <= 0 || s.caja <= -250) return;      // si ya lo echaron, nada lo salva
+if(c.elegidas.length % 3 === 0){
+const d = {}; [PERSONALIDADES[c.per], CARTAS[c.carta]].forEach(x => { if(x && x.cada) Object.keys(x.cada).forEach(k => { d[k] = (d[k] || 0) + x.cada[k]; }); });
+if(Object.keys(d).length) c.cada = aplicarCosa(d, true).d;
+}
+revisarMisiones();
+}
+/* premio extra y ventaja de copa */
+function cosasCopa(v){ const c = cz(); if(c.copa || regla('copa')){ v.aliento = 70; v.p = Math.min(0.9, v.p + 0.06); v.ventaja = true; c.copa = false; } }
+function premioMiniNuevo(id, e){
+return { trivia: { gestion: [-1, 1, 3, 5][e] }, perro: { vestuario: [0, 1, 3, 5][e] }, puertas: { caja: plataDiv([0, 5, 25, 45][e]) }, espia: { gestion: [0, 1, 2, 4][e] }, atajar: { prensa: [-1, 1, 3, 5][e] } }[id];
+}
+
+/* ---------- premios absurdos de la pelicula ---------- */
+const PREMIO_SI = [
+() => cz().excUlt !== null, () => { const e = cz().elegidas; return e.length >= 8 && [0, 1, 2, 3].some(k => e.filter(x => x === k).length >= e.length * 0.6); }, () => sinResponder() >= 3, () => dv().msgs.length >= 8 && !sinResponder(), () => cz().objs.length >= 3,
+() => cz().desafio, () => dv().jugados.some(x => x.e === 0), () => dv().gritosOk >= 4, () => state.stats.caja > state.cajaInicial, () => state.stats.caja < 0,
+() => state.stats.prensa >= 70, () => state.stats.prensa < 35, () => state.stats.vestuario >= 75, () => state.stats.gestion >= 70, () => state.stats.gestion < 45,
+];
+function premiosAbsurdos(){
+const rng = divRng('premios'), van = PREMIO_SI.map((f, i) => i).filter(i => PREMIO_SI[i]());
+const out = van.length ? [van[Math.floor(rng() * van.length)]] : [];
+out.push(PREMIO_SI.length + Math.floor(rng() * (COSAS_T.es.pre.length - PREMIO_SI.length)));
+return out.map(i => ({ i, t: cosa('pre', i)[0].replace('{x}', () => cz().excUlt !== null ? cosa('exc', cz().excUlt)[0].replace(/\.$/, '') : '') }));
+}
+function logrosCosas(add){
+const c = cz();
+if(c.usados >= 5) add('🎒', 'mochila');
+if(c.hechas.length >= 5) add('🎯', 'misiones');
+if(c.ofi.length >= OFICINA.length) add('🔎', 'oficina');
 }
 
 /* ===== ui2.js ===== */
@@ -17101,7 +18016,7 @@ return true;
 /* ===== extras.js ===== */
 /* ===================== Extras v3: desafio diario, partido en vivo, historia, tutorial (sin guardado de partidas, sin instalacion) ===================== */
 
-const VERSION = '5.0.0';
+const VERSION = '6.0.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
 const DEBUG = /[?&]debug=1/.test(typeof location !== 'undefined' ? location.search : '') || lsGet('vd_debug', '0') === '1';
@@ -17439,7 +18354,7 @@ case 'tema': A11Y.tema = v; aplicarA11y(); break;
 case 'toggleDalto': A11Y.dalto = !A11Y.dalto; aplicarA11y(); break;
 case 'toggleDisl': A11Y.disl = !A11Y.disl; aplicarA11y(); break;
 case 'toggleSimple': A11Y.simple = !A11Y.simple; aplicarA11y(); break;
-case 'abrirDialogo': ui.panel = false; ui.dialogo = v; if(v === 'tutorial') ui.tuto = 1; break;
+case 'abrirDialogo': ui.panel = false; ui.dialogo = v; ui.dlgRes = null; if(v === 'tutorial') ui.tuto = 1; break;
 case 'cerrarDialogo': ui.dialogo = null; break;
 case 'tutoSig': ui.tuto = Math.min(4, (ui.tuto || 1) + 1); break;
 case 'tutoFin': lsSet('vd_tuto', '1'); ui.dialogo = null; break;
@@ -17651,6 +18566,7 @@ else if(ui.screen === 'copaVivo') ticCopa(dt);
 else if(ui.screen === 'pelicula') ticPeli(dt);
 }
 function divPostRender(p){
+cosasPostRender();
 const usa = p === 'minijuego' || p === 'copaVivo' || p === 'pelicula';
 if(usa && !divTimer){ divAntes = performance.now(); divTimer = setInterval(ticDiv, 40); }
 if(!usa){ if(divTimer){ clearInterval(divTimer); divTimer = null; } ui.mini = null; ui.cv = null; ui.peli = null; }
@@ -17662,8 +18578,10 @@ const MEMO_IC = ['📄', '☕', '🥪', '🔨'], ASADO_IC = ['🌭', '🥩', '�
 const REG_OFERTA = [10, 17, 25, 35, 45], REG_RIESGO = [0.08, 0.18, 0.3, 0.42], REG_ESTRELLAS = [1, 1, 2, 2, 3];
 const ZONA = [62, 80];
 const lista = k => t(k).split('|');
+const MINI_EXTRA = {};                      // minijuegos de cosas_ui.js: { nuevo, cuerpo, tic, jugar }
 function nuevoMini(){
 const id = state.miniActual || 'penal', rng = divRng('m' + state.idx), m = { id, rng, fase: 'intro', msg: '', pts: 0, pausa: 0 };
+if(MINI_EXTRA[id]) MINI_EXTRA[id].nuevo(m);
 if(id === 'penal') Object.assign(m, { n: 0, x: 0, dir: 1, fase0: rng() * 6, tt: 0, k: 50, res: [] });
 if(id === 'regateo') m.p = 0;
 if(id === 'conferencia'){
@@ -17692,6 +18610,7 @@ m.seq = Array.from({ length: m.ronda + 2 }, () => Math.floor(m.rng() * 4));
 const enAsado = c => c.x < ZONA[0] ? 'crudo' : c.x <= ZONA[1] ? 'punto' : 'quemado';
 function cuerpoMini(){
 const m = ui.mini, id = m.id, msg = `<div class="minimsg" role="status">${m.msg ? esc(m.msg) : '&nbsp;'}</div>`;
+if(MINI_EXTRA[id]) return MINI_EXTRA[id].cuerpo(m);
 if(id === 'penal') return `<div class="arco" aria-hidden="true"><i class="red"></i><span id="mArq" style="left:${m.k}%">🧤</span><span id="mMira" style="left:${m.x}%">🎯</span>${m.tiro != null ? `<b class="tiro" style="left:${m.tiro}%">⚽</b>` : ''}</div>
 <div class="marcas" aria-hidden="true">${[0, 1, 2].map(i => m.res[i] === undefined ? '⚪' : m.res[i] ? '⚽' : '❌').join(' ')}</div>${msg}${btnK('mini', 'tirar', esc(t('mini.penal.btn')), 'primary grande')}`;
 if(id === 'regateo') return `<div class="cara" aria-hidden="true">${REG_CARA[m.p]}</div><div class="minimsg" role="status">${esc(lista('mini.regateo.c')[m.p])}</div><div class="big small">${esc(t('mini.regateo.o', { n: fmtCaja(plataDiv(REG_OFERTA[m.p])) }))}</div>
@@ -17725,6 +18644,7 @@ function ticMini(dt){
 const m = ui.mini; if(!m || m.fase !== 'juego') return;
 const v = lento() ? 0.55 : 1;
 if(m.pausa){ m.pausa -= dt; if(m.pausa <= 0){ m.pausa = 0; const f = m.luego; m.luego = null; if(f) f(); } return; }
+if(MINI_EXTRA[m.id]){ if(MINI_EXTRA[m.id].tic) MINI_EXTRA[m.id].tic(m, dt); return; }
 if(m.id === 'penal'){
 m.tt += dt * v; const vel = [0.055, 0.075, 0.095][m.n];
 m.x += m.dir * dt * v * vel; if(m.x >= 100){ m.x = 100; m.dir = -1; } if(m.x <= 0){ m.x = 0; m.dir = 1; }
@@ -17754,6 +18674,7 @@ function jugadaMini(v){
 const m = ui.mini; if(!m || m.fase !== 'juego') return;
 if(m.id === 'asado'){ sacarCorte(Number(v)); return; }
 if(m.pausa) return;
+if(MINI_EXTRA[m.id]){ MINI_EXTRA[m.id].jugar(m, v); return; }
 if(m.id === 'penal'){
 const fuera = m.x < 9 || m.x > 91, gol = !fuera && Math.abs(m.x - m.k) > 13;
 m.res.push(gol); if(gol) m.pts++; m.tiro = m.x; m.msg = t('mini.penal.' + (fuera ? 'afuera' : gol ? 'gol' : 'ataja'));
@@ -17817,7 +18738,7 @@ if(!document.activeElement || document.activeElement === document.body){ const h
 /* ---------- celular ---------- */
 function botonesDivHtml(){
 const n = sinResponder(), f = dv().fichas;
-return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="celular">📱 ${esc(t('cel.btn'))}${n ? ` <b class="globo" aria-label="${esc(t('cel.sin', { n }))}">${n}</b>` : ''}</button><button class="btn ghost sm" data-act="abrirDialogo" data-v="rueda">🎡 ${esc(t('rueda.btn'))}${f ? ` <b class="globo oro">${f}</b>` : ''}</button>`;
+return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="celular">📱 ${esc(t('cel.btn'))}${n ? ` <b class="globo" aria-label="${esc(t('cel.sin', { n }))}">${n}</b>` : ''}</button><button class="btn ghost sm" data-act="abrirDialogo" data-v="rueda">🎡 ${esc(t('rueda.btn'))}${f ? ` <b class="globo oro">${f}</b>` : ''}</button>` + botonesCosasHtml();
 }
 function avisoCelularHtml(){
 const ms = actualizarCelular(), m = ms[ms.length - 1];
@@ -17908,15 +18829,194 @@ case 'irPelicula': ui.screen = 'pelicula'; break;
 case 'peliSig': escenaSig(); return true;
 case 'peliFin': ui.screen = 'final'; break;
 case 'toggleJuegos': A11Y.juegos = A11Y.juegos === false; aplicarA11y(); break;
-default: return false;
+default: return onActCosas(act, v);
 }
 render();
 return true;
 }
 document.addEventListener('keydown', e => {
 if(e.ctrlKey || e.metaKey || e.altKey || ui.dialogo || ui.panel) return;
-if((ui.screen === 'minijuego' || ui.screen === 'copaVivo') && /^[1-4]$/.test(e.key)){ const b = app.querySelectorAll('[data-k]')[Number(e.key) - 1]; if(b){ e.preventDefault(); b.click(); } }
+if(['minijuego', 'copaVivo', 'sorpresa', 'arranque'].indexOf(ui.screen) >= 0 && /^[1-9]$/.test(e.key)){ const b = app.querySelectorAll('[data-k]')[Number(e.key) - 1]; if(b){ e.preventDefault(); b.click(); } }
 });
+
+/* ===== cosas_ui.js ===== */
+/* ===================== Las 300 (v6) — interfaz =====================
+Arranque de temporada, sorpresas, mochila, misiones, oficina, excusas y 5 minijuegos nuevos. */
+
+const F_IC = { ficha: '🎡', fichas: '🎡', obj: '🎒', dos: '🎒', sorx2: '🎉', minix2: '🕹', celx2: '📱', copa: '📢', ciego: '🙈', mis: '🎯', mision: '🎯' };
+function chipsF(l){ return (l || []).map(f => `<span class="chip pos"><span aria-hidden="true">${F_IC[f]}</span> ${esc(t('cosas.f.' + f))}</span>`).join(''); }
+/* chips de un resultado ya aplicado: { d, x } */
+function chipsCosa(r){
+const k = ['gestion', 'prensa', 'resultado', 'caja', 'vestuario'].map(q => chipDelta(q, (r.d || {})[q])).join('') + chipsF(r.x);
+return k ? `<div class="chips">${k}</div>` : `<p class="mut center">${esc(t('mini.sin'))}</p>`;
+}
+/* chips de lo que promete una personalidad o una carta, antes de aplicarla */
+function chipsPromesa(p){
+const de = e => { const n = Object.assign({}, e), x = []; if(n.caja) n.caja = plataDiv(n.caja); if(n.ficha) x.push('fichas'); if(n.obj) x.push('dos'); return ['gestion', 'prensa', 'resultado', 'caja', 'vestuario'].map(q => chipDelta(q, n[q])).join('') + chipsF(x); };
+return `<span class="chips">${p.ini ? de(p.ini) : ''}${chipsF(p.f)}${p.cada ? `<small class="mut">${esc(t('cosas.cada'))}:</small>${de(p.cada)}` : ''}</span>`;
+}
+/* redibuja solo el dialogo abierto: no repite la animacion ni pierde el lugar */
+function refrescarDialogo(foco){
+const d = document.querySelector('.dialog'); if(!d || !DIALOGOS[ui.dialogo]){ render(); return; }
+const y = d.scrollTop; d.innerHTML = DIALOGOS[ui.dialogo](); d.scrollTop = y;
+enfocar(foco); if(!d.contains(document.activeElement)) enfocar('#dlgTit2');
+}
+const enfocar = sel => { const b = document.querySelector(sel); if(b) b.focus({ preventScroll: true }); };
+
+/* ---------- arranque de temporada ---------- */
+function pantallaArranque(){
+const c = cz();
+if(c.per === null) return `<div class="screen"><h2 tabindex="-1" class="center">${esc(t('cosas.per.t'))}</h2><p class="mut center">${esc(t('cosas.per.d'))}</p>
+<div class="list">${c.pers.map(i => { const x = cosa('per', i); return `<button class="opt per" data-k data-act="czPer" data-v="${i}"><span class="ico" aria-hidden="true">${PERSONALIDADES[i].ic}</span><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${chipsPromesa(PERSONALIDADES[i])}</button>`; }).join('')}</div>
+<button class="btn ghost" data-act="czSaltar">${esc(t('cosas.saltar'))}</button></div>`;
+const mesa = ui.mesa || cartasEnMesa(), hecho = c.carta !== null;
+const cartas = mesa.map((i, n) => hecho ? `<div class="naipe abierta ${i === c.carta ? 'mia' : ''}"><span aria-hidden="true">${CARTAS[i].ic}</span><b>${esc(cosa('car', i)[0])}</b></div>`
+: `<button class="naipe" data-k data-act="czCarta" data-v="${n}" aria-label="${esc(t('cosas.carta.n', { n: n + 1 }))}"><span aria-hidden="true">⚽</span></button>`).join('');
+return `<div class="screen"><h2 tabindex="-1" class="center">${esc(t('cosas.carta.t'))}</h2>${hecho ? '' : `<p class="mut center">${esc(t('cosas.carta.d'))}</p>`}
+<div class="naipes">${cartas}</div>
+${hecho ? `<div class="evcard center" role="status"><h3>${CARTAS[c.carta].ic} ${esc(cosa('car', c.carta)[0])}</h3><p class="ctx">${esc(cosa('car', c.carta)[1])}</p>${chipsPromesa(CARTAS[c.carta])}</div>${btnK('czListo', '', esc(t('cosas.jugar')), 'primary')}`
+: `<button class="btn ghost" data-act="czSaltar">${esc(t('cosas.saltar'))}</button>`}</div>`;
+}
+
+/* ---------- sorpresas ---------- */
+function pantallaSorpresa(){
+const s = cz().sorAct, x = cosa('sor', s.i), ya = s.r !== null;
+return `<div class="screen">${hud()}<h2 tabindex="-1" class="center">🎉 ${esc(t('sor.t'))}</h2><div class="evcard mini-intro sorpresa"><span aria-hidden="true">${SORPRESAS[s.i][0]}</span><p class="ctx" role="status">${esc(ya ? x[3 + s.r] : x[0])}</p>${ya ? chipsCosa(s) : ''}</div>
+${ya ? btnK('czSorListo', '', esc(t('btn.continuar')), 'primary') : btnK('czSor', 0, esc(x[1]), 'primary') + btnK('czSor', 1, esc(x[2]))}</div>`;
+}
+
+/* ---------- botones y dialogos ---------- */
+function botonesCosasHtml(){
+revisarMisiones();
+const c = cz(), b = (d, ic, k, n) => `<button class="btn ghost sm" data-act="abrirDialogo" data-v="${d}">${ic} ${esc(t(k))}${n ? ` <b class="globo oro">${n}</b>` : ''}</button>`;
+return b('mochila', '🎒', 'moc.btn', c.objs.length) + b('misiones', '🎯', 'mis.btn', 0) + b('oficina', '🏢', 'ofi.btn', 0);
+}
+DIALOGOS.mochila = () => {
+if(!state) return '';
+const c = cz(), u = ui.dlgRes;
+return `<h2 id="dlgTit2" tabindex="-1">🎒 ${esc(t('moc.t'))}</h2><p class="mut">${esc(t('moc.d'))}</p>
+${u ? `<div class="nota" role="status">${esc(t('moc.uso', { x: OBJETOS[u.i][0] + ' ' + cosa('obj', u.i)[0] }))}</div>${chipsCosa(u)}` : ''}
+${c.objs.length ? `<div class="hist mochila">${c.objs.map((i, n) => { const x = cosa('obj', i); return `<div class="hrow"><span class="ico" aria-hidden="true">${OBJETOS[i][0]}</span><span class="grow"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><button class="btn sm primary" data-act="czUsar" data-v="${n}" aria-label="${esc(t('moc.usar') + ': ' + x[0])}">${esc(t('moc.usar'))}</button></div>`; }).join('')}</div>` : `<p class="mut center">${esc(t('moc.vacia'))}</p>`}${cerrarBtn()}`;
+};
+DIALOGOS.misiones = () => {
+if(!state) return '';
+revisarMisiones(); const c = cz();
+return `<h2 id="dlgTit2" tabindex="-1">🎯 ${esc(t('mis.t'))}</h2><p class="mut">${esc(t('mis.d'))}</p>
+${c.mis.length ? `<div class="hist">${c.mis.map(i => `<div class="hrow"><span>⬜ ${esc(cosa('mis', i)[0])}</span></div>`).join('')}</div>` : `<p class="mut center">${esc(t('mis.fin'))}</p>`}
+${c.hechas.length ? `<div class="label">${esc(t('mis.hechas', { n: c.hechas.length }))}</div><div class="hist">${c.hechas.map(i => `<div class="hrow"><span>✅ ${esc(cosa('mis', i)[0])}</span></div>`).join('')}</div>` : ''}${cerrarBtn()}`;
+};
+DIALOGOS.oficina = () => {
+if(!state) return '';
+const c = cz(), r = ui.dlgRes;
+const txt = !r ? t('ofi.d') : r.loro !== undefined ? '🦜 ' + cosa('loro', r.loro)[0] : OFICINA[r.i] + ' ' + cosa('ofi', r.i)[0];
+return `<h2 id="dlgTit2" tabindex="-1">🏢 ${esc(t('ofi.t'))}</h2><div class="evcard ofi-txt"><p class="ctx" role="status">${esc(txt)}</p></div>
+${r && r.obj !== undefined && r.obj !== null ? `<div class="nota">${esc(t('ofi.tesoro', { x: OBJETOS[r.obj][0] + ' ' + cosa('obj', r.obj)[0] }))}</div>` : ''}
+<div class="oficina">${OFICINA.map((ic, i) => `<button class="${c.ofi.indexOf(i) >= 0 ? 'vista' : ''}" data-act="czOfi" data-v="${i}" aria-label="${esc(t('ofi.cosa', { n: i + 1 }))}">${ic}</button>`).join('')}</div>
+<p class="mut center">${esc(t('ofi.n', { n: c.ofi.length, total: OFICINA.length }))}</p><button class="btn" data-act="czLoro">🦜 ${esc(t('ofi.loro'))}</button>${cerrarBtn()}`;
+};
+DIALOGOS.excusas = () => {
+if(!state) return '';
+const r = cz().exc[state.idx];
+if(r) return `<h2 id="dlgTit2" tabindex="-1">🎙️ «${esc(cosa('exc', r.e)[0])}»</h2><p class="ctx" role="status">${esc(t(r.bien ? 'exc.b' : 'exc.m'))}</p>${chipsCosa(r)}${cerrarBtn()}`;
+return `<h2 id="dlgTit2" tabindex="-1">🎙️ ${esc(t('exc.t'))}</h2><p class="mut">${esc(t('exc.d'))}</p>
+<div class="list">${excusasDeHoy().map(e => `<button class="opt" data-act="czExc" data-v="${e}"><b>${esc(cosa('exc', e)[0])}</b></button>`).join('')}</div>${cerrarBtn()}`;
+};
+/* debajo del resultado de cada decision: rueda de prensa tras perder, y cantito o titular */
+function cosasResultadoHtml(){
+if(!diversionActiva()) return '';
+const c = cz(), k = ticker(), p = ultimoPartido();
+const cada = c.cada && hayCambios(c.cada) ? `<div class="nota cada">${[PERSONALIDADES[c.per], CARTAS[c.carta]].filter(x => x && x.cada).map(x => x.ic).join(' ')} ${esc(t('cosas.cada'))} ${chipsDiv(c.cada)}</div>` : '';
+const exc = puedeExcusarse() ? `<button class="notif" data-act="abrirDialogo" data-v="excusas"><span aria-hidden="true">🎙️</span><span class="grow"><b>${esc(t('exc.aviso', { gf: p.gf, ga: p.ga, rival: p.rival }))}</b><small>${esc(t('exc.aviso.d'))}</small></span></button>` : '';
+return cada + exc + `<div class="ticker"><b>${k.k === 'can' ? '🥁 ' + esc(t('tic.canto')) : '🗞️ ' + esc(t('tic.diario'))}</b><span>${esc(cosa(k.k, k.i)[0].replace('{club}', () => state.club.nombre))}</span></div>`;
+}
+/* los avisos salen de a uno, juntos, despues de dibujar */
+function cosasPostRender(){
+if(!state || !state.div || !state.div.cz || !diversionActiva()) return;
+const a = state.div.cz.avisos; if(!a.length) return;
+const txt = a.splice(0).join(' · '); toast(txt); sonar([659, 784, 988], 0.12);
+}
+
+/* ---------- minijuegos nuevos ---------- */
+Object.assign(MINI_IC, { trivia: '🎓', perro: '🐶', puertas: '🚪', espia: '🕵️', atajar: '🧤' });
+const PERRO_MS = 14000, ESPIA_MS = 22000, TRIVIA_MS = 12000;
+const ESPIAS = [['🙂', '🙃'], ['👷', '👮'], ['😀', '😎'], ['👨‍🦰', '👨‍🦱'], ['🧔', '👴'], ['😐', '😑'], ['👩‍🍳', '👩‍🌾']];
+const barraTiempo = n => `<div class="estbar"><i id="mTiempo" style="width:${Math.max(0, n * 100)}%"></i></div>`;
+const marcas3 = m => `<div class="marcas" aria-hidden="true">${[0, 1, 2].map(i => m.res[i] === undefined ? '⚪' : m.res[i] ? '✅' : '❌').join(' ')}</div>`;
+const avisoMini = m => `<div class="minimsg" role="status">${m.msg ? esc(m.msg) : '&nbsp;'}</div>`;
+function pintarTiempo(n){ const b = document.getElementById('mTiempo'); if(b) b.style.width = Math.max(0, n * 100) + '%'; }
+function nuevaRonda(m){ const g = [8, 12, 16][m.pts]; m.g = g; m.par = m.pares[m.pts]; m.quien = Math.floor(m.rng() * g); }
+function saltaPerro(m){ let n; do{ n = Math.floor(m.rng() * 9); }while(n === m.pos); m.pos = n; m.tt = 0; }
+function pintarPerro(){
+const m = ui.mini; document.querySelectorAll('.perrera button').forEach((b, i) => { b.textContent = i === m.pos ? '🐶' : ''; b.classList.toggle('on', i === m.pos); b.setAttribute('aria-label', t('mini.perro.c', { n: i + 1 }) + (i === m.pos ? ' 🐶' : '')); });
+const c = document.getElementById('mPerro'); if(c) c.textContent = t('mini.perro.n', { n: m.pts });
+}
+Object.assign(MINI_EXTRA, {
+trivia: {
+nuevo: m => { m.q = mezclar(COSAS_T.es.tri.map((x, i) => i), m.rng).slice(0, 3).map(i => ({ i, o: mezclar([1, 2, 3], m.rng) })); m.n = 0; m.left = 1; m.res = []; m.eleg = null; },
+cuerpo: m => { const q = m.q[Math.min(m.n, 2)], x = cosa('tri', q.i); return `${marcas3(m)}<div class="evcard pregunta" data-cat="social"><span aria-hidden="true">👵</span><p class="ctx" role="status">${esc(x[0])}</p></div>${barraTiempo(m.left)}${avisoMini(m)}<div class="list">${q.o.map(o => btnK('mini', o, esc(x[o]), m.eleg === null ? '' : o === 1 ? 'primary' : '')).join('')}</div>`; },
+tic: (m, dt) => { m.left -= dt / (TRIVIA_MS * (lento() ? 2 : 1)); pintarTiempo(m.left); if(m.left <= 0) MINI_EXTRA.trivia.jugar(m, '0'); },
+jugar: (m, v) => { const ok = v === '1'; m.eleg = v; m.res.push(ok); if(ok) m.pts++; m.msg = t(ok ? 'mini.bien' : 'mini.mal'); sonar(ok ? [523, 659] : [196]); dibujarMini();
+esperarMini(1300, () => { m.n++; m.left = 1; m.msg = ''; m.eleg = null; if(m.n >= 3) finMini(m.pts); else dibujarMini(); }); },
+},
+perro: {
+nuevo: m => { m.pos = -1; m.left = 1; saltaPerro(m); },
+cuerpo: m => `<div class="big small center" id="mPerro" role="status">${esc(t('mini.perro.n', { n: m.pts }))}</div>${barraTiempo(m.left)}<div class="perrera">${Array.from({ length: 9 }, (x, i) => `<button data-k data-act="mini" data-v="${i}" class="${i === m.pos ? 'on' : ''}" aria-label="${esc(t('mini.perro.c', { n: i + 1 }))}${i === m.pos ? ' 🐶' : ''}">${i === m.pos ? '🐶' : ''}</button>`).join('')}</div>`,
+tic: (m, dt) => { m.left -= dt / PERRO_MS; m.tt += dt; pintarTiempo(m.left); if(m.left <= 0){ finMini(m.pts >= 13 ? 3 : m.pts >= 9 ? 2 : m.pts >= 5 ? 1 : 0); return; } if(m.tt > (lento() ? 2200 : 1150 - Math.min(350, m.pts * 35))){ saltaPerro(m); pintarPerro(); } },
+jugar: (m, v) => { if(Number(v) !== m.pos) return; m.pts++; sonar([440 + m.pts * 40], 0.09); saltaPerro(m); pintarPerro(); },
+},
+puertas: {
+nuevo: m => { m.cheque = Math.floor(m.rng() * 3); m.mia = null; m.abierta = null; m.fin = false; },
+cuerpo: m => { const x = i => m.fin || i === m.abierta ? (i === m.cheque ? '💰' : '🐐') : '🚪';
+return `<div class="minimsg" role="status">${esc(m.fin ? t(m.mia === m.cheque ? 'mini.puertas.premio' : 'mini.puertas.cabra') : m.mia === null ? t('mini.puertas.elegi') : t('mini.puertas.cambia', { n: m.abierta + 1 }))}</div>
+<div class="puertas">${[0, 1, 2].map(i => `<button ${m.mia === null ? 'data-k' : ''} data-act="mini" data-v="${i}" class="${i === m.mia ? 'on' : ''}" ${m.mia === null ? '' : 'aria-disabled="true"'} aria-label="${esc(t('mini.puertas.n', { n: i + 1 }))}"><span>${x(i)}</span><b>${i + 1}</b></button>`).join('')}</div>${m.mia !== null && !m.fin ? `<div class="row">${btnK('mini', 'quedo', esc(t('mini.puertas.quedo')))}${btnK('mini', 'cambio', esc(t('mini.puertas.cambio')), 'primary')}</div>` : ''}`; },
+jugar: (m, v) => {
+if(m.fin) return;
+if(m.mia === null){ if(!/^[0-2]$/.test(v)) return; m.mia = Number(v); const op = [0, 1, 2].filter(i => i !== m.mia && i !== m.cheque); m.abierta = op[Math.floor(m.rng() * op.length)]; sonar([330, 262]); dibujarMini(); return; }
+if(v !== 'quedo' && v !== 'cambio') return;
+if(v === 'cambio') m.mia = 3 - m.mia - m.abierta;
+m.fin = true; const ok = m.mia === m.cheque; feedback(ok); dibujarMini(); esperarMini(1500, () => finMini(ok ? 3 : 1));
+},
+},
+espia: {
+nuevo: m => { m.pares = mezclar(ESPIAS, m.rng).slice(0, 3); m.left = 1; nuevaRonda(m); },
+cuerpo: m => `<div class="marcas" aria-hidden="true">${[1, 2, 3].map(i => i <= m.pts ? '🕵️' : '⚪').join(' ')}</div>${barraTiempo(m.left)}${avisoMini(m)}<div class="grupo">${Array.from({ length: m.g }, (x, i) => { const p = m.par[i === m.quien ? 1 : 0]; return `<button data-k data-act="mini" data-v="${i}" aria-label="${esc(t('mini.espia.c', { n: i + 1 }))} ${p}">${p}</button>`; }).join('')}</div>`,
+tic: (m, dt) => { m.left -= dt / (ESPIA_MS * (lento() ? 2 : 1)); pintarTiempo(m.left); if(m.left <= 0) finMini(m.pts); },
+jugar: (m, v) => {
+if(Number(v) !== m.quien){ m.left -= 0.12; m.msg = t('mini.mal'); sonar([196]); dibujarMini(); return; }
+m.pts++; m.msg = t('mini.bien'); sonar([523, 784]);
+if(m.pts >= 3){ dibujarMiniFin(m); return; } nuevaRonda(m); dibujarMini();
+},
+},
+atajar: {
+nuevo: m => { m.t = [0, 1, 2].map(() => { const mira = Math.floor(m.rng() * 3), va = m.rng() < 0.68 ? mira : (mira + 1 + Math.floor(m.rng() * 2)) % 3; return { mira, va }; }); m.n = 0; m.res = []; m.yo = null; },
+cuerpo: m => { const x = m.t[Math.min(m.n, 2)], z = lista('mini.atajar.z'), pos = [22, 50, 78];
+return `<div class="arco" aria-hidden="true"><i class="red"></i><span style="left:${pos[m.yo === null ? 1 : m.yo]}%">🧤</span>${m.yo !== null ? `<b class="tiro" style="left:${pos[x.va]}%">⚽</b>` : ''}</div>${marcas3(m)}<div class="minimsg" role="status">${esc(m.msg || '👀 ' + lista('mini.atajar.p')[x.mira])}</div><div class="tres">${z.map((q, i) => btnK('mini', i, esc(q), 'primary')).join('')}</div>`; },
+jugar: (m, v) => { const i = Number(v), x = m.t[m.n]; if(!(i >= 0 && i <= 2)) return; const ok = i === x.va; m.yo = i; m.res.push(ok); if(ok) m.pts++; m.msg = t(ok ? 'mini.atajar.si' : 'mini.atajar.no'); feedback(ok); dibujarMini();
+esperarMini(1300, () => { m.n++; m.yo = null; m.msg = ''; if(m.n >= 3) finMini(m.pts); else dibujarMini(); }); },
+},
+});
+function dibujarMiniFin(m){ refrescarDiv('miniBody', MINI_EXTRA[m.id].cuerpo(m)); esperarMini(600, () => finMini(m.pts)); }
+
+/* ---------- registro y acciones ---------- */
+Object.assign(PANTALLAS_EXTRA, { arranque: pantallaArranque, sorpresa: pantallaSorpresa });
+function onActCosas(act, v){
+let foco = '';
+switch(act){
+case 'arrancar': ui.volverA = 'evento'; ui.mesa = null; ui.screen = diversionActiva() && !cz().listo ? 'arranque' : 'evento'; break;
+case 'czPer': elegirPersonalidad(Number(v)); sonar([440, 554]); render(); { const h = app.querySelector('h2'); if(h) h.focus({ preventScroll: true }); window.scrollTo(0, 0); } return true;
+case 'czCarta': ui.mesa = cartasEnMesa(); if(elegirCarta(Number(v))){ sonar([392, 494, 587, 784], 0.12); confeti(24); foco = '[data-act="czListo"]'; } break;
+case 'czSaltar': case 'czListo': cz().listo = true; ui.mesa = null; ui.screen = 'evento'; break;
+case 'czSor': { const s = resolverSorpresa(Number(v)); if(s) sonar([523, 659, 784], 0.1); foco = '[data-act="czSorListo"]'; break; }
+case 'czSorListo': terminarHook(); break;
+case 'czUsar': ui.dlgRes = usarObjeto(Number(v)); sonar([587, 880], 0.12); refrescarDialogo('#dlgTit2'); return true;
+case 'czOfi': ui.dlgRes = tocarOficina(Number(v)); if(ui.dlgRes && ui.dlgRes.obj !== null){ confeti(30); feedback(true); } else sonar([523], 0.07); refrescarDialogo(`[data-act="czOfi"][data-v="${v}"]`); return true;
+case 'czLoro': ui.dlgRes = { loro: hablarLoro() }; sonar([988, 1175, 880], 0.07); refrescarDialogo('[data-act="czLoro"]'); return true;
+case 'czExc': { const r = ponerExcusa(Number(v)); if(r) feedback(r.bien); refrescarDialogo('#dlgTit2'); return true; }
+default: return false;
+}
+render(); if(foco) enfocar(foco);
+return true;
+}
 
 /* ===== ui.js ===== */
 /* ===================== Interfaz ===================== */
@@ -18229,7 +19329,7 @@ return tg.length ? ' ' + tg.map(x => `<em class="tag">${x}</em>`).join('') : '';
 function pantallaEvento(){
 const ev = eventoActual();
 if(!state.ctx) state.ctx = ctxParaEvento(ev);
-const ctx = state.ctx;
+const ctx = state.ctx, ciego = typeof cosasCiego === 'function' && cosasCiego();
 return `<div class="screen">${hud()}
 <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${state.eventos.length}" aria-valuenow="${state.idx}"><div style="width:${(state.idx / state.eventos.length) * 100}%"></div></div>
 <div class="evmeta"><span class="cat" data-cat="${esc(ev.cat)}">${esc(t('cat.' + ev.cat))}</span><span>${esc(t('evento.n', { n: state.idx + 1, total: state.eventos.length }))}</span><span>🎯 ${esc(objetivo().cumplido ? t('evento.objok') : t('evento.objmal'))}</span><span>📊 ${ordinal(miPuesto())}</span></div>
@@ -18237,7 +19337,7 @@ ${typeof avisoCelularHtml === 'function' ? avisoCelularHtml() : ''}
 <div class="evcard" data-cat="${esc(ev.cat)}"><h2 tabindex="-1">${esc(sustituirTexto(ev.titulo, ctx))}</h2>
 ${playerChip(ctx.jugador)}
 <p class="ctx">${esc(sustituirTexto(ev.contexto, ctx))}</p></div>
-<div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><i class="key" aria-hidden="true">${i + 1}</i><b>${esc(sustituirTexto(o.texto, ctx))}</b><span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span></button>`).join('')}</div>
+<div class="list">${ev.opciones.map((o, i) => `<button class="opt" data-act="opcion" data-v="${i}"><i class="key" aria-hidden="true">${i + 1}</i><b>${esc(sustituirTexto(o.texto, ctx))}</b>${ciego ? '' : `<span>${esc(sustituirTexto(o.sub || '', ctx))}${tagsOpcion(o)}</span>`}</button>`).join('')}</div>${ciego ? `<p class="mut center">🙈 ${esc(t('cosas.ciego'))}</p>` : ''}
 <div class="rowbtn"><button class="btn ghost sm" data-act="irPlantel">${esc(t('btn.plantel'))}</button><button class="btn ghost sm" data-act="irMercado">${esc(t('btn.mercado'))}</button><button class="btn ghost sm" data-act="irFormacion">${esc(t('btn.formacion'))}</button><button class="btn ghost sm" data-act="irTabla">${esc(t('btn.tabla'))}</button><button class="btn ghost sm" data-act="irClub">${esc(t('btn.club'))}</button>${typeof botonesEventoExtra === 'function' ? botonesEventoExtra() : ''}</div>
 </div>`;
 }
@@ -18251,7 +19351,7 @@ return `<div class="screen" id="pantallaResultado">${hud()}
 <div class="reac"><div><span aria-hidden="true">${hinchada[0]}</span><small>${esc(hinchada[1])}</small></div><div><span aria-hidden="true">${prensa[0]}</span><small>${esc(prensa[1])}</small></div></div>
 <p class="ctx" tabindex="-1" id="resMsg">${esc(r.msg)}</p>
 <div class="chips">${chipDelta('gestion', d.gestion)}${chipDelta('prensa', d.prensa)}${chipDelta('resultado', d.resultado)}${chipDelta('caja', d.caja)}${chipDelta('vestuario', d.vestuario)}</div>
-${r.notas.map(n => `<div class="nota">${esc(n)}</div>`).join('')}${warn}${fin}
+${r.notas.map(n => `<div class="nota">${esc(n)}</div>`).join('')}${warn}${fin}${typeof cosasResultadoHtml === 'function' ? cosasResultadoHtml() : ''}
 <button class="btn primary" data-act="siguiente">${esc(state.fin || state.idx + 1 >= state.eventos.length ? t('res.cierre') : t('res.siguiente'))}</button>
 ${typeof botonesResultadoExtra === 'function' ? botonesResultadoExtra() : ''}
 </div>`;

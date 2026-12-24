@@ -17,5 +17,5 @@ jobs:
       - name: Eventos traducidos en todos los idiomas
         run: node tools/ev_cobertura.js
       - run: node tools/simular.js 100
-      - name: Tamaño del HTML (máx. 1,6 MB)
-        run: test $(stat -c%s volvete-dirigente.html) -lt 1600000
+      - name: Tamaño del HTML (máx. 1,8 MB)
+        run: test $(stat -c%s volvete-dirigente.html) -lt 1800000

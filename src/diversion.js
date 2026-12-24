@@ -40,7 +40,7 @@ function plataDiv(n){ return Math.round(n * (MULT_DIF[state.club.dif] || 1)); }
 function hookDiversion(){
   if(!diversionActiva()) return null;
   const n = MINI_IDX.indexOf(state.idx);
-  if(n < 0 || state.hooks['mini' + n]) return null;
+  if(n < 0 || state.hooks['mini' + n]) return typeof hookCosas === 'function' ? hookCosas() : null;
   state.hooks['mini' + n] = true;
   state.miniActual = dv().minis[n % MINIS.length];
   return 'minijuego';
@@ -48,12 +48,15 @@ function hookDiversion(){
 function premioMini(id, estrellas){
   const e = clamp(estrellas, 0, 3);
   return { penal: { gestion: [-1, 1, 3, 5][e] }, regateo: { caja: plataDiv([0, 10, 25, 45][e]) }, conferencia: { prensa: [-2, 1, 3, 5][e] },
-    memo: { gestion: [0, 1, 2, 4][e] }, asado: { vestuario: [-2, 1, 4, 6][e] } }[id];
+    memo: { gestion: [0, 1, 2, 4][e] }, asado: { vestuario: [-2, 1, 4, 6][e] } }[id] || premioMiniNuevo(id, e);
 }
 function terminarMini(id, estrellas, premio){
   const d = dv();
   d.jugados.push({ id, e: estrellas });
-  return aplicarDiv(premio || premioMini(id, estrellas));
+  let p = premio || premioMini(id, estrellas);
+  if(estrellas > 0 && regla('minix2')) p = porDos(p);
+  if(estrellas >= 2) ganarObjeto();
+  return aplicarDiv(p);
 }
 
 /* ---------- celular ---------- */
@@ -92,7 +95,7 @@ function responderMensaje(n, i){
   if(!m || m.r !== null || !MENSAJES[m.id].r[i]) return null;
   const e = Object.assign({}, MENSAJES[m.id].r[i]);
   if(e.caja) e.caja = plataDiv(e.caja);
-  m.r = i; m.d = aplicarDiv(e);
+  m.r = i; m.d = aplicarDiv(regla('celx2') ? porDos(e) : e);
   return m;
 }
 function datosMsg(){
@@ -136,6 +139,7 @@ function iniciarCopaVivo(){
   const f = fuerzaCopa(divRng('rival' + state.copa.ronda));
   state.copaVivo = { ronda: state.copa.ronda, rival: f.nombre, p: f.p, seg: 0, gf: 0, ga: 0, goles: [], aliento: 0, log: [{ min: 0, tipo: 'inicio', k: 'pm.inicio', v: { club: state.club.nombre, rival: f.nombre } }],
     esc: mezclar(Object.keys(ESCENAS_COPA), divRng('esc' + state.copa.ronda)).slice(0, 3), fin: false, ult: null };
+  cosasCopa(state.copaVivo);
   return state.copaVivo;
 }
 function alentarCopa(){ const v = state.copaVivo; if(v && !v.fin) v.aliento = Math.min(100, v.aliento + 9); return v ? v.aliento : 0; }
@@ -204,6 +208,7 @@ function guionPelicula(){
   if(h.length > 1) out.push({ s: 'peor', t: t('peli.peor'), x: t('peli.momento', { titulo: limpio(h[h.length - 1].titulo), opcion: limpio(h[h.length - 1].opcion) }) });
   if(g) out.push({ s: 'gol', t: t('peli.heroe'), x: t('peli.heroe.x', { jugador: g.nombre, n: g.goles }) });
   out.push({ s: 'premio', t: t('peli.premio'), x: t('peli.premio.' + Math.floor(rng() * 6)) });
+  premiosAbsurdos().forEach(p => out.push({ s: 'premio', t: t('peli.premio'), x: p.t }));
   out.push({ s: 'epilogo', t: t('peli.epilogo'), x: ['hincha', 'periodista', 'empresario'].map(k => t('peli.ep.' + k + (feliz ? '.b' : '.m'), { nombre: p[k] || '' })).join(' ') });
   out.push({ s: cierrePelicula(), t: t('peli.cierre'), x: t('peli.fin.' + cierrePelicula(), { club }) });
   out.push({ s: 'fin', t: t('peli.fin'), x: t('peli.estilo', { estilo: t('peli.est.' + estiloDirigente()) }) });
@@ -217,4 +222,5 @@ function logrosDiversion(add){
   if(d.msgs.length >= 8 && !sinResponder()) add('📱', 'celular');
   if(d.gritosOk >= 4) add('📣', 'gritos');
   if(d.rueda && d.rueda.doble === 'gana') add('🎡', 'rueda');
+  logrosCosas(add);
 }

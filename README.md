@@ -54,6 +54,17 @@ Retos de reglas (sin vender, sin escándalos, caja en cero, relajado, duro), ban
 
 Los minijuegos y la copa en vivo se apagan desde ⚙.
 
+## Novedades v6
+Trescientas cosas nuevas, en los 5 idiomas ([lista completa](IDEAS-300.md)):
+- **Arranque de temporada**: elegís una personalidad y una carta boca abajo que cambia las reglas.
+- **Mochila** con 30 objetos, **misiones** que los regalan y **30 sorpresas** con dos salidas.
+- **Oficina** para revolver, con un tesoro escondido y un loro.
+- **Excusas para la prensa** después de perder, cantitos y titulares.
+- **5 minijuegos** más: trivia, perro en la cancha, tres puertas, el espía y atajar penales.
+- Premios absurdos en la película final, más mensajes en el celular y más jugadas en la copa.
+
+Con los extras prendidos los socios exigen un poco más, para que la ayuda no regale la temporada. Todo se apaga desde ⚙.
+
 ## Pruebas
 - `node tools/test.js` — pruebas del motor (determinismo, que nada se guarde, retos, banco, lesiones, descenso…).
 - `node tools/i18n_check.js` — las 5 lenguas tienen todas las claves y el código no usa claves inexistentes.

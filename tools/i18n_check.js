@@ -6,7 +6,7 @@ const LANGS = ['en', 'pt', 'fr', 'it'];
 const base = ['paises.js', 'nombres.js', 'eventos.js', 'eventos2.js', 'eventos3.js', 'i18n.js', 'i18n_es.js', 'crest.js', 'clubes.js', 'jugadores.js', 'liga.js', 'temporada.js', 'camiseta.js'];
 const extra = [];
 LANGS.forEach(l => ['i18n_%s.js', 'sim_%s.js', 'ev_%s_1.js', 'ev_%s_2.js', 'ev_%s_3.js', 'ev_%s_4.js', 'ev_%s_5.js'].forEach(f => { const n = f.replace('%s', l); if(fs.existsSync(path.join(dir, n))) extra.push(n); }));
-const orden = base.concat(extra, ['i18n_extra.js', 'juego.js', 'ideas.js', 'diversion_t.js', 'diversion.js']);
+const orden = base.concat(extra, ['i18n_extra.js', 'juego.js', 'ideas.js', 'diversion_t.js', 'diversion.js', 'cosas_es.js', 'cosas_en.js', 'cosas_pt.js', 'cosas_fr.js', 'cosas_it.js', 'cosas.js']);
 const ctx = { console, Math, Date, Intl, window: {}, navigator: { language: 'es' }, localStorage: { getItem(){ return null; }, setItem(){} }, document: { documentElement: {}, title: '', getElementById(){ return null; } } };
 vm.createContext(ctx);
 vm.runInContext(orden.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\n;this.__x={I18N,fijarIdioma,construirDiccionarioEs,inicializarPool,get POOL(){return POOL;}};', ctx);
@@ -24,7 +24,7 @@ LANGS.forEach(l => {
 });
 // claves usadas por el código con texto fijo
 const usadas = new Set();
-['ui.js', 'ui2.js', 'extras.js', 'ideas.js', 'ideas_ui.js', 'diversion.js', 'diversion_ui.js', 'visual.js', 'juego.js', 'temporada.js', 'liga.js'].forEach(f => {
+['ui.js', 'ui2.js', 'extras.js', 'ideas.js', 'ideas_ui.js', 'diversion.js', 'diversion_ui.js', 'cosas.js', 'cosas_ui.js', 'visual.js', 'juego.js', 'temporada.js', 'liga.js'].forEach(f => {
   const src = fs.readFileSync(path.join(dir, f), 'utf8');
   const re = /\bt\('([a-zA-Z0-9_.]+)'(?!\s*\+)/g; let m;
   while((m = re.exec(src))) usadas.add(m[1]);

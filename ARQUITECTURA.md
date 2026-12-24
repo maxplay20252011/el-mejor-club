@@ -15,11 +15,12 @@ src/*.js, tema.css, shell.html  ──python3 src/build.py──▶  volvete-dir
 - `juego.js`: motor (estado, decisiones, temporada). **No toca el DOM ni guarda nada.**
 - `ideas.js`: motor de retos, banco y préstamos, elecciones de socios, inflación, rachas, clima y estadísticas de partido (sin DOM). `ideas_ui.js`: su interfaz (retos en la portada, diálogos de banco y trofeos, avatares dibujados, lectura en voz alta, gráfico de caja).
 - `diversion.js`: motor de minijuegos, celular, rueda del destino, copa en vivo y guion de la película (sin DOM). Todo su azar sale de `divRng(tag)`, aparte de `state.rng`, y su estado vive en `state.div`. Solo se activa si `ui.vivo` es verdadero (lo pone `diversion_ui.js`) y el jugador no lo apagó en ⚙; sin eso, la temporada se juega igual que antes. `diversion_t.js`: sus textos en los 5 idiomas. `diversion_ui.js`: pantallas y diálogos, con un único reloj que se pausa con diálogos abiertos o la pestaña oculta.
+- `cosas_xx.js`: textos de las 300 cosas de la v6 por idioma (`COSAS_T.<lang>`; listas con partes separadas por `|`). `cosas.js`: su motor (personalidad, cartas, objetos, sorpresas, misiones, oficina, excusas), sin DOM; el estado vive en `state.div.cz`. `cosas_ui.js`: pantallas `arranque` y `sorpresa`, diálogos y 5 minijuegos registrados en `MINI_EXTRA`. La lista completa está en [IDEAS-300.md](IDEAS-300.md).
 - `ui.js`, `ui2.js`, `extras.js`: interfaz. Las pantallas se pintan con `render()`; los clics se despachan por `data-act` → `onAct` → `onActExtra` → `onActMas`.
 - `visual.js` + `tema.css`: sistema de diseño, temas, confeti, toasts.
 
 ## Tamaño
-`build.py` saca la sangría del código y compacta los archivos que son solo datos y textos. `tools/test.js` comprueba que los datos del HTML armado sean idénticos a los de `src/`. CI exige menos de 1.600.000 bytes.
+`build.py` saca la sangría del código y compacta los archivos que son solo datos y textos. `tools/test.js` comprueba que los datos del HTML armado sean idénticos a los de `src/`. CI exige menos de 1.800.000 bytes (hasta la v5 eran 1.600.000; las 300 cosas de la v6 en 5 idiomas suman unos 170 KB).
 
 ## Ganchos opcionales
 Las funciones `desafioDiarioHtml`, `panelExtraHtml`, `dialogoHtml`, `postRender`, `preOpcion`, `alArrancar`, etc. se llaman solo si existen (`typeof f === 'function'`), así los módulos opcionales no rompen el motor.

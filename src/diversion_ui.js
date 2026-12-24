@@ -36,6 +36,7 @@ function ticDiv(){
   else if(ui.screen === 'pelicula') ticPeli(dt);
 }
 function divPostRender(p){
+  cosasPostRender();
   const usa = p === 'minijuego' || p === 'copaVivo' || p === 'pelicula';
   if(usa && !divTimer){ divAntes = performance.now(); divTimer = setInterval(ticDiv, 40); }
   if(!usa){ if(divTimer){ clearInterval(divTimer); divTimer = null; } ui.mini = null; ui.cv = null; ui.peli = null; }
@@ -47,8 +48,10 @@ const MEMO_IC = ['📄', '☕', '🥪', '🔨'], ASADO_IC = ['🌭', '🥩', '�
 const REG_OFERTA = [10, 17, 25, 35, 45], REG_RIESGO = [0.08, 0.18, 0.3, 0.42], REG_ESTRELLAS = [1, 1, 2, 2, 3];
 const ZONA = [62, 80];
 const lista = k => t(k).split('|');
+const MINI_EXTRA = {};                      // minijuegos de cosas_ui.js: { nuevo, cuerpo, tic, jugar }
 function nuevoMini(){
   const id = state.miniActual || 'penal', rng = divRng('m' + state.idx), m = { id, rng, fase: 'intro', msg: '', pts: 0, pausa: 0 };
+  if(MINI_EXTRA[id]) MINI_EXTRA[id].nuevo(m);
   if(id === 'penal') Object.assign(m, { n: 0, x: 0, dir: 1, fase0: rng() * 6, tt: 0, k: 50, res: [] });
   if(id === 'regateo') m.p = 0;
   if(id === 'conferencia'){
@@ -77,6 +80,7 @@ function rondaMemo(){
 const enAsado = c => c.x < ZONA[0] ? 'crudo' : c.x <= ZONA[1] ? 'punto' : 'quemado';
 function cuerpoMini(){
   const m = ui.mini, id = m.id, msg = `<div class="minimsg" role="status">${m.msg ? esc(m.msg) : '&nbsp;'}</div>`;
+  if(MINI_EXTRA[id]) return MINI_EXTRA[id].cuerpo(m);
   if(id === 'penal') return `<div class="arco" aria-hidden="true"><i class="red"></i><span id="mArq" style="left:${m.k}%">🧤</span><span id="mMira" style="left:${m.x}%">🎯</span>${m.tiro != null ? `<b class="tiro" style="left:${m.tiro}%">⚽</b>` : ''}</div>
     <div class="marcas" aria-hidden="true">${[0, 1, 2].map(i => m.res[i] === undefined ? '⚪' : m.res[i] ? '⚽' : '❌').join(' ')}</div>${msg}${btnK('mini', 'tirar', esc(t('mini.penal.btn')), 'primary grande')}`;
   if(id === 'regateo') return `<div class="cara" aria-hidden="true">${REG_CARA[m.p]}</div><div class="minimsg" role="status">${esc(lista('mini.regateo.c')[m.p])}</div><div class="big small">${esc(t('mini.regateo.o', { n: fmtCaja(plataDiv(REG_OFERTA[m.p])) }))}</div>
@@ -110,6 +114,7 @@ function ticMini(dt){
   const m = ui.mini; if(!m || m.fase !== 'juego') return;
   const v = lento() ? 0.55 : 1;
   if(m.pausa){ m.pausa -= dt; if(m.pausa <= 0){ m.pausa = 0; const f = m.luego; m.luego = null; if(f) f(); } return; }
+  if(MINI_EXTRA[m.id]){ if(MINI_EXTRA[m.id].tic) MINI_EXTRA[m.id].tic(m, dt); return; }
   if(m.id === 'penal'){
     m.tt += dt * v; const vel = [0.055, 0.075, 0.095][m.n];
     m.x += m.dir * dt * v * vel; if(m.x >= 100){ m.x = 100; m.dir = -1; } if(m.x <= 0){ m.x = 0; m.dir = 1; }
@@ -139,6 +144,7 @@ function jugadaMini(v){
   const m = ui.mini; if(!m || m.fase !== 'juego') return;
   if(m.id === 'asado'){ sacarCorte(Number(v)); return; }
   if(m.pausa) return;
+  if(MINI_EXTRA[m.id]){ MINI_EXTRA[m.id].jugar(m, v); return; }
   if(m.id === 'penal'){
     const fuera = m.x < 9 || m.x > 91, gol = !fuera && Math.abs(m.x - m.k) > 13;
     m.res.push(gol); if(gol) m.pts++; m.tiro = m.x; m.msg = t('mini.penal.' + (fuera ? 'afuera' : gol ? 'gol' : 'ataja'));
@@ -202,7 +208,7 @@ function gritoUI(g){
 /* ---------- celular ---------- */
 function botonesDivHtml(){
   const n = sinResponder(), f = dv().fichas;
-  return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="celular">📱 ${esc(t('cel.btn'))}${n ? ` <b class="globo" aria-label="${esc(t('cel.sin', { n }))}">${n}</b>` : ''}</button><button class="btn ghost sm" data-act="abrirDialogo" data-v="rueda">🎡 ${esc(t('rueda.btn'))}${f ? ` <b class="globo oro">${f}</b>` : ''}</button>`;
+  return `<button class="btn ghost sm" data-act="abrirDialogo" data-v="celular">📱 ${esc(t('cel.btn'))}${n ? ` <b class="globo" aria-label="${esc(t('cel.sin', { n }))}">${n}</b>` : ''}</button><button class="btn ghost sm" data-act="abrirDialogo" data-v="rueda">🎡 ${esc(t('rueda.btn'))}${f ? ` <b class="globo oro">${f}</b>` : ''}</button>` + botonesCosasHtml();
 }
 function avisoCelularHtml(){
   const ms = actualizarCelular(), m = ms[ms.length - 1];
@@ -293,12 +299,12 @@ function onActDiversion(act, v){
     case 'peliSig': escenaSig(); return true;
     case 'peliFin': ui.screen = 'final'; break;
     case 'toggleJuegos': A11Y.juegos = A11Y.juegos === false; aplicarA11y(); break;
-    default: return false;
+    default: return onActCosas(act, v);
   }
   render();
   return true;
 }
 document.addEventListener('keydown', e => {
   if(e.ctrlKey || e.metaKey || e.altKey || ui.dialogo || ui.panel) return;
-  if((ui.screen === 'minijuego' || ui.screen === 'copaVivo') && /^[1-4]$/.test(e.key)){ const b = app.querySelectorAll('[data-k]')[Number(e.key) - 1]; if(b){ e.preventDefault(); b.click(); } }
+  if(['minijuego', 'copaVivo', 'sorpresa', 'arranque'].indexOf(ui.screen) >= 0 && /^[1-9]$/.test(e.key)){ const b = app.querySelectorAll('[data-k]')[Number(e.key) - 1]; if(b){ e.preventDefault(); b.click(); } }
 });

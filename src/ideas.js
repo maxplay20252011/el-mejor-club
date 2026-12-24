@@ -178,6 +178,7 @@ function ajusteScore(){
   const r = estadoReto(); let a = 0;
   if(r){ if(r.ok === true) a += 8; if(r.id === 'duro') a += 4; if(r.id === 'relajado') a -= 8; }
   a -= Math.min(7, (state.deuda || 0) / 80);
+  if(typeof diversionActiva === 'function' && diversionActiva()) a -= 6;   // con objetos, sorpresas y minijuegos hay mas ayuda: los socios exigen mas
   return a;
 }
 function textoReto(){
